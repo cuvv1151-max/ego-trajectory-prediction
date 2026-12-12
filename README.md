@@ -79,3 +79,15 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Matched training schedules on 32 new Pittsburgh test drives](docs/joint.md). Sequential fine-tuning reduced Pittsburgh ADE by 20.19% but increased nuScenes ADE by 31.44%. Mixed batches reduced Pittsburgh ADE by 16.77% with a 2.13% increase on nuScenes.
 
 ![Cross-domain changes in trajectory error](figures/joint_transfer.png)
+
+## HD map fusion
+
+[Map matching, matched controls and candidate audit](docs/hdmap.md). On 17 Pittsburgh development drives, lane geometry and topology filtering reduced start ADE by 3.50 cm while increasing hold ADE by 1.48 cm. These exploratory results use a previously examined development set.
+
+![HD map ablation](figures/hdmap.png)
+
+## Multimodal forecasts
+
+[Four-query decoder and matched single-query experiment](docs/multimodal.md). Pittsburgh development minADE@4 reached 0.3016 m. The highest-ranked trajectory scored 0.5904 m ADE versus 0.5435 m for the matched single query. Start cases expose a ranking problem.
+
+![A start missed by the top prediction](figures/multimodal.png)

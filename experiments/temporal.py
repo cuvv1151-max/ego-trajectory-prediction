@@ -16,7 +16,7 @@ class Temporal(nn.Module):
         )
         self.head = nn.Sequential(nn.Linear(72, 48), nn.Tanh(), nn.Linear(48, 12))
 
-    def forward(self, x, a):
+    def encode(self, x, a):
         if self.mode == "time_masked":
             a = torch.zeros_like(a)
         valid = a[..., 4:5].bool() & a[:, :, -1:, 4:5].bool()
@@ -31,4 +31,8 @@ class Temporal(nn.Module):
         steps = self.ego(motion) + context + self.position
         q = self.query(x)
         tokens = torch.cat([steps, q[:, None, :24]], 1)
-        return self.head(torch.cat([q, self.encoder(tokens)[:, -1]], 1))
+        return q, self.encoder(tokens)
+
+    def forward(self, x, a):
+        q, memory = self.encode(x, a)
+        return self.head(torch.cat([q, memory[:, -1]], 1))
