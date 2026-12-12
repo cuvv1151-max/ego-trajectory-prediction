@@ -103,3 +103,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Six-second simulation on 1,652 development scenes](docs/closed_loop.md). Replanning with reranked trajectories reduced outside-map episodes from 14.99% to 8.07% versus the highest score. Traffic follows recorded tracks and does not react to the simulated ego.
 
 ![Pittsburgh closed-loop results](figures/closed_loop.png)
+
+## PPO trajectory selection
+
+[Training-only PPO pilot and development replay](docs/ppo.md). PPO reduced map departures from 14.99% to 9.62% versus the original highest score. The supervised reranker achieved 8.07% and more progress. PPO had the lowest longitudinal jerk among the learned selectors.
+
+![PPO and baselines](figures/ppo.png)

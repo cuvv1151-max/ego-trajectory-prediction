@@ -64,7 +64,7 @@ def observations(pose, times, boxes, offsets, indices):
 
 
 class Policy:
-    def __init__(self, layers, drives, seed):
+    def __init__(self, layers, drives, seed, load_rankers=True):
         self.layers = layers
         self.edges = reachable(layers[3],layers[0])
         self.fold = folds(drives)
@@ -78,6 +78,8 @@ class Policy:
             net.load_state_dict(torch.load(OUT/f"{name}_{seed}.pt",weights_only=True,map_location="cpu")["state"])
             self.nets[name] = net.eval()
         self.rankers = []
+        if not load_rankers:
+            return
         for i in range(5):
             pack = torch.load(OUT/f"rank_full_{seed}_{i}.pt",weights_only=True,map_location="cpu")
             net = Ranker(pack["mean"].numel())
@@ -85,7 +87,7 @@ class Policy:
             self.rankers.append((net.eval(),pack["mean"],pack["sd"]))
 
     @torch.inference_mode()
-    def plan(self, mode, pose, raw, actors):
+    def candidates(self, mode, pose, raw, actors):
         lines, areas, junctions, _ = self.layers
         road,geo,count,_ = match(pose[:,:2],pose[:,2],lines,areas,junctions)
         removal = filter_lead(raw,pose,road,geo,count,areas,junctions,self.edges)==1
@@ -99,8 +101,14 @@ class Policy:
         base += (-x[:,None,6:8]/x[:,None,11:12])*torch.arange(1,7)[None,:,None]*.5
         net = self.nets["one" if mode=="one" else "multi"]
         pred,logits = net(q,mem,base,p["scale"])
+        return pred, logits, x, a, f
+
+    @torch.inference_mode()
+    def plan(self, mode, pose, raw, actors):
+        pred, logits, x, a, f = self.candidates(mode, pose, raw, actors)
         choice = logits.argmax(1)
         if mode=="ranked":
+            assert self.rankers
             maps = torch.from_numpy(map_features(pred.numpy(),pose,self.layers))
             feat = torch.cat(features(x,a,pred,logits,f,maps),2)
             for j,(rank,mu,sd) in enumerate(self.rankers):

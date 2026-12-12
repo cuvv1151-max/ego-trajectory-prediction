@@ -1,5 +1,6 @@
-"""One six-second episode per eligible development scene."""
+"""One six-second episode per eligible scene."""
 import sys
+import hashlib
 import json
 import re
 import sqlite3
@@ -11,10 +12,17 @@ import numpy as np
 ROOT = Path("artifacts/joint")
 
 
-def prepare(archive):
+def prepare(archive, part="dev"):
+    if part not in ("train", "dev"):
+        raise ValueError(part)
     split = json.loads((ROOT/"split.json").read_text())
-    with np.load(ROOT/"dev.npz") as z:
+    selected = sorted((d for d,v in split.items() if v==part),
+                      key=lambda d:hashlib.sha256(("ppo-v1:"+d).encode()).digest())
+    if part=="train":
+        selected = selected[:24]
+    with np.load(ROOT/(part+".npz")) as z:
         _, idx = np.unique(z["S"],return_index=True)
+        idx = idx[np.isin(z["parent"][idx],selected)]
         starts = dict(zip(z["T"][idx],idx))
         parents,tokens,inputs = z["parent"],z["T"],z["X"]
     trials, states, boxes, times = [], [], [], []
@@ -22,8 +30,8 @@ def prepare(archive):
     skipped = 0
     with zipfile.ZipFile(archive) as z:
         files = sorted(k for k in z.namelist() if k.endswith(".db") and
-                       split.get(re.sub(r"_\d+_\d+$","",Path(k).stem))=="dev")
-        assert len(files)==127
+                       (re.sub(r"_\d+_\d+$","",Path(k).stem)) in selected)
+        assert files and (part=="train" or len(files)==127)
         for j,member in enumerate(files):
             with closing(sqlite3.connect(":memory:")) as db:
                 db.deserialize(z.read(member))
@@ -74,9 +82,11 @@ def prepare(archive):
     boxes = np.array(boxes)
     assert np.isfinite(boxes).all() and (boxes[:,4:]>0).all()
     print("kept/skipped/drives/boxes",len(trials),skipped,len(set(parents[trials])),len(boxes))
-    np.savez(ROOT/"replay.npz",idx=trials,poses=states,times=times,boxes=boxes,
+    assert set(parents[trials])==set(selected)
+    name = "replay.npz" if part=="dev" else "ppo_train.npz"
+    np.savez(ROOT/name,idx=trials,poses=states,times=times,boxes=boxes,
              offsets=counts,T=tokens[trials],parent=parents[trials])
 
 
 if __name__=="__main__":
-    prepare(sys.argv[1])
+    prepare(*sys.argv[1:])
