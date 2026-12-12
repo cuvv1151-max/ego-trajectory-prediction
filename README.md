@@ -109,3 +109,8 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Training-only PPO pilot and development replay](docs/ppo.md). PPO reduced map departures from 14.99% to 9.62% versus the original highest score. The supervised reranker achieved 8.07% and more progress. PPO had the lowest longitudinal jerk among the learned selectors.
 
 ![PPO and baselines](figures/ppo.png)
+### PPO progress reward ablation
+
+[Quadrupling the progress weight](docs/ppo_v2.md) gained 0.49 m in six seconds. Moving episodes accounted for 96.8% of the gain. The share reaching 2 m rose in both recorded starts and holds, and map departures increased by 1.05 percentage points. The supervised reranker remains the reference.
+
+![PPO progress and low-speed trade-offs](figures/ppo_v2.png)

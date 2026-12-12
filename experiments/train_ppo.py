@@ -1,7 +1,7 @@
 """Train residual selectors solely on training-drive vehicle replays."""
+import argparse
 import json
 from pathlib import Path
-import sys
 import numpy as np
 import torch
 from experiments.train_joint import OUT, SEEDS, verified
@@ -68,7 +68,15 @@ class Selector:
                    data["boxes"],data["offsets"])
 
 
-def rewards(trace,d,rings):
+WEIGHTS = {"ppo": .05, "ppo_v2": .20}
+
+
+def progress_term(disp, ref):
+    length = np.linalg.norm(ref,axis=2)
+    return ((disp*ref).sum(2)/np.maximum(length,.1)).clip(-1,length)
+
+
+def rewards(trace,d,rings,progress_weight=.05):
     # Recorded ego is used only after the rollout, never as a policy input.
     pose = align(trace,d["times"][:,4:])
     truth = d["poses"][:,4:,:2]
@@ -78,13 +86,13 @@ def rewards(trace,d,rings):
     jerk = abs(np.diff(trace[:,:,5],axis=1)/DT).reshape(-1,12,5).mean(2)
     disp = np.diff(pose[:,::5,:2],axis=1)
     ref = np.diff(truth[:,::5],axis=1)
-    length = np.linalg.norm(ref,axis=2)
-    progress = ((disp*ref).sum(2)/np.maximum(length,.1)).clip(-1,length)
-    r = .05*progress - .12*np.minimum(err,8) - 2*hit - out - .015*jerk
+    progress = progress_term(disp,ref)
+    r = progress_weight*progress - .12*np.minimum(err,8) - 2*hit - out - .015*jerk
     return torch.tensor(r.T,dtype=torch.float32)
 
 
-def train(path):
+def train(path, variant="ppo"):
+    weight = WEIGHTS[variant]
     torch.set_num_threads(3)
     data = read_replay("train")
     layers = read_map(path)
@@ -98,17 +106,22 @@ def train(path):
         for j,ids in enumerate(np.array_split(order,6),1):
             d = sample(data,ids)
             trace = selector.rollout(d,"sample")
-            reward = rewards(trace,d,rings)
+            reward = rewards(trace,d,rings,weight)
             if j==1:
                 opt = torch.optim.Adam(selector.model.parameters(),lr=.001)
             stats = update(selector.model,opt,selector.batch,reward)
             row = [seed,j,len(ids),reward.sum(0).mean().item(),*stats]
             print(row,flush=True)
             rows.append(row)
-            save("ppo_training","seed update episodes return_mean loss approx_kl clip_fraction",rows)
+            save(variant+"_training","seed update episodes return_mean loss approx_kl clip_fraction",rows)
         torch.save(dict(state=selector.model.state_dict(),seed=seed,digest=verified(),
-                        width=selector.batch[0][0].size(-1),updates=6),OUT/f"ppo_{seed}.pt")
+                        width=selector.batch[0][0].size(-1),updates=6,
+                        progress_weight=weight),OUT/f"{variant}_{seed}.pt")
 
 
 if __name__=="__main__":
-    train(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("map",type=Path)
+    parser.add_argument("--variant",choices=WEIGHTS,default="ppo")
+    args = parser.parse_args()
+    train(args.map,args.variant)
