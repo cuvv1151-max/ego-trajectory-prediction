@@ -62,3 +62,13 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 - **Direction filtering.** Removing apparent oncoming vehicles changed 59 validation windows. Only 29 improved after refitting.
 - **Low-speed gating.** The selected gate cut hold ADE by 0.052 m but increased start FDE by 0.106 m. This exceeded the 0.10 m development tolerance.
 - **Lead motion.** Among 86 consecutive start segments, 21 showed a candidate moving off before the ego vehicle. The median observed lead was 1.5 s. The [exploratory replay](results/replay.csv) reuses these cases and needs fresh logs for confirmation.
+
+## Follow-up experiment
+
+[Learning when to retain the motion residual](docs/learned_gate.md) compares ego-only and interaction gates on previously analyzed nuPlan Mini drives. The base model stays frozen.
+## Top-K PyTorch experiments
+
+[Protocol, validation metrics and masked controls](docs/topk.md). The cross-attention and pooling models are experimental. PyTorch is only required for these models and their tests.
+## Temporal Transformer
+
+[Frozen Pittsburgh evaluation and reproduction steps](docs/temporal.md). Across 40 held-out drives the temporal model reduced ADE by 8.25% versus Motion. Its matched control performed better during starts.

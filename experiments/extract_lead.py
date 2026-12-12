@@ -8,10 +8,13 @@ from collections import defaultdict
 out = OUT
 root = Path(sys.argv[1])
 folder = Path(sys.argv[2])
+partition = sys.argv[3] if len(sys.argv) > 3 else "test"
+if partition not in ("dev", "test"):
+    raise ValueError("Expected dev or test")
 with np.load(folder / "target.npz") as z:
     ids = {(l, t): str(k) for l, t, k in zip(z["log"], z["T"], z["lead"])}
 logs = defaultdict(list)
-for r in csv.DictReader((folder / "test_cases.csv").open()):
+for r in csv.DictReader((folder / f"{partition}_cases.csv").open()):
     if float(r["speed"]) < 0.5:
         logs[r["log"]].append(r)
 records = []
@@ -101,5 +104,7 @@ for name, rs in logs.items():
                 axis=u.tolist(),
             )
             records.append(r)
-assert len(records) == 4377
-(out / "trace.json").write_text(json.dumps(records))
+assert len(records) == {"test": 4377, "dev": 7141}[partition]
+(out / ("trace.json" if partition == "test" else "dev_trace.json")).write_text(
+    json.dumps(records)
+)
