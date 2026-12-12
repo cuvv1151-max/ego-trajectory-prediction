@@ -138,3 +138,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [BC regularization sweep](docs/regularized.md). At weight 0.5, start crossings rose from 42.20% to 50.35% relative to unregularized fine-tuning. Hold crossings rose from 6.02% to 9.24%, below the 10.74% observed with BC alone. This comparison uses development replay.
 
 ![BC weight sweep](figures/regularized.png)
+
+### Online trajectory consensus
+
+[Three frozen policies replan from a shared state](docs/consensus.md). Choosing the medoid reduced mean error from 1.794 to 1.707 m and hold crossings from 9.24% to 5.12% relative to the average single-policy result on 17 development drives. Serial CPU planning took about three times as long.
+
+![Consensus replay](figures/consensus.png)
