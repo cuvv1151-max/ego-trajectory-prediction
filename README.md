@@ -126,3 +126,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Offline oracle analysis](docs/oracle.md) found a crossing option in every initial start and hold candidate set. Across 161 missed start runs, PPO V3 never selected a crossing plan in 160. A future-informed selector reduced start tracking error but increased map departures. These results use development replay only.
 
 ![Candidate ranking and oracle replay](figures/oracle.png)
+
+### Behavior cloning and PPO fine-tuning
+
+[Training on minimum-ADE candidate labels](docs/bc.md) yielded 1.804 m mean error for BC across 1,652 development episodes. PPO fine-tuning reduced hold crossings from 10.74% to 6.02% while reducing start crossings from 50.71% to 42.20%.
+
+![Cloning and PPO replay results](figures/bc.png)

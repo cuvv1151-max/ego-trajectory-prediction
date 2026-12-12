@@ -47,7 +47,7 @@ class Selector:
         self.batch = []
 
     @torch.no_grad()
-    def plan(self, mode, pose, raw, actors):
+    def encode_candidates(self, pose, raw, actors):
         pred,prior,x,a,f = self.generator.candidates("multi",pose,raw,actors)
         maps = torch.from_numpy(map_features(pred.numpy(),pose,self.generator.layers))
         z = torch.cat(features(x,a,pred,prior,f,maps),2)
@@ -55,6 +55,12 @@ class Selector:
         use_lead = self.variant == "ppo_v3"
         if use_lead:
             obs = torch.cat([obs, interactions(x, pred)], 2)
+        return pred, prior, obs
+
+    @torch.no_grad()
+    def plan(self, mode, pose, raw, actors):
+        pred, prior, obs = self.encode_candidates(pose, raw, actors)
+        use_lead = self.variant == "ppo_v3"
         if self.model is None:
             self.model = (LeadActorCritic if use_lead else ActorCritic)(obs.size(-1))
         dist,v = self.model(obs,prior)
