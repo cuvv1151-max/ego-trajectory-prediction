@@ -1,0 +1,17 @@
+artifacts/
+data/
+*.db
+*.npz
+*.npy
+*.pt
+*.pth
+*.zip
+*.tgz
+*.json
+.env*
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/

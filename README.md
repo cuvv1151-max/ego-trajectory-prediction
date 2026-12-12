@@ -1,0 +1,64 @@
+# Ego trajectory prediction
+
+Predict six future ego positions (3 s) from five observed poses (2 s) and a nearby vehicle track. A small NumPy network learns a correction to constant-velocity extrapolation. The model trains on nuScenes only.
+
+**Key result.** On 9,258 held-out nuPlan Mini windows, the frozen model reduced average displacement error by **26.8%** relative to constant velocity. A low-speed gate improved the overall average but increased error during starts. The ungated model remains the default.
+
+![Mean displacement error for the two datasets](figures/model_comparison.png)
+
+## Results
+
+| Evaluation split | Windows | Model | ADE (m) ↓ | FDE (m) ↓ |
+|---|---:|---|---:|---:|
+| nuScenes validation | 5,088 | Constant velocity | 1.218 | 2.656 |
+| nuScenes validation | 5,088 | Residual MLP | **0.808** | **1.850** |
+| nuPlan Mini external | 9,258 | Constant velocity | 0.753 | 1.660 |
+| nuPlan Mini external | 9,258 | Frozen residual MLP | **0.552** | **1.283** |
+
+ADE averages Euclidean distance across all six horizons. FDE measures the final horizon. Model entries average metrics across seeds 17, 37 and 73. Compare models within each split because vehicle categories and driving conditions differ.
+
+[Experiment report](docs/experiment_report.md) · [Per-seed metrics](results/metrics.csv) · [Direction ablation](results/direction.csv) · [Low-speed results](results/test_scores.csv)
+
+## Method
+
+![Synthetic example of the observed and forecast positions](figures/trajectory_prediction.png)
+
+1. Express positions in the current ego frame with forward x and left y. Reject adjacent intervals outside 0.35–0.65 seconds.
+2. Pick the closest forward vehicle inside a 40 m by 4 m corridor. This geometric proxy can select oncoming traffic.
+3. Feed 21 features into a 48-unit tanh network. Add its 12 outputs to the six constant-velocity positions. Fit all scaling parameters on training rows only.
+
+This is an offline forecasting study using annotated tracks. It does not evaluate perception noise, driving safety or closed-loop planning.
+
+## Reproduce
+
+Run from the repository root with Python 3.13 in a virtual environment. The tests and plots run without either dataset.
+
+~~~bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python -m experiments.figures
+~~~
+
+Obtain [nuScenes v1.0-trainval metadata](https://www.nuscenes.org/nuscenes) and [nuPlan v1.1 Mini logs](https://www.nuscenes.org/nuplan) under their respective terms. Replace the example paths below. The first directory contains sample.json and the second contains 64 SQLite databases. Raw images, point clouds and maps are unnecessary.
+
+~~~bash
+python -m experiments.train /path/to/v1.0-trainval
+python -m src.datasets.nuplan /path/to/data/cache/mini
+python -m experiments.evaluate
+python -m experiments.direction_filter /path/to/v1.0-trainval
+python -m experiments.lock
+python -m experiments.low_speed_gate dev
+python -m experiments.low_speed_gate test
+python -m experiments.extract_lead /path/to/data/cache/mini artifacts
+python -m experiments.lead_start_analysis
+~~~
+
+The scripts write local checkpoints, arrays, splits and detailed CSVs to **artifacts/**. Reference tables in **results/** remain unchanged. The default configuration targets the exact releases above. Evaluation checks the original source metrics with an absolute tolerance of 1e-8 m. Changing seeds or data requires separate reference tables. Use a fresh output directory for modified protocols.
+
+## Failure analysis
+
+![Start error rises when the low-speed gate suppresses residuals](figures/failure_cases.png)
+
+- **Direction filtering.** Removing apparent oncoming vehicles changed 59 validation windows. Only 29 improved after refitting.
+- **Low-speed gating.** The selected gate cut hold ADE by 0.052 m but increased start FDE by 0.106 m. This exceeded the 0.10 m development tolerance.
+- **Lead motion.** Among 86 consecutive start segments, 21 showed a candidate moving off before the ego vehicle. The median observed lead was 1.5 s. The [exploratory replay](results/replay.csv) reuses these cases and needs fresh logs for confirmation.

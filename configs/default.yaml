@@ -1,0 +1,5 @@
+seeds: [17, 37, 73]
+epochs: 30
+batch_size: 256
+forward_m: 40
+lateral_m: 2
