@@ -120,3 +120,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Seven additional actor weights](docs/ppo_v3.md) reduced six-second mean error from 1.948 to 1.926 m on 32 held-out Pittsburgh drives. The share reaching 2 m during recorded starts fell from 44.64% to 43.61%. Only 27 of 227 starts had a retained lead moving forward above 0.5 m/s at the initial decision.
 
 ![PPO V3 effects on held-out drives](figures/ppo_v3.png)
+
+### Candidate ranking at low speed
+
+[Offline oracle analysis](docs/oracle.md) found a crossing option in every initial start and hold candidate set. Across 161 missed start runs, PPO V3 never selected a crossing plan in 160. A future-informed selector reduced start tracking error but increased map departures. These results use development replay only.
+
+![Candidate ranking and oracle replay](figures/oracle.png)

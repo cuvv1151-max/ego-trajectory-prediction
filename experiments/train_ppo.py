@@ -65,6 +65,9 @@ class Selector:
             action = dist.logits.argmax(1)
         else:
             raise ValueError(mode)
+        return self.select(pose, pred, action)
+
+    def select(self, pose, pred, action):
         return pred[torch.arange(len(pose)),action].numpy()
 
     def rollout(self, data, mode):
