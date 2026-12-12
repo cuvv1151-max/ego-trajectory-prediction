@@ -16,3 +16,13 @@ class PittsburghTests(unittest.TestCase):
         self.assertEqual(result[parent(names[1])],"excluded")
         self.assertEqual(list(result.values()).count("external"),2)
         self.assertEqual(len(result),11)
+
+    def test_reserve_only(self):
+        from experiments.prepare_joint import assign
+        from collections import Counter
+        plan = {str(i): "reserve" for i in range(161)}
+        plan.update(old="external", mini="excluded")
+        result = assign(plan)
+        self.assertEqual(result,assign(dict(reversed(list(plan.items())))))
+        self.assertEqual(set(result),set(plan)-{"old","mini"})
+        self.assertEqual(Counter(result.values()),dict(train=112,dev=17,test=32))

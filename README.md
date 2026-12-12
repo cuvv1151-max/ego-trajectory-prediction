@@ -1,6 +1,6 @@
 # Ego trajectory prediction
 
-Predict six future ego positions (3 s) from five observed poses (2 s) and a nearby vehicle track. A small NumPy network learns a correction to constant-velocity extrapolation. The model trains on nuScenes only.
+Predict six future ego positions (3 s) from five observed poses (2 s) and a nearby vehicle track. A small NumPy network learns a correction to constant-velocity extrapolation. The original model trains on nuScenes only. The later adaptation study also trains on Pittsburgh logs.
 
 **Key result.** On 9,258 held-out nuPlan Mini windows, the frozen model reduced average displacement error by **26.8%** relative to constant velocity. A low-speed gate improved the overall average but increased error during starts. The ungated model remains the default.
 
@@ -69,6 +69,13 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 ## Top-K PyTorch experiments
 
 [Protocol, validation metrics and masked controls](docs/topk.md). The cross-attention and pooling models are experimental. PyTorch is only required for these models and their tests.
+
 ## Temporal Transformer
 
 [Frozen Pittsburgh evaluation and reproduction steps](docs/temporal.md). Across 40 held-out drives the temporal model reduced ADE by 8.25% versus Motion. Its matched control performed better during starts.
+
+## Supervised domain adaptation
+
+[Matched training schedules on 32 new Pittsburgh test drives](docs/joint.md). Sequential fine-tuning reduced Pittsburgh ADE by 20.19% but increased nuScenes ADE by 31.44%. Mixed batches reduced Pittsburgh ADE by 16.77% with a 2.13% increase on nuScenes.
+
+![Cross-domain changes in trajectory error](figures/joint_transfer.png)
