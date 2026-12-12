@@ -132,3 +132,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Training on minimum-ADE candidate labels](docs/bc.md) yielded 1.804 m mean error for BC across 1,652 development episodes. PPO fine-tuning reduced hold crossings from 10.74% to 6.02% while reducing start crossings from 50.71% to 42.20%.
 
 ![Cloning and PPO replay results](figures/bc.png)
+
+### Retaining behavior cloning during PPO
+
+[BC regularization sweep](docs/regularized.md). At weight 0.5, start crossings rose from 42.20% to 50.35% relative to unregularized fine-tuning. Hold crossings rose from 6.02% to 9.24%, below the 10.74% observed with BC alone. This comparison uses development replay.
+
+![BC weight sweep](figures/regularized.png)

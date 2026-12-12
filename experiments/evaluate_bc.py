@@ -16,7 +16,7 @@ from src.models.lead_policy import LeadActorCritic
 METHODS = ("original", "ppo_v3", "bc", "bc_ppo")
 
 
-def replay(path, seed):
+def replay(path, seed, regularized=False):
     assert seed in SEEDS
     torch.set_num_threads(3)
     d = read_replay("dev")
@@ -26,7 +26,17 @@ def replay(path, seed):
     layers = read_map(path)
     rings = list(layers[1].values()) + layers[2]
     result = dict(idx=d["idx"], parent=d["parent"])
-    for name in METHODS:
+    methods = METHODS
+    prefix = "bc"
+    if regularized:
+        from experiments.train_regularized import WEIGHTS
+        methods = tuple(WEIGHTS)
+        prefix = "reg"
+        with np.load(OUT / f"bc_metrics_{seed}.npz") as base:
+            for key in ("idx", "parent"):
+                np.testing.assert_array_equal(base[key], d[key])
+            result.update({k:base[k] for k in base if k.startswith(("bc/", "bc_ppo/"))})
+    for name in methods:
         if name in ("original", "ppo_v3"):
             source = "loop" if name == "original" else "ppo_v3_dev"
             with np.load(OUT / f"{source}_{seed}.npz") as z:
@@ -36,6 +46,8 @@ def replay(path, seed):
             pack = torch.load(OUT / f"{name}_{seed}.pt", weights_only=True, map_location="cpu")
             assert (pack["seed"], pack["digest"], pack["epochs"]) == (seed, verified(), EPOCHS)
             assert pack["updates"] == (0 if name == "bc" else 6)
+            if regularized:
+                assert pack["bc_weight"] == WEIGHTS[name]
             model = LeadActorCritic(pack["width"])
             model.load_state_dict(pack["state"])
             policy = Selector(layers, d["parent"], seed, model.eval(), "ppo_v3")
@@ -49,18 +61,22 @@ def replay(path, seed):
         for key, value in stats.items():
             result[name + "/" + key] = value
         print(seed, name, flush=True)
-    np.savez(OUT / f"bc_metrics_{seed}.npz", **result)
+    np.savez(OUT / f"{prefix}_metrics_{seed}.npz", **result)
 
 
-def summary():
+COMPARISONS = (("bc", "original"), ("bc", "ppo_v3"), ("bc_ppo", "bc"),
+               ("bc_ppo", "ppo_v3"), ("bc_ppo", "original"))
+
+
+def summary(prefix="bc", methods=METHODS, comparisons=COMPARISONS):
     d = read_replay("dev")
     masks, drives = groups(d), d["parent"]
-    runs = {m:{} for m in METHODS}
+    runs = {m:{} for m in methods}
     for seed in SEEDS:
-        with np.load(OUT / f"bc_metrics_{seed}.npz") as z:
+        with np.load(OUT / f"{prefix}_metrics_{seed}.npz") as z:
             for key in ("idx", "parent"):
                 np.testing.assert_array_equal(z[key], d[key])
-            for name in METHODS:
+            for name in methods:
                 runs[name][seed] = {k.split("/")[1]:z[k] for k in z if k.startswith(name + "/")}
     scores, pairs = [], []
     for name, r in runs.items():
@@ -69,14 +85,13 @@ def summary():
             for group, g in masks.items():
                 for k, v in metrics.items():
                     scores.append([name, seed, group, k, g.sum(), len(set(drives[g])), v[g].mean()])
-    for method, ref in (("bc", "original"), ("bc", "ppo_v3"), ("bc_ppo", "bc"),
-                        ("bc_ppo", "ppo_v3"), ("bc_ppo", "original")):
+    for method, ref in comparisons:
         for group, g in masks.items():
             for k, v in runs[method]["mean"].items():
                 delta = v[g] - runs[ref]["mean"][k][g]
                 pairs.append([method, ref, group, k, *paired(delta, drives[g])])
-    save("bc_scores", "model seed subset metric episodes drives value", scores)
-    save("bc_paired", "model reference subset metric delta low high drives_lower", pairs)
+    save(prefix + "_scores", "model seed subset metric episodes drives value", scores)
+    save(prefix + "_paired", "model reference subset metric delta low high drives_lower", pairs)
 
 
 if __name__ == "__main__":

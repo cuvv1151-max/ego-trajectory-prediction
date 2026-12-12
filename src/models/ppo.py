@@ -36,7 +36,16 @@ def surrogate(ratio, adv, clip=.2):
     return torch.minimum(ratio*adv,ratio.clamp(1-clip,1+clip)*adv).mean()
 
 
-def update(net, optimizer, batch, reward):
+def imitation_loss(net, demos, count, generator):
+    x, prior, target = demos
+    ids = torch.randint(len(target), (count,), generator=generator)
+    dist, _ = net(x[ids], prior[ids])
+    return -dist.log_prob(target[ids]).mean()
+
+
+def update(net, optimizer, batch, reward, *, bc_weight=0., demos=None, generator=None):
+    if bc_weight < 0 or (bc_weight and (demos is None or generator is None)):
+        raise ValueError("Positive BC weights require demonstrations and a dedicated RNG")
     obs, prior, action, old_logp, val = [torch.stack(v) for v in zip(*batch)]
     adv, target = advantages(reward,val)
     adv = (adv-adv.mean())/adv.std().clamp_min(1e-6)
@@ -50,6 +59,8 @@ def update(net, optimizer, batch, reward):
             ratio = delta.exp()
             value_loss = .5*(v-target[i]).square().mean()
             loss = -surrogate(ratio,adv[i]) + .5*value_loss - .01*dist.entropy().mean()
+            if bc_weight:
+                loss = loss + bc_weight * imitation_loss(net, demos, len(i), generator)
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             nn.utils.clip_grad_norm_(net.parameters(),.5,error_if_nonfinite=True)
