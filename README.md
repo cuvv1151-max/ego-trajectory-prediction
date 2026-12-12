@@ -91,3 +91,15 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Four-query decoder and matched single-query experiment](docs/multimodal.md). Pittsburgh development minADE@4 reached 0.3016 m. The highest-ranked trajectory scored 0.5904 m ADE versus 0.5435 m for the matched single query. Start cases expose a ranking problem.
 
 ![A start missed by the top prediction](figures/multimodal.png)
+
+## Trajectory ranking
+
+[Drive-level cross-validation on Pittsburgh development data](docs/ranking.md). Reranking four frozen candidates reduced ADE from 0.5904 to 0.5409 m. False starts during holds increased. The difference from the single-query decoder remained inconclusive.
+
+![Selecting one trajectory](figures/ranking.png)
+
+## Closed-loop ego replay
+
+[Six-second simulation on 1,652 development scenes](docs/closed_loop.md). Replanning with reranked trajectories reduced outside-map episodes from 14.99% to 8.07% versus the highest score. Traffic follows recorded tracks and does not react to the simulated ego.
+
+![Pittsburgh closed-loop results](figures/closed_loop.png)
