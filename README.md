@@ -114,3 +114,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Quadrupling the progress weight](docs/ppo_v2.md) gained 0.49 m in six seconds. Moving episodes accounted for 96.8% of the gain. The share reaching 2 m rose in both recorded starts and holds, and map departures increased by 1.05 percentage points. The supervised reranker remains the reference.
 
 ![PPO progress and low-speed trade-offs](figures/ppo_v2.png)
+
+### PPO low-speed lead interactions
+
+[Seven additional actor weights](docs/ppo_v3.md) reduced six-second mean error from 1.948 to 1.926 m on 32 held-out Pittsburgh drives. The share reaching 2 m during recorded starts fell from 44.64% to 43.61%. Only 27 of 227 starts had a retained lead moving forward above 0.5 m/s at the initial decision.
+
+![PPO V3 effects on held-out drives](figures/ppo_v3.png)

@@ -11,6 +11,7 @@ from experiments.prepare_ranking import map_features
 from experiments.evaluate_loop import align, contacts, off_map
 from experiments.evaluate_multimodal import save
 from src.features.hdmap import read_map
+from src.models.lead_policy import LeadActorCritic, interactions
 from src.models.ppo import ActorCritic, update
 from src.models.ranking import features
 from src.models.bicycle import DT
@@ -19,7 +20,7 @@ from src.models.bicycle import DT
 def read_replay(part):
     verified()
     plan = json.loads((OUT/"split.json").read_text())
-    name = {"train":"ppo_train","dev":"replay"}[part]
+    name = {"train":"ppo_train","dev":"replay","test":"ppo_test"}[part]
     with np.load(OUT/(name+".npz")) as z:
         data = dict(z)
     assert all(plan[d]==part for d in set(data["parent"]))
@@ -39,7 +40,8 @@ def sample(d, ids):
 
 
 class Selector:
-    def __init__(self,layers,drives,seed,model=None):
+    def __init__(self,layers,drives,seed,model=None,variant='ppo'):
+        self.variant = variant
         self.generator = Policy(layers,drives,seed,load_rankers=False)
         self.model = model
         self.batch = []
@@ -50,8 +52,11 @@ class Selector:
         maps = torch.from_numpy(map_features(pred.numpy(),pose,self.generator.layers))
         z = torch.cat(features(x,a,pred,prior,f,maps),2)
         obs = z.sign()*torch.log1p(z.abs())
+        use_lead = self.variant == "ppo_v3"
+        if use_lead:
+            obs = torch.cat([obs, interactions(x, pred)], 2)
         if self.model is None:
-            self.model = ActorCritic(obs.size(-1))
+            self.model = (LeadActorCritic if use_lead else ActorCritic)(obs.size(-1))
         dist,v = self.model(obs,prior)
         if mode=="sample":
             action = dist.sample()
@@ -68,7 +73,7 @@ class Selector:
                    data["boxes"],data["offsets"])
 
 
-WEIGHTS = {"ppo": .05, "ppo_v2": .20}
+WEIGHTS = {"ppo": .05, "ppo_v2": .20, "ppo_v3": .05}
 
 
 def progress_term(disp, ref):
@@ -101,7 +106,7 @@ def train(path, variant="ppo"):
     print(len(data["idx"]),"episodes",len(set(data["parent"])),"training drives",flush=True)
     for seed in SEEDS:
         torch.manual_seed(seed)
-        selector = Selector(layers,data["parent"],seed)
+        selector = Selector(layers,data["parent"],seed,variant=variant)
         order = np.random.default_rng(seed).permutation(len(data["idx"]))
         for j,ids in enumerate(np.array_split(order,6),1):
             d = sample(data,ids)

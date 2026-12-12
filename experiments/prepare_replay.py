@@ -13,7 +13,7 @@ ROOT = Path("artifacts/joint")
 
 
 def prepare(archive, part="dev"):
-    if part not in ("train", "dev"):
+    if part not in ("train", "dev", "test"):
         raise ValueError(part)
     split = json.loads((ROOT/"split.json").read_text())
     selected = sorted((d for d,v in split.items() if v==part),
@@ -31,7 +31,7 @@ def prepare(archive, part="dev"):
     with zipfile.ZipFile(archive) as z:
         files = sorted(k for k in z.namelist() if k.endswith(".db") and
                        (re.sub(r"_\d+_\d+$","",Path(k).stem)) in selected)
-        assert files and (part=="train" or len(files)==127)
+        assert files and (part!="dev" or len(files)==127)
         for j,member in enumerate(files):
             with closing(sqlite3.connect(":memory:")) as db:
                 db.deserialize(z.read(member))
@@ -83,7 +83,7 @@ def prepare(archive, part="dev"):
     assert np.isfinite(boxes).all() and (boxes[:,4:]>0).all()
     print("kept/skipped/drives/boxes",len(trials),skipped,len(set(parents[trials])),len(boxes))
     assert set(parents[trials])==set(selected)
-    name = "replay.npz" if part=="dev" else "ppo_train.npz"
+    name = "replay.npz" if part=="dev" else f"ppo_{part}.npz"
     np.savez(ROOT/name,idx=trials,poses=states,times=times,boxes=boxes,
              offsets=counts,T=tokens[trials],parent=parents[trials])
 
