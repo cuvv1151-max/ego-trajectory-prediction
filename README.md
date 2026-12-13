@@ -192,3 +192,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [The Boston evaluation](docs/boston.md) used 2,101 replay episodes from 32 parent drives. Calibration raised start crossing from 63.99% to 64.72% and false departures from 8.26% to 8.55%. The student remains the reference. The upstream nuScenes training data includes Boston.
 
 ![Pittsburgh and Boston calibration effects](figures/boston.png)
+
+### Moving-lead features and braking
+
+[Braking experiments](docs/braking.md) compared motion features with inverse time to collision, inverse headway and lead speed trends. The small Pittsburgh slowing improvement did not transfer to Boston. In 246 of 369 Boston slowing episodes the initial forward strip contained no candidate. We kept the student and the original lane filter.
+
+![Braking feature coverage and effects](figures/braking.png)
