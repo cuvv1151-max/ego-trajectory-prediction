@@ -1,5 +1,5 @@
 """Join replay timestamps to recorded traffic light states without forward filling."""
-from contextlib import closing
+from contextlib import closing, nullcontext
 from pathlib import Path
 import re
 import sqlite3
@@ -12,7 +12,7 @@ FRAMES = list(range(5)) + list(range(9, 60, 5))
 
 
 def extract(archive, part):
-    file = {"train":"ppo_train", "dev":"replay"}[part]
+    file = {"train":"ppo_train", "dev":"replay", "test":"ppo_test"}[part]
     with np.load(ROOT / (file + ".npz")) as cache:
         tokens, parents, times = cache["T"], cache["parent"], cache["times"][:, FRAMES]
     anchors = {bytes.fromhex(t):i for i, t in enumerate(tokens)}
@@ -20,13 +20,17 @@ def extract(archive, part):
     selected = set(parents)
     matched = set()
     rows = []
-    with zipfile.ZipFile(archive) as z:
-        files = sorted(k for k in z.namelist() if k.endswith(".db") and
+    local = archive.is_dir()
+    with (nullcontext(None) if local else zipfile.ZipFile(archive)) as z:
+        names = (p.name for p in archive.glob("*.db")) if local else z.namelist()
+        files = sorted(k for k in names if k.endswith(".db") and
                        re.sub(r"_\d+_\d+$", "", Path(k).stem) in selected)
         for j, member in enumerate(files):
             parent = re.sub(r"_\d+_\d+$", "", Path(member).stem)
-            with closing(sqlite3.connect(":memory:")) as db:
-                db.deserialize(z.read(member))
+            uri = (archive / member).resolve().as_uri() + "?mode=ro&immutable=1" if local else ":memory:"
+            with closing(sqlite3.connect(uri, uri=local)) as db:
+                if not local:
+                    db.deserialize(z.read(member))
                 db.execute("pragma query_only=ON")
                 frames = {(s,t):k for k,s,t in db.execute(
                     "select token,scene_token,timestamp from lidar_pc where scene_token is not null")}

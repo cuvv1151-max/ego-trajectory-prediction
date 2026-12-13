@@ -177,6 +177,12 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 
 ### Six-second false departure mining
 
-[Replay mining and calibration](docs/departures.md) found 80 unique training holds with false departures. On development, a penalty of 0.75 raised start crossings from 53.90% to 56.38% at the same three-seed mean hold crossing rate of 11.65%. The penalty was selected on development and awaits independent validation.
+[Replay mining and calibration](docs/departures.md) found 80 unique training holds with false departures. On development, a penalty of 0.75 raised start crossings from 53.90% to 56.38% at the same three-seed mean hold crossing rate of 11.65%. The penalty was selected on development and frozen for the historical holdout comparison below.
 
 ![False departure timing and calibration](figures/departures.png)
+
+### Frozen historical holdout comparison
+
+[Replaying 3,341 scenes from 32 Pittsburgh drives](docs/holdout.md) raised start crossing from 52.42% to 53.01% with the calibrated model. Hold crossing also rose from 8.35% to 8.45%, so we retained the student. Earlier supervised and PPO studies used these drives for evaluation.
+
+![Paired holdout results](figures/holdout.png)

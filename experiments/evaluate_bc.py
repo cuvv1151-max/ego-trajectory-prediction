@@ -68,8 +68,8 @@ COMPARISONS = (("bc", "original"), ("bc", "ppo_v3"), ("bc_ppo", "bc"),
                ("bc_ppo", "ppo_v3"), ("bc_ppo", "original"))
 
 
-def summary(prefix="bc", methods=METHODS, comparisons=COMPARISONS):
-    d = read_replay("dev")
+def summary(prefix="bc", methods=METHODS, comparisons=COMPARISONS, part="dev"):
+    d = read_replay(part)
     masks, drives = groups(d), d["parent"]
     runs = {m:{} for m in methods}
     for seed in SEEDS:

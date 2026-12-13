@@ -1,0 +1,13 @@
+seed,subset,metric,episodes,student,candidate,added,removed
+17,start,reaches_2m,227,135,138,3,0
+17,hold,reaches_2m,663,93,94,1,0
+17,all,overlap,3341,172,172,2,2
+17,all,off_map,3341,317,318,1,0
+37,start,reaches_2m,227,105,106,1,0
+37,hold,reaches_2m,663,18,20,2,0
+37,all,overlap,3341,189,188,2,3
+37,all,off_map,3341,275,277,2,0
+73,start,reaches_2m,227,117,117,0,0
+73,hold,reaches_2m,663,55,54,0,1
+73,all,overlap,3341,176,176,0,0
+73,all,off_map,3341,283,283,0,0
