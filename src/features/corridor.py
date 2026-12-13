@@ -19,7 +19,7 @@ def compatible(prev, lane, graph):
     return prev != 0 and (prev == lane or lane in graph[prev])
 
 
-def fill(x, history, times, boxes, offsets, frames, layers):
+def fill(x, history, times, boxes, offsets, frames, layers, selected=None):
     """Mutate only missing lead fields. Return per-episode diagnostics."""
     lines, _, _, graph = layers
     lengths = {k:np.linalg.norm(np.diff(v,axis=0),axis=1).sum() for k,v in lines.items()}
@@ -93,6 +93,8 @@ def fill(x, history, times, boxes, offsets, frames, layers):
                   abs(local[1,1])-abs(local[0,1])>.2)
         info[i,:4] = [1 if k==road[a] else 2,gap,inward,speed[1]-speed[0]>.5]
         info[i,6] = abs(geo[a,3])
+        if selected is not None:
+            selected(i, gap, geo[a], geo[b], tr, k != road[a])
         x[i,12:17] = [1,*local[0],1,(local[0,0]-local[1,0]+x[i,6])/dt]
         x[i,19:21] = [1,t @ local[:,0]/(t @ t)]
     return info

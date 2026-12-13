@@ -204,3 +204,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [The lane topology experiment](docs/corridor.md) filled 56 of 224 empty initial lead slots on Pittsburgh development slowing episodes and 16 of 246 in Boston. Both direct insertion and moving-only insertion increased overall replay error. The original selector remains active by default.
 
 ![Directed lane search results](figures/corridor.png)
+
+### Lane-relative residual scoring
+
+[Matched Cartesian and Frenet branches](docs/frenet.md) preserve the original lead inputs. On slowing episodes with an initial proposal, the Frenet branch lowered six-second error by 14.27 cm in Pittsburgh development and raised it by 9.70 cm in the smaller Boston subset. We kept the student.
+
+![Initial proposal comparison](figures/frenet.png)

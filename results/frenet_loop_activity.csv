@@ -1,0 +1,13 @@
+city,model,seed,initial,ever,decisions
+dev,cartesian,17,183,331,1928
+dev,frenet,17,183,331,1933
+dev,cartesian,37,183,321,1943
+dev,frenet,37,183,321,1953
+dev,cartesian,73,183,320,1951
+dev,frenet,73,183,320,1954
+boston,cartesian,17,84,201,809
+boston,frenet,17,84,201,813
+boston,cartesian,37,84,205,815
+boston,frenet,37,84,205,810
+boston,cartesian,73,84,208,828
+boston,frenet,73,84,208,826
