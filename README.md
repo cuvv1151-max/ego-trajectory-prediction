@@ -225,3 +225,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 ### Frozen student diagnostics
 
 [Candidate coverage, traffic masking and temperature experiments](docs/bottleneck.md) separate errors in scoring from missing candidate trajectories on Boston development drives. Run diagnose.cmd for the cached temperature sweep.
+
+### Scoring and closed-loop behavior
+
+[Temperature and ranking ablation](docs/score_calibration.md) reduced open-loop ADE but increased false departures on Boston development drives. The frozen student remains the reference.
+
+![Scoring ablations](figures/score_calibration.png)
