@@ -231,3 +231,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Temperature and ranking ablation](docs/score_calibration.md) reduced open-loop ADE but increased false departures on Boston development drives. The frozen student remains the reference.
 
 ![Scoring ablations](figures/score_calibration.png)
+
+### Ego-conditioned cross-attention
+
+[Four-head attention and matched uniform pooling](docs/cross_attention.md) produced similar development replay errors. The Single branch remains the candidate for independent confirmation.
+
+![Cross-attention comparisons](figures/cross.png)
