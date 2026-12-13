@@ -249,3 +249,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Six matched intent experiments](docs/intent_balance.md) recovered some previously missed starts. Balanced sampling improved slowing error but increased classification false positives. The frozen student remains the reference.
 
 ![Low-speed tradeoffs](figures/intent_balance.png)
+
+### Directed lane proposals
+
+[Matched four- and eight-candidate experiments](docs/route_bank.md) reduced turn misses to 21.21% with Map-8 versus 30.68% for Arc-8. Closed-loop turn error fell relative to the student, but false departures increased.
+
+![Selected Boston turn examples](figures/route_bank.png)
