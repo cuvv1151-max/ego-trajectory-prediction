@@ -168,3 +168,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Signal association and replay](docs/signals.md) linked an agreed initial color to 315 of 1,652 development episodes. Only 22 eligible training anchors showed green. Adding signal features changed start crossings from 53.90% to 54.96% and hold crossings from 11.65% to 11.55%. The distilled student remains the reference.
 
 ![Signal coverage](figures/signals.png)
+
+### Low-speed event mining
+
+[Mining 88 additional Pittsburgh training drives](docs/mining.md) yielded 7,610 low-speed examples. Weighting difficult holds raised start crossings from 53.90% to 59.22% but also raised false departures from 11.65% to 13.15% in six-second development replay. We kept the distilled student.
+
+![Low-speed replay comparison](figures/mining.png)

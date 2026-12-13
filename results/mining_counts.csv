@@ -1,0 +1,11 @@
+category,raw,independently_spaced,selected,drives
+red_to_green,167,61,22,19
+green_start,38,18,18,15
+lead_start,676,399,390,77
+red_stop,2914,725,699,87
+junction_creep,1988,940,654,86
+green_low,244,54,49,33
+red_hold,37869,4112,3189,86
+start,8908,2690,2132,87
+hold,56535,6410,4725,87
+creep,3746,1869,753,86
