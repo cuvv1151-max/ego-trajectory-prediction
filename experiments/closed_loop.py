@@ -10,7 +10,7 @@ from src.features.hdmap import read_map
 from src.models.bicycle import DT, step, pursuit, world_plan
 
 
-def run(policy, mode, warm, ts, boxes, offsets):
+def run(policy, mode, warm, ts, boxes, offsets, lead_hook=None):
     n = len(warm)
     history = warm.copy()
     times = ts.copy()
@@ -26,6 +26,8 @@ def run(policy, mode, warm, ts, boxes, offsets):
                 frames = frames[1:]+[4+tick]
             if mode!="coast":
                 raw,actors = observations(history,times,boxes,offsets,frames)
+                if lead_hook is not None:
+                    lead_hook(raw,history,times,boxes,offsets,frames)
                 local = policy.plan(mode,state[:,:3],raw,actors)
                 plan = world_plan(state[:,:3],local)
         command = np.zeros((n,2)) if mode=="coast" else pursuit(state,plan,(tick%5)*DT)

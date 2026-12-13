@@ -1,0 +1,13 @@
+city,model,seed,initial,ever,decisions
+dev,corridor,17,183,331,1609
+dev,moving,17,7,36,101
+dev,corridor,37,183,321,1679
+dev,moving,37,7,25,88
+dev,corridor,73,183,320,1783
+dev,moving,73,7,33,105
+boston,corridor,17,84,201,705
+boston,moving,17,28,91,295
+boston,corridor,37,84,205,694
+boston,moving,37,28,95,288
+boston,corridor,73,84,208,757
+boston,moving,73,28,95,316

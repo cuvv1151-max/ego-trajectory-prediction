@@ -198,3 +198,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Braking experiments](docs/braking.md) compared motion features with inverse time to collision, inverse headway and lead speed trends. The small Pittsburgh slowing improvement did not transfer to Boston. In 246 of 369 Boston slowing episodes the initial forward strip contained no candidate. We kept the student and the original lane filter.
 
 ![Braking feature coverage and effects](figures/braking.png)
+
+### Directed lane search
+
+[The lane topology experiment](docs/corridor.md) filled 56 of 224 empty initial lead slots on Pittsburgh development slowing episodes and 16 of 246 in Boston. Both direct insertion and moving-only insertion increased overall replay error. The original selector remains active by default.
+
+![Directed lane search results](figures/corridor.png)

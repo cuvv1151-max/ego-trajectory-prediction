@@ -1,0 +1,13 @@
+city,subset,episodes,empty,filled,same,successor,inward,lead_drop,curved,history_reject,fork,red_stop,junction,slow_track,near_strip,approach_proxy
+train,all,2115,1475,246,191,55,0,4,31,30,309,47,361,228,54,5
+train,slowing,398,272,68,65,3,0,1,4,2,135,47,38,64,17,1
+train,slowing_empty,272,272,68,65,3,0,1,4,2,135,22,19,64,17,1
+train,slowing_filled,68,68,68,65,3,0,1,4,0,51,1,2,64,17,1
+dev,all,1652,1117,183,146,37,0,0,16,29,256,31,276,176,39,0
+dev,slowing,342,224,56,52,4,0,0,2,3,107,31,48,55,10,0
+dev,slowing_empty,224,224,56,52,4,0,0,2,3,107,15,24,55,10,0
+dev,slowing_filled,56,56,56,52,4,0,0,2,0,37,4,3,55,10,0
+boston,all,2101,1470,84,40,44,0,3,22,43,466,38,518,55,12,6
+boston,slowing,369,246,16,7,9,0,0,6,5,141,36,70,11,3,0
+boston,slowing_empty,246,246,16,7,9,0,0,6,5,141,22,42,11,3,0
+boston,slowing_filled,16,16,16,7,9,0,0,6,0,5,0,6,11,3,0
