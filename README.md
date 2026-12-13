@@ -144,3 +144,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Three frozen policies replan from a shared state](docs/consensus.md). Choosing the medoid reduced mean error from 1.794 to 1.707 m and hold crossings from 9.24% to 5.12% relative to the average single-policy result on 17 development drives. Serial CPU planning took about three times as long.
 
 ![Consensus replay](figures/consensus.png)
+
+### Single-model trajectory distillation
+
+[Distilling the medoid ensemble](docs/distill.md) reduced CPU batch latency from 274 to 92 ms. The student averaged 1.744 m position error on development replay. Hold crossings rose from 5.12% for the teacher to 11.65% for the student, above the 6% goal.
+
+![Distillation results](figures/distill.png)
