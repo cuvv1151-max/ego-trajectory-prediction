@@ -1,0 +1,11 @@
+split,subset,initial_red,later_green,always_red,incomplete_no_green
+train,all,406,15,334,57
+train,start,48,9,6,33
+train,hold,276,0,272,4
+train,creep,12,0,6,6
+train,moving,70,6,50,14
+dev,all,309,10,253,46
+dev,start,30,6,5,19
+dev,hold,216,2,204,10
+dev,creep,13,1,5,7
+dev,moving,50,1,39,10

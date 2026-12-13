@@ -162,3 +162,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Four-class motion prediction](docs/intent.md) reached 95.32% accuracy but missed every creep case. Inverse-count weighting raised creep recall to 12.82%. Using class scores to reweight trajectories did not reduce false movement in development replay.
 
 ![Per-class results](figures/intent.png)
+
+### Traffic lights and stop regions
+
+[Signal association and replay](docs/signals.md) linked an agreed initial color to 315 of 1,652 development episodes. Only 22 eligible training anchors showed green. Adding signal features changed start crossings from 53.90% to 54.96% and hold crossings from 11.65% to 11.55%. The distilled student remains the reference.
+
+![Signal coverage](figures/signals.png)

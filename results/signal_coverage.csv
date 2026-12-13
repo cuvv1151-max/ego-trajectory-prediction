@@ -1,0 +1,11 @@
+split,subset,episodes,any_status,approach,missing,conflict,red,green,recent_to_green,recent_to_red
+train,all,2115,955,528,95,13,406,14,1,2
+train,start,142,83,60,6,3,48,3,0,0
+train,hold,405,351,303,23,4,276,0,0,0
+train,creep,31,22,12,0,0,12,0,0,0
+train,moving,1537,499,153,66,6,70,11,1,2
+dev,all,1652,779,412,89,8,309,6,1,0
+dev,start,94,57,34,2,1,30,1,1,0
+dev,hold,332,287,240,24,0,216,0,0,0
+dev,creep,24,21,14,1,0,13,0,0,0
+dev,moving,1202,414,124,62,7,50,5,0,0
