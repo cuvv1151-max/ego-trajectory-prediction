@@ -1,0 +1,17 @@
+model,seed,late_hold_crossings,beyond_half_m_by_3s,beyond_one_m_by_3s
+student,17,53,17,7
+student,37,8,4,3
+student,73,39,8,3
+medoid,fixed,15,6,4
+repeat_r2,17,51,16,6
+repeat_r2,37,8,3,2
+repeat_r2,73,37,7,4
+dagger_r1,17,51,17,7
+dagger_r1,37,9,4,3
+dagger_r1,73,39,8,2
+dagger_r2,17,50,14,7
+dagger_r2,37,9,4,3
+dagger_r2,73,39,8,3
+late_r2,17,52,13,7
+late_r2,37,8,4,2
+late_r2,73,37,7,0

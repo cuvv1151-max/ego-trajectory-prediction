@@ -150,3 +150,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Distilling the medoid ensemble](docs/distill.md) reduced CPU batch latency from 274 to 92 ms. The student averaged 1.744 m position error on development replay. Hold crossings rose from 5.12% for the teacher to 11.65% for the student, above the 6% goal.
 
 ![Distillation results](figures/distill.png)
+
+### Low-speed DAgger
+
+[Two rounds of student-state labeling](docs/dagger.md) produced 11.24% hold crossings versus 11.45% for equal-budget training on logged states. Start crossings fell from 53.90% to 52.13%. The original distilled student remains the single-policy baseline.
+
+![Low-speed DAgger study](figures/dagger.png)
