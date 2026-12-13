@@ -156,3 +156,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Two rounds of student-state labeling](docs/dagger.md) produced 11.24% hold crossings versus 11.45% for equal-budget training on logged states. Start crossings fell from 53.90% to 52.13%. The original distilled student remains the single-policy baseline.
 
 ![Low-speed DAgger study](figures/dagger.png)
+
+### Auxiliary motion classification
+
+[Four-class motion prediction](docs/intent.md) reached 95.32% accuracy but missed every creep case. Inverse-count weighting raised creep recall to 12.82%. Using class scores to reweight trajectories did not reduce false movement in development replay.
+
+![Per-class results](figures/intent.png)
