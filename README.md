@@ -243,3 +243,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Six-class ablation](docs/longitudinal.md) compares historical ego, lead and nearby vehicle inputs. The classifiers missed all 49 three-second starts despite measurable ranking signal.
 
 ![Boston behavior confusion matrices](figures/longitudinal.png)
+
+### Low-speed class imbalance
+
+[Six matched intent experiments](docs/intent_balance.md) recovered some previously missed starts. Balanced sampling improved slowing error but increased classification false positives. The frozen student remains the reference.
+
+![Low-speed tradeoffs](figures/intent_balance.png)
