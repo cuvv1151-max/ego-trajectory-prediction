@@ -237,3 +237,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Four-head attention and matched uniform pooling](docs/cross_attention.md) produced similar development replay errors. The Single branch remains the candidate for independent confirmation.
 
 ![Cross-attention comparisons](figures/cross.png)
+
+### Longitudinal behavior
+
+[Six-class ablation](docs/longitudinal.md) compares historical ego, lead and nearby vehicle inputs. The classifiers missed all 49 three-second starts despite measurable ranking signal.
+
+![Boston behavior confusion matrices](figures/longitudinal.png)
