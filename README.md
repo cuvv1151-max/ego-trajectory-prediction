@@ -186,3 +186,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Replaying 3,341 scenes from 32 Pittsburgh drives](docs/holdout.md) raised start crossing from 52.42% to 53.01% with the calibrated model. Hold crossing also rose from 8.35% to 8.45%, so we retained the student. Earlier supervised and PPO studies used these drives for evaluation.
 
 ![Paired holdout results](figures/holdout.png)
+
+### Boston transfer with frozen checkpoints
+
+[The Boston evaluation](docs/boston.md) used 2,101 replay episodes from 32 parent drives. Calibration raised start crossing from 63.99% to 64.72% and false departures from 8.26% to 8.55%. The student remains the reference. The upstream nuScenes training data includes Boston.
+
+![Pittsburgh and Boston calibration effects](figures/boston.png)

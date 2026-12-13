@@ -1,9 +1,9 @@
-"""Conservative, route-independent traffic light association for Pittsburgh."""
+"""Conservative, route-independent traffic light association for Pittsburgh and Boston."""
 from contextlib import closing
 from pathlib import Path
 import sqlite3
 import numpy as np
-from src.features.hdmap import decode, match, project
+from src.features.hdmap import decode, match, project, map_zone
 
 COLORS = {"red":1, "green":2}
 
@@ -29,7 +29,8 @@ def transition(history):
 
 def read_stops(path, lines):
     with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro", uri=True)) as db:
-        stops = {str(k):(set(map(int, lanes.split(","))), decode(blob, True))
+        zone = map_zone(db)
+        stops = {str(k):(set(map(int, lanes.split(","))), decode(blob, True, zone))
                  for k, lanes, blob in db.execute(
                      "select fid,lane_fids,geom from stop_polygons where stop_polygon_type_fid=2")}
         links = {}
@@ -53,7 +54,8 @@ class SignalContext:
     def __init__(self, path, layers, cache, d):
         self.layers = layers
         self.stops = read_stops(path, layers[0])
-        valid = {k for exits, _ in self.stops.values() for k in exits}
+        # Some mapped exits lack a shared stop line. Only self.stops is queried.
+        valid = {-k for k in layers[0] if k < 0}
         with np.load(cache) as z:
             np.testing.assert_array_equal(z["T"], d["T"])
             np.testing.assert_array_equal(z["times"], d["times"][:, [0,1,2,3,4,*range(9,60,5)]])

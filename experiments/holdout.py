@@ -94,11 +94,15 @@ def freeze():
 def evaluate(path, seed):
     assert seed in SEEDS and manifest() == json.loads(LOCK.read_text())
     torch.set_num_threads(3)
-    d = read_replay("test")
+    replay_pair(path, seed, read_replay("test"), OUT / "signals_test.npz", "holdout")
+
+
+@torch.no_grad()
+def replay_pair(path, seed, d, signals, prefix):
     layers = read_map(path)
     rings = list(layers[1].values()) + layers[2]
     student = load_student(layers, d["parent"], seed, "student")
-    lights = SignalContext(path, layers, OUT / "signals_test.npz", d)
+    lights = SignalContext(path, layers, signals, d)
     adjusted = Policy(student, head_for(seed), lights)
     result = dict(idx=d["idx"], parent=d["parent"])
     for name, policy in zip(MODELS, (student, adjusted)):
@@ -110,10 +114,10 @@ def evaluate(path, seed):
         stats["reaches_2m"] = (peak >= 2).astype(float)
         assert all(np.isfinite(v).all() for v in stats.values())
         result.update({name + "/" + k:v for k,v in stats.items()})
-        np.savez(OUT / f"holdout_{name}_{seed}.npz", idx=d["idx"], trace=trace)
+        np.savez(OUT / f"{prefix}_{name}_{seed}.npz", idx=d["idx"], trace=trace)
         print(seed, name, len(trace), flush=True)
     assert adjusted.tick == 12
-    np.savez(OUT / f"holdout_metrics_{seed}.npz", **result,
+    np.savez(OUT / f"{prefix}_metrics_{seed}.npz", **result,
              lock=hashlib.sha256(LOCK.read_bytes()).hexdigest())
 
 
