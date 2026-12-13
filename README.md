@@ -221,3 +221,7 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Single-token, uniform and attention comparison](docs/neighbors.md) on Boston development drives. A single map-prioritized vehicle reduced six-second slowing error by 3.52 cm relative to the frozen student. Attention showed no clear gain over that simpler branch. Independent confirmation remains open.
 
 ![Boston development replay](figures/neighbors.png)
+
+### Frozen student diagnostics
+
+[Candidate coverage, traffic masking and temperature experiments](docs/bottleneck.md) separate errors in scoring from missing candidate trajectories on Boston development drives. Run diagnose.cmd for the cached temperature sweep.
