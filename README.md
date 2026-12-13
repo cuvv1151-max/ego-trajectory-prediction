@@ -215,3 +215,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Held-out Boston comparison](docs/multicity.md) covers 50 drives and 3,146 replay episodes. The development-selected Pittsburgh-only Frenet branch reduced six-second mean error by 1.53 mm relative to the distilled student. Joint training and fine-tuning did not outperform it. The slowing interval includes zero, so the student remains the project reference.
 
 ![Boston replay changes and drive bootstrap intervals](figures/multicity.png)
+
+### Map-aware traffic pooling
+
+[Single-token, uniform and attention comparison](docs/neighbors.md) on Boston development drives. A single map-prioritized vehicle reduced six-second slowing error by 3.52 cm relative to the frozen student. Attention showed no clear gain over that simpler branch. Independent confirmation remains open.
+
+![Boston development replay](figures/neighbors.png)

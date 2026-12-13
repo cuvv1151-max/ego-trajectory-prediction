@@ -1,0 +1,21 @@
+{
+  "candidate": "single",
+  "guardrails": [
+    "overall mean_error",
+    "overlap",
+    "off_map"
+  ],
+  "primary": "slowing mean_error",
+  "reference": "student",
+  "seeds": [
+    17,
+    37,
+    73
+  ],
+  "split": "5c9b479cbf1d3dd05b1f0c9048b4f7c6c8004b9950068c9781681789d71e4bc1",
+  "weights": {
+    "single_17.pt": "e0c4167aef958cc34fce2e15f063ec2e149f5493b30286b16acfa93f53f3b1c8",
+    "single_37.pt": "f02d66d5fcfb83fd6e084384ca9f3dde7898677dac4bf39b64ce07bcc2af8490",
+    "single_73.pt": "eca286ab4aa5cb3d29e8ad1c269c359399bb642a675bc89370c0af8bfb981a0a"
+  }
+}
