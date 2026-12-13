@@ -174,3 +174,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Mining 88 additional Pittsburgh training drives](docs/mining.md) yielded 7,610 low-speed examples. Weighting difficult holds raised start crossings from 53.90% to 59.22% but also raised false departures from 11.65% to 13.15% in six-second development replay. We kept the distilled student.
 
 ![Low-speed replay comparison](figures/mining.png)
+
+### Six-second false departure mining
+
+[Replay mining and calibration](docs/departures.md) found 80 unique training holds with false departures. On development, a penalty of 0.75 raised start crossings from 53.90% to 56.38% at the same three-seed mean hold crossing rate of 11.65%. The penalty was selected on development and awaits independent validation.
+
+![False departure timing and calibration](figures/departures.png)

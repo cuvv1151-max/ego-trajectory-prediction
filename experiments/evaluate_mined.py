@@ -33,22 +33,23 @@ class Policy:
         return blend(pred, logits.softmax(1)).numpy()
 
 
-def evaluate(path, seed):
+def evaluate(path, seed, modes=MODES, prefix="mining", training="mined_events.npz",
+             source="signal", references=("student", "light")):
     assert seed in SEEDS
     torch.set_num_threads(3)
     d = read_replay("dev")
-    with np.load(OUT / "mined_events.npz") as z:
+    with np.load(OUT / training) as z:
         for k in ("parent", "T"):
             assert set(z[k]).isdisjoint(d[k])
     layers = read_map(path)
     student = load_student(layers, d["parent"], seed, "student")
     lights = SignalContext(path, layers, OUT / "signals_dev.npz", d)
     result = dict(idx=d["idx"], parent=d["parent"])
-    for ref in ("student", "light"):
-        base = checked(OUT / f"signal_metrics_{seed}.npz", d, ref+"/")
+    for ref in references:
+        base = checked(OUT / f"{source}_metrics_{seed}.npz", d, ref+"/")
         result.update({ref + "/" + k:v for k,v in base.items()})
     rings = list(layers[1].values()) + layers[2]
-    for mode in MODES:
+    for mode in modes:
         pack = torch.load(OUT / f"{mode}_{seed}.pt", weights_only=True, map_location="cpu")
         assert (pack["method"], pack["seed"], pack["digest"]) == (mode, seed, verified())
         head = LowSpeedHead()
@@ -63,7 +64,7 @@ def evaluate(path, seed):
         stats["reaches_2m"] = (np.linalg.norm(pose[:, :, :2]-pose[:, :1, :2], axis=2).max(1)>=2).astype(float)
         result.update({mode + "/" + k:v for k,v in stats.items()})
         print(mode, seed, stats["mean_error"].mean(), flush=True)
-    np.savez(OUT / f"mining_metrics_{seed}.npz", **result)
+    np.savez(OUT / f"{prefix}_metrics_{seed}.npz", **result)
 
 
 def aggregate():
