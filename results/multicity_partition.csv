@@ -1,0 +1,8 @@
+partition,drives,scenes,episodes
+train0,30,1993,1820
+train1,30,1975,1822
+train2,30,2012,1854
+train3,30,2105,1920
+dev,30,1842,1683
+test0,25,1765,1605
+test1,25,1689,1541

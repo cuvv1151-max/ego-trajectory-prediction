@@ -1,0 +1,7 @@
+partition,seed,episodes,initial,ever
+test0,17,1605,62,156
+test0,37,1605,62,153
+test0,73,1605,62,156
+test1,17,1541,57,145
+test1,37,1541,57,157
+test1,73,1541,57,146

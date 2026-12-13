@@ -41,8 +41,8 @@ def indices(ts):
     return None
 
 
-def prepare(archive, mini):
-    ROOT.mkdir(exist_ok=True)
+def prepare(archive, mini, root=ROOT, selection=None):
+    root.mkdir(parents=True,exist_ok=True)
     assert manifest() == json.loads(LOCK.read_text())
     excluded = {parent(p) for p in mini.rglob("*.db")}
     if not excluded:
@@ -54,11 +54,12 @@ def prepare(archive, mini):
     with zipfile.ZipFile(archive) as z:
         names = sorted(k for k in z.namelist() if k.endswith(".db"))
         parents = set(map(parent, names))
-        chosen = select(names, excluded | prior)
+        chosen = select(names, excluded | prior) if selection is None else selection
+        assert set(chosen) <= parents - excluded - prior
         files = [k for k in names if parent(k) in chosen]
         plan = dict(drives=chosen, databases=len(files), total=len(parents),
                     excluded=len(parents & (excluded | prior)), freeze=json.loads(LOCK.read_text()))
-        lock = ROOT / "plan.json"
+        lock = root / "plan.json"
         if lock.exists() and json.loads(lock.read_text()) != plan:
             raise ValueError("Selection changed")
         lock.write_text(json.dumps(plan, sort_keys=True, indent=2))
@@ -113,9 +114,9 @@ def prepare(archive, mini):
     boxes = np.asarray(boxes)
     assert np.isfinite(boxes).all() and (boxes[:,4:]>0).all()
     ep,h,c,state = zip(*signals)
-    np.savez(ROOT/"signals.npz", T=tokens, times=np.array(times)[:,FRAMES],
+    np.savez(root/"signals.npz", T=tokens, times=np.array(times)[:,FRAMES],
              episode=ep, frame=h, connector=c, status=state)
-    np.savez(ROOT/"replay.npz", idx=np.arange(len(tokens)), T=tokens, S=scenes, parent=drives,
+    np.savez(root/"replay.npz", idx=np.arange(len(tokens)), T=tokens, S=scenes, parent=drives,
              boxes=boxes, offsets=offsets, poses=poses, times=times, total=total)
     print(total, len(poses), len(signals), flush=True)
 

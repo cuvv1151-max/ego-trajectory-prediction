@@ -210,3 +210,8 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Matched Cartesian and Frenet branches](docs/frenet.md) preserve the original lead inputs. On slowing episodes with an initial proposal, the Frenet branch lowered six-second error by 14.27 cm in Pittsburgh development and raised it by 9.70 cm in the smaller Boston subset. We kept the student.
 
 ![Initial proposal comparison](figures/frenet.png)
+### Multi-city training
+
+[Held-out Boston comparison](docs/multicity.md) covers 50 drives and 3,146 replay episodes. The development-selected Pittsburgh-only Frenet branch reduced six-second mean error by 1.53 mm relative to the distilled student. Joint training and fine-tuning did not outperform it. The slowing interval includes zero, so the student remains the project reference.
+
+![Boston replay changes and drive bootstrap intervals](figures/multicity.png)
