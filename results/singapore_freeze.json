@@ -1,0 +1,192 @@
+{
+  "code": {
+    "experiments/evaluate_temporal.py": "cbe1bea1f0cd11294b5857d1ee4bd2d308300f90b618111847b10b239534455a",
+    "experiments/history5.py": "d0ee4d87979e11d28f4556b6863730f9f8196eaed96cd0594953fef3dd8d0220",
+    "experiments/history55.py": "9c7ec0f642867813c6b38d1a1c8f08a01521fd70a6ba114e0b963bdb8f529487",
+    "experiments/history59.py": "89b36bea96dba05ed03db50fdf7f64ce1a70a66504be3a54364ccd79e25ef1dd",
+    "experiments/prepare_boston.py": "46220bf10ca894343a45c79cc1b6a4696803e347f95410222f33cb3b38c00f7f",
+    "experiments/singapore_freeze.py": "48869644f83dd2e790f098d509616c66049db3a99c7a9f8e7ecbf21cf2287b7a",
+    "experiments/train_distill.py": "360b1ef66bdb4006d13f5494bec27d7c0089ee1f4eb5ea4afc3625e7b273ab92",
+    "src/evaluation/replay.py": "9ecf5eb1e3edd02409c7fd4b1a9d1a6b15266048fe409418dddc88d1b2d21de3",
+    "src/features/hdmap.py": "499dc96749ec369f3014ad80caa9479e394b4991a1cb0f402d3f6e29906a61de",
+    "src/features/observations.py": "b12975dacadfb2bad8b2e646ee4769ace29249ace438f2bc733fe541cbdbb440",
+    "src/features/start.py": "6c4a6cc5ffd2191401e3d658eeb017feda4f1876854a133a380c4b67389f9810",
+    "src/models/bicycle.py": "c888685f5bacbb1797e06ad071a1f4095be2a992aa20f1c777fd5b47546e5c97",
+    "src/models/start.py": "d21d35c31583c3a62cefff6b3307650499ce6b3ef565ed6ad1767086eeca9bb7",
+    "src/models/start_gate.py": "57ffb0e56459f12b7b1128e4f9cb73aae315b5b8a48d0ddfa36494847512cfc7",
+    "src/simulation/replay.py": "c69bb493030c8c803b37319bd41180759b03460d7c66620be313e26336bd8945"
+  },
+  "excluded": {
+    "S": 35513,
+    "T": 650605,
+    "parent": 485
+  },
+  "exclusion_sha256": "b65be12f2efbf2707976718856e242c1850994c7e727b23076a24601ac3afe00",
+  "files": {
+    "hdmap_geometry_17.pt": "ba50d9dddccb4f40a9bede4a3fb9dba86f0a5173052dce76940e0b941b50aa26",
+    "hdmap_geometry_37.pt": "62a4218048121d7ac736d5126f8d53ecbc09c89fda936d7f05bb45ec63e65877",
+    "hdmap_geometry_73.pt": "99057114b4bce6c61b5d392d1ab73b9ae736efa548c4bd7d45f0a2e81dd663d9",
+    "mixed_17.pt": "4c28d3b206f15c2554f1d8036b7b8869331677b596b0c21a2edc254d91415846",
+    "mixed_37.pt": "31b48cea2d624345feb519137a82c4b697c519d17349a64513d8e4667af36085",
+    "mixed_73.pt": "df0d8779b9e367495671046d7f776f67c3f5ee73bed3986cf5187a315b23af90",
+    "multi_17.pt": "744bd557b28fbc45ae37bcffbd9a0cd93b0eeeab22e84c6f5a60a469c4980e63",
+    "multi_37.pt": "60023c85bd6af5c082d7a27557eacb9acd35cb5ffb97475fbd868b5a3071e80f",
+    "multi_73.pt": "7c04a284e45296aa9375588c34057af1d694975df8c75aba71034d59cc47c523",
+    "multicity/neighbors/h54_linear_17.pt": "e65bc5962ec1f74cc1b0697a3dbbc02ca3f12b79d949bc76a4be40dc1f9ce688",
+    "multicity/neighbors/h54_linear_37.pt": "c94548f505c664191b987aeacf83461d82962714f7fa56b821377a5f54557c60",
+    "multicity/neighbors/h54_linear_73.pt": "47de7d668776c5a9641f2f9614039ab00f4fe6dc20ab681500c35ca9feb621bd",
+    "multicity/neighbors/h55_gate.npz": "2807e07a45ae26de882dafe2de1c67492bdbd14cf9f0b12dee085c133717ee2c",
+    "multicity/neighbors/h57_17.pt": "56539e3b7b18b7cd02255bb5bff133dc57c22eec5047a56bdb978642ac771495",
+    "multicity/neighbors/h57_37.pt": "9c7a16a0014c7cb3fdedd3faf5e89526f20f95ad5d61458937a30820cfe32489",
+    "multicity/neighbors/h57_73.pt": "a155e84b60f2c2e6d4955539fcbaa063ae9246cb6793111773bd75a21a789e19",
+    "multicity/neighbors/h58_hard_17.pt": "e08e8908505b34d173aa366e342a8c138f65cb592b156da735fa8aec0174a962",
+    "multicity/neighbors/h58_hard_37.pt": "f0660b94f9b1ce6977cc27bad0556317a6623dfb0de5512b131ba8ba908695c0",
+    "multicity/neighbors/h58_hard_73.pt": "38653273a7dc9293ba8b995119362ec21a4ae13dc7cb1dcf43e96e4935857d61",
+    "multicity/neighbors/h5_fusion_17.pt": "bc746fb380eb73d895803605a8b1aa0b4b23966dc0ef9c1798b24fa2d280f136",
+    "multicity/neighbors/h5_fusion_37.pt": "5021691630483968181e88ed8d99a2eac9bc78f378fc12220d7567cccdb12e54",
+    "multicity/neighbors/h5_fusion_73.pt": "9b941877f4988357c2d86b3ba8813fefb19d8c7723069c0f4ef8e264330e7d17",
+    "one_17.pt": "2ef14230824427d1b002836d1533bf85083555d6c7994814c8a39e906a83cfbf",
+    "one_37.pt": "4286225b43f629d05c46b277e7535509876812ed3d2ccbfc241409a0a822193b",
+    "one_73.pt": "6cc24590c5d3748367fb737311fc79ce499f056bb53105ee64baacf570157413",
+    "student_17.pt": "723c553e55907671d59b9111a975289bc182c563e0d0549c10f4fbdee6a24850",
+    "student_37.pt": "33cf4776dd0ae1518910d74a7969a2da6f89976e6c4ba662c5961625396d1407",
+    "student_73.pt": "a7cafdf835d04d44caeb0a0ac50bba09424a768eccfb0cfb4945abcde32a064d"
+  },
+  "lead_threshold": 0.5517682677862882,
+  "map_sha256": "4062b83dda3e616897a0378fa61b91122ae6f0343187e871adb92f74426dc9a3",
+  "mini": {
+    "matched": 1769,
+    "partitions": {
+      "dev": {
+        "db": 3,
+        "parents": 3,
+        "windows": 955
+      },
+      "external": {
+        "db": 1,
+        "parents": 1,
+        "windows": 585
+      },
+      "test": {
+        "db": 2,
+        "parents": 1,
+        "windows": 1112
+      }
+    },
+    "sampled_poses": 1792
+  },
+  "prior": {
+    "boston_dev": {
+      "S": 1683,
+      "T": 1683,
+      "parent": 30
+    },
+    "boston_previous": {
+      "S": 2101,
+      "T": 2101,
+      "parent": 32
+    },
+    "boston_test0": {
+      "S": 1605,
+      "T": 1605,
+      "parent": 25
+    },
+    "boston_test1": {
+      "S": 1541,
+      "T": 1541,
+      "parent": 25
+    },
+    "boston_train0": {
+      "S": 1820,
+      "T": 1820,
+      "parent": 30
+    },
+    "boston_train1": {
+      "S": 1822,
+      "T": 1822,
+      "parent": 30
+    },
+    "boston_train2": {
+      "S": 1854,
+      "T": 1854,
+      "parent": 30
+    },
+    "boston_train3": {
+      "S": 1920,
+      "T": 1920,
+      "parent": 30
+    },
+    "mini": {
+      "S": 1325,
+      "T": 38487,
+      "parent": 52
+    },
+    "pittsburgh_dev": {
+      "S": 1688,
+      "T": 48023,
+      "parent": 17
+    },
+    "pittsburgh_external": {
+      "S": 3875,
+      "T": 109682,
+      "parent": 40
+    },
+    "pittsburgh_test": {
+      "S": 3407,
+      "T": 97388,
+      "parent": 32
+    },
+    "pittsburgh_train": {
+      "S": 10870,
+      "T": 309491,
+      "parent": 112
+    }
+  },
+  "protocol": {
+    "bootstrap": {
+      "draws": 5000,
+      "interval": 0.95,
+      "seed": 20261212,
+      "unit": "parent"
+    },
+    "city": "sg-one-north",
+    "gate": "lead",
+    "gate_level": 0,
+    "gate_speed_max_exclusive": 0.5,
+    "map_epsg": 32648,
+    "policies": [
+      "student",
+      "hard",
+      "weighted",
+      "switch"
+    ],
+    "primary_contrast": [
+      "switch",
+      "hard"
+    ],
+    "primary_outcomes": [
+      "hold_false_departure",
+      "rolling_start_crossing"
+    ],
+    "protocol": "singapore-v1",
+    "secondary": [
+      "ade_3s",
+      "mean_error",
+      "final_error",
+      "overlap",
+      "off_map",
+      "start_crossing",
+      "near_start_crossing"
+    ],
+    "seeds": [
+      17,
+      37,
+      73
+    ],
+    "selection_salt": "singapore-v1",
+    "switch_speed": 0.1,
+    "test_drives": 50,
+    "threads": 2
+  },
+  "split": "5c9b479cbf1d3dd05b1f0c9048b4f7c6c8004b9950068c9781681789d71e4bc1"
+}

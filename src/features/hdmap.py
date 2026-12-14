@@ -1,4 +1,4 @@
-"""Read Pittsburgh and Boston GeoPackage line and simple polygon layers."""
+"""Read Pittsburgh, Boston and Singapore GeoPackage line and simple polygon layers."""
 from contextlib import closing
 import sqlite3
 import struct
@@ -33,7 +33,7 @@ def utm17(points):
 
 def map_zone(db):
     epsg = dict(db.execute("select key,value from meta"))["projectedCoordSystem"]
-    return {"epsg:32617":17, "epsg:32619":19}[epsg]
+    return {"epsg:32617":17, "epsg:32619":19, "epsg:32648":48}[epsg]
 
 
 def decode(blob, polygon=False, zone=17):

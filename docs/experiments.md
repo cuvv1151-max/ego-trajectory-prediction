@@ -4,6 +4,8 @@
 
 Each report names its data split and training inputs. Some later studies revisit an earlier holdout. Check the report before treating a number as independent evidence. The links below follow the research questions and the main dependencies.
 
+[Singapore audit and frozen evaluation protocol](singapore.md) (P3, pending new logs)
+
 ## 1. Transfer across datasets
 
 | Report | Question |

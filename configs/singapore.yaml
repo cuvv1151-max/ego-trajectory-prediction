@@ -1,0 +1,17 @@
+protocol: singapore-v1
+city: sg-one-north
+map_epsg: 32648
+seeds: [17, 37, 73]
+threads: 2
+test_drives: 50
+selection_salt: singapore-v1
+policies: [student, hard, weighted, switch]
+gate: lead
+gate_level: 0
+gate_speed_max_exclusive: 0.5
+switch_speed: 0.1
+primary_contrast: [switch, hard]
+primary_outcomes: [hold_false_departure, rolling_start_crossing]
+secondary: [ade_3s, mean_error, final_error, overlap, off_map, start_crossing, near_start_crossing]
+bootstrap: {unit: parent, draws: 5000, seed: 20261212, interval: 0.95}
+
