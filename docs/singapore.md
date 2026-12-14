@@ -1,6 +1,6 @@
 # Singapore evaluation protocol | P3.1
 
-**Status: audit and freeze complete. No Singapore Train scores or selected drives yet.**
+**Status: audit and freeze complete. No Singapore Train scores or selected drives yet. The decision rule was [amended](#amendment-1-decision-rule) on 14 December 2026, before any Singapore Train log was opened.**
 [Protocol](../configs/singapore.yaml) | [Frozen hashes and counts](../results/singapore_freeze.json) | [Audit code](../experiments/singapore_freeze.py)
 
 The question is whether the fixed speed switch from [round 5.9](history59.md)
@@ -66,11 +66,59 @@ or forecast accuracy. Retain unmatched clips and report coverage on new data.
    seeds first. Resample whole parent drives 5,000 times with replacement,
    keeping clip weighting and reporting percentile 95% intervals. Empty groups
    are unavailable. With fewer than two contributing drives, give descriptive
-   counts only. Treat the joint hypothesis as supported only when both primary
-   intervals exclude zero in the intended directions. Otherwise report mixed
-   or inconclusive evidence. Report 3 s ADE, 6 s mean and endpoint errors,
+   counts only. Decide with the rule in [Amendment 1](#amendment-1-decision-rule),
+   which replaced the original joint-hypothesis rule before any Singapore
+   Train log was opened. Report 3 s ADE, 6 s mean and endpoint errors,
    overlap, off-map, all-start and near-rest crossing as secondary checks.
    Do not promote a model solely on these two subgroup metrics.
+
+## Amendment 1: decision rule
+
+This amendment was made on 14 December 2026 (UTC+8). It came after the
+[round 6a](round6a.md) Boston test result and before the Singapore Train
+archive was inventoried or any Singapore Train log was opened. At that point
+the local Singapore folder held only the exclusion list from the freeze, and
+no selection file existed.
+
+The [frozen v1 record](../results/singapore_freeze.json) and the
+[configuration](../configs/singapore.yaml) are unchanged, because v1 stated
+the decision rule only in this document. The amendment is also stored as
+[machine-readable rules](../results/singapore_amendment.json), which pin the
+SHA-256 hash of the frozen record.
+
+**Replaced rule.** "Treat the joint hypothesis as supported only when both
+primary intervals exclude zero in the intended directions. Otherwise report
+mixed or inconclusive evidence."
+
+**Reason.** The switch is designed to accept a few more false departures in
+exchange for slow-roll starts. Requiring the false-departure interval to
+exclude zero in the favourable direction asks for a reduction the design does
+not aim at. Round 6a measured +0.36 points (+0.05 to +0.76) on the Boston
+test drives. Under the original rule, Singapore would almost certainly have
+reported mixed evidence even if the switch transfers as intended. The new
+rule reuses the round 6a criteria and margin, which were fixed before any
+Boston test replay. No new threshold was chosen.
+
+**New rule.** All contrasts are switch minus hard, with the bootstrap of
+rule 5.
+
+| Criterion | Outcome | Passes if |
+|---|---|---|
+| P1 | Rolling-start 2 m crossing | Lower interval bound > 0 |
+| P2 | Hold false departure | Upper interval bound ≤ +1.5 percentage points |
+| G1 | Overlap rate, all clips | Point estimate ≤ +0.5 percentage points |
+| G2 | Off-map rate, all clips | Point estimate ≤ +0.5 percentage points |
+
+The verdict follows from these criteria:
+- **Inconclusive** if either primary group has fewer than two contributing
+  drives. Report counts only.
+- **Confirmed** if all four criteria pass.
+- **Not confirmed** if P1 fails and P2, G1 and G2 pass.
+- **Rejected** if P2, G1 or G2 fails.
+
+Everything else in rules 1 to 5 still applies. That includes sampling,
+exclusions, replay settings, the bootstrap, the secondary checks and the
+instruction not to promote a model on the two subgroup metrics alone.
 
 ## Verify without scoring
 

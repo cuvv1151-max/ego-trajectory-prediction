@@ -1,0 +1,54 @@
+{
+  "amends": "singapore-v1",
+  "amendment": 1,
+  "date": "2026-12-14",
+  "freeze_sha256": "f7071699acc6dc34be321666d607ab4c7e9bc65a7d3d3faccf8431d57495190e",
+  "state": "Before the Singapore Train archive was inventoried or any Singapore Train log was opened; the local Singapore folder held only exclude.json and no selection file.",
+  "replaces": "Treat the joint hypothesis as supported only when both primary intervals exclude zero in the intended directions. Otherwise report mixed or inconclusive evidence.",
+  "reason": "The switch trades a few false departures for slow-roll starts, and round 6a measured +0.36 points (+0.05 to +0.76) on Boston test drives. Requiring fewer false departures would report mixed evidence even if the switch transfers as intended. The new rule reuses the round 6a criteria and margin, fixed before any Boston test replay.",
+  "contrast": [
+    "switch",
+    "hard"
+  ],
+  "rules": [
+    {
+      "name": "P1",
+      "subset": "rolling",
+      "metric": "reaches_2m",
+      "statistic": "lo",
+      "test": ">",
+      "threshold": 0.0
+    },
+    {
+      "name": "P2",
+      "subset": "hold",
+      "metric": "reaches_2m",
+      "statistic": "hi",
+      "test": "<=",
+      "threshold": 0.015
+    },
+    {
+      "name": "G1",
+      "subset": "all",
+      "metric": "overlap",
+      "statistic": "delta",
+      "test": "<=",
+      "threshold": 0.005
+    },
+    {
+      "name": "G2",
+      "subset": "all",
+      "metric": "off_map",
+      "statistic": "delta",
+      "test": "<=",
+      "threshold": 0.005
+    }
+  ],
+  "minimum_drives": 2,
+  "verdicts": {
+    "inconclusive": "Either primary group has fewer than two contributing drives; report counts only.",
+    "confirmed": "All four criteria pass.",
+    "not confirmed": "P1 fails while P2, G1 and G2 pass.",
+    "rejected": "P2, G1 or G2 fails."
+  }
+}
