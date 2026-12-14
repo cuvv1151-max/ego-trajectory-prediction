@@ -3,28 +3,17 @@ from pathlib import Path
 import sys
 import numpy as np
 import torch
-from experiments.history58 import (DIR, SEEDS, METRICS, Dynamic, Expert, digest, inputs,
-                                   features, replace, run, stats, subset)
-from experiments.history59_fit import Router, forecast
+
+from experiments.history55 import DIR, SEEDS, METRICS, Dynamic, digest, inputs
+from src.datasets.replay import subset
+from src.evaluation.replay import stats
+from src.features.start import features
 from src.models.bicycle import world_plan
+from src.models.checkpoints import load_model
+from src.models.start import Expert, Router, forecast, replace, mix_weight
+from src.simulation.replay import run
 
 MODES = ("hard", "weighted", "switch", "smooth", "learned")
-
-
-def mix_weight(mode, x, router):
-    speed = x[:, :1]
-    if mode == "hard":
-        return torch.zeros_like(speed)
-    if mode == "weighted":
-        return torch.ones_like(speed)
-    if mode == "switch":
-        return (speed >= .1).float()
-    if mode == "smooth":
-        t = ((speed-.05)/.1).clamp(0,1)
-        return t*t*(3-2*t)
-    if mode == "learned":
-        return router(x)
-    raise ValueError(mode)
 
 
 def revision(world):
@@ -49,10 +38,7 @@ class Mix(Dynamic):
 
 
 def restore(model, prefix, seed):
-    pack = torch.load(DIR/f"{prefix}_{seed}.pt",map_location="cpu",weights_only=True)
-    assert (pack["split"], pack["seed"]) == (digest(),seed)
-    model.load_state_dict(pack["state"])
-    return model.eval()
+    return load_model(model, DIR / f"{prefix}_{seed}.pt", seed=seed, split=digest())
 
 
 def check_field(key, cached, full):

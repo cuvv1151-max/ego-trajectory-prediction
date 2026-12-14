@@ -3,25 +3,10 @@ import sys
 from itertools import combinations
 import numpy as np
 import torch
-from torch import nn
-from experiments.history57 import DIR, SEEDS, digest, train_expert
 
-
-class Router(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.net = nn.Sequential(nn.Linear(14, 8), nn.SiLU(), nn.Linear(8, 1), nn.Sigmoid())
-        self.register_buffer("mu", torch.zeros(14))
-        self.register_buffer("sd", torch.ones(14))
-
-    def forward(self, x):
-        return self.net(((x-self.mu)/self.sd).clamp(-5,5))
-
-
-@torch.no_grad()
-def forecast(net, x):
-    path, score, _ = net(x)
-    return path * score.sigmoid()[:,None]
+from experiments.neighbor_cache import DIR, SEEDS, digest
+from src.models.start import Router, forecast
+from src.training.start import train_expert
 
 
 def train_router(seed):

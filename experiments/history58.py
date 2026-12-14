@@ -3,9 +3,17 @@ import sys
 from pathlib import Path
 import torch
 import numpy as np
-from experiments.history57 import (Expert, DIR, SEEDS, METRICS, digest, inputs, features,
-                                   Dynamic, replace, run, stats, observations)
-from experiments.history58_fit import offset, sigmoid
+
+from experiments.history55 import DIR, SEEDS, METRICS, Dynamic, digest, inputs
+from experiments.history58_fit import offset
+from src.datasets.replay import subset
+from src.evaluation.replay import stats
+from src.features.observations import observations
+from src.features.start import features
+from src.models.checkpoints import load_model
+from src.models.start import Expert, replace
+from src.models.start_gate import sigmoid
+from src.simulation.replay import run
 
 MODES = ("weighted", "cal", "fixed", "dynamic", "confirm", "hard")
 
@@ -20,16 +28,6 @@ def accept(mode, active, previous, x, z, cuts):
     if mode not in ("cal", "hard"):
         raise ValueError(mode)
     return active
-
-
-def subset(d, use):
-    ids = np.flatnonzero(use)
-    starts = d["offsets"][65*ids]
-    ends = d["offsets"][65*(ids+1)]
-    parts = [d["boxes"][a:b] for a,b in zip(starts, ends)]
-    counts = np.diff(d["offsets"]).reshape(-1,65)[ids].ravel()
-    return dict(poses=d["poses"][ids], times=d["times"][ids],
-                boxes=np.concatenate(parts), offsets=np.r_[0,counts.cumsum()])
 
 
 class Calibrated(Dynamic):
@@ -79,10 +77,7 @@ def evaluate(path, seed, resume=False, verify=False):
                 np.testing.assert_array_equal(a["T"],full["T"])
             continue
         key = "h58_hard" if mode=="hard" else "h57"
-        ck = torch.load(DIR/f"{key}_{seed}.pt", weights_only=True, map_location="cpu")
-        assert ck["seed"]==seed and ck["split"]==digest()
-        policy.net = Expert().eval()
-        policy.net.load_state_dict(ck["state"])
+        policy.net = load_model(Expert(), DIR / f"{key}_{seed}.pt", seed=seed, split=digest())
         with torch.no_grad():
             logits = policy.net(x)[1].numpy().astype(float)
         if mode!="hard":

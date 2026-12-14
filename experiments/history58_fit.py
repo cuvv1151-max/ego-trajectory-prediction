@@ -2,9 +2,13 @@
 import sys
 import numpy as np
 import torch
-from experiments.history57 import (DIR, TRAIN, SEEDS, load, digest, observations, features,
-                                   groups, train_expert)
-from experiments.history55 import sigmoid
+
+from experiments.neighbor_cache import DIR, TRAIN, SEEDS, load, digest
+from src.evaluation.replay import groups
+from src.features.observations import observations
+from src.features.start import features, initial_features
+from src.models.start_gate import sigmoid
+from src.training.start import train_expert
 
 
 def prepare():
@@ -15,8 +19,7 @@ def prepare():
         seen.update(d["parent"])
         g = groups(d)
         low = ~g["moving"]
-        raw, _ = observations(d["poses"][:, :5], d["times"][:, :5], d["boxes"], d["offsets"], range(5))
-        rows.append(features(raw)[low])
+        rows.append(initial_features(d)[low])
         starts.append(g["start"][low])
         holds.append(g["hold"][low])
         folds.append(np.full(low.sum(), f))

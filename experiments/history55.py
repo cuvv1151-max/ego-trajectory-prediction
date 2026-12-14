@@ -4,48 +4,14 @@ import sys
 import numpy as np
 import torch
 
-from experiments.history5 import (DIR, TRAIN, SEEDS, METRICS, digest, load, run,
-    stats, history, context, read_map, lengths_of, observations, History5)
-from experiments.evaluate_progress import groups
-
-FEATURES = ("speed", "previous", "stop_seconds", "accel", "recent_accel",
-            "lead", "gap", "lateral", "pair", "relative", "lead_speed", "moving",
-            "trend_valid", "trend")
-
-
-def features(raw):
-    dt = raw[:, 8:12]
-    xy = np.concatenate([raw[:, :8].reshape(-1, 4, 2), np.zeros((len(raw), 1, 2))], 1)
-    v = np.diff(xy, axis=1)/dt[:, :, None]
-    speed = np.linalg.norm(v, axis=2)
-    stopped = np.cumprod((speed < .5)[:, ::-1], axis=1)[:, ::-1]
-    duration = (stopped*dt).sum(1)
-    pair = raw[:, 15]
-    lead_speed = (raw[:, 16]+v[:, -1, 0])*pair
-    return np.column_stack([speed[:, -1], speed[:, -2], duration, raw[:, 18],
-        (v[:, -1, 0]-v[:, -2, 0])*2/dt[:, -2:].sum(1), raw[:, 12], raw[:, 13],
-        abs(raw[:, 14]), pair, raw[:, 16], lead_speed, lead_speed > .5, raw[:, 19], raw[:, 20]])
-
-
-def design(x, mu, sd):
-    return np.c_[np.ones(len(x)), np.clip((x-mu)/sd, -5, 5)]
-
-
-def sigmoid(z):
-    return 1/(1+np.exp(-np.clip(z, -40, 40)))
-
-
-def fit(x, y):
-    mu, sd = x.mean(0), x.std(0).clip(.001)
-    a = design(x, mu, sd)
-    b = np.zeros(a.shape[1])
-    reg = np.diag([0]+[5]*len(mu))
-    for _ in range(30):
-        p = sigmoid(a@b)
-        h = a.T @ (a*(p*(1-p))[:, None]) + reg
-        b -= np.linalg.solve(h, a.T@(p-y)+reg@b)
-    score = sigmoid(a@b)
-    return mu, sd, b, np.quantile(score[y == 0], [.98, .995], method="higher")
+from experiments.history5 import (DIR, TRAIN, SEEDS, METRICS, digest, load,
+    history, context, read_map, lengths_of, History5)
+from src.features.start import FEATURES, features, initial_features
+from src.models.start_gate import design, sigmoid, fit, scores, choose
+from src.evaluation.replay import groups, stats
+from src.features.observations import observations
+from src.models.checkpoints import load_model
+from src.simulation.replay import run
 
 
 def prepare():
@@ -57,8 +23,7 @@ def prepare():
         drives.update(d["parent"])
         g = groups(d)
         use = g["start"] | g["hold"]
-        raw, _ = observations(d["poses"][:, :5], d["times"][:, :5], d["boxes"], d["offsets"], range(5))
-        rows.append(features(raw)[use])
+        rows.append(initial_features(d)[use])
         targets.append(g["start"][use].astype(float))
     x, y = np.vstack(rows), np.concatenate(targets)
     print("train starts/holds", int(y.sum()), int(len(y)-y.sum()), flush=True)
@@ -68,15 +33,6 @@ def prepare():
             out[name+key] = value
         print(name, out[name+"cut"], flush=True)
     np.savez(DIR/"h55_gate.npz", **out)
-
-
-def scores(x, gate, name):
-    mu = gate[name+"mu"]
-    return sigmoid(design(x[:, :len(mu)], mu, gate[name+"sd"]) @ gate[name+"b"])
-
-
-def choose(x, gate, name, level=0):
-    return (x[:, 0] < .5) & (scores(x, gate, name) > gate[name+"cut"][level])
 
 
 def inputs():
@@ -95,12 +51,11 @@ class Dynamic:
         self.active = []
         self.models = []
         for kind, prefix in (("quadratic", "h5_fusion"), ("linear", "h54_linear")):
-            ck = torch.load(DIR/f"{prefix}_{seed}.pt", weights_only=True, map_location="cpu")
-            assert (ck["seed"], ck["mode"], ck["split"], ck.get("scale_kind","quadratic")) == (
-                seed, "fusion", digest(), kind)
-            model = History5("transformer", kind)
-            model.load_state_dict(ck["state"])
-            self.models.append(model.eval())
+            model = load_model(
+                History5("transformer", kind), DIR / f"{prefix}_{seed}.pt",
+                seed=seed, split=digest(), mode="fusion", scale_kind=kind,
+            )
+            self.models.append(model)
 
     @torch.no_grad()
     def plan(self, mode, pose, raw, actors):

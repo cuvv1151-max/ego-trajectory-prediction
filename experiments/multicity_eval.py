@@ -9,8 +9,8 @@ from experiments.multicity_split import ROOT, load, digest, TEST
 from experiments.multicity_train import METHODS, Head, SEEDS, load_student, LOCK, manifest
 from experiments.train_ppo import sample
 from experiments.replay_frenet import Policy
-from experiments.closed_loop import run
-from experiments.evaluate_loop import measure, align
+from src.simulation.replay import run
+from src.evaluation.replay import align, measure, stats
 from src.features.hdmap import read_map
 
 ALL = ("student", *METHODS)
@@ -25,15 +25,6 @@ def check_choice():
     frozen = json.loads((ROOT/"choice.json").read_text())
     assert frozen["split"]==digest() and frozen["weights"]==hashes()
     return frozen
-
-
-def stats(trace,d,rings):
-    np.testing.assert_allclose(trace[:,0,:3],d["poses"][:,4])
-    pose = align(trace,d["times"][:,4:])
-    metrics = measure(pose,d["poses"][:,4:],d["boxes"],d["offsets"],rings,trace)
-    metrics["reaches_2m"] = (np.linalg.norm(pose[:,:,:2]-pose[:,:1,:2],axis=2).max(1)>=2).astype(float)
-    assert all(np.isfinite(v).all() for v in metrics.values())
-    return metrics
 
 
 def simulate(policy,d):

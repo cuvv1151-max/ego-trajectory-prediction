@@ -5,21 +5,11 @@ import numpy as np
 import torch
 from experiments.train_bc import histories
 from experiments.ensemble_replay import Ensemble
-from experiments.replay_policy import observations
+from src.datasets.replay import logged_xy
+from src.features.observations import observations
 from experiments.train_ppo import OUT, SEEDS, read_replay, verified
 from src.features.hdmap import read_map
 from src.models.consensus import combine
-
-
-def logged_xy(times, poses, anchor):
-    pose = poses[:, anchor]
-    grid = times[:, anchor, None] + .5 * np.arange(1, 7)
-    assert np.all(grid[:, -1] <= times[:, -1] + .09)
-    world = np.array([np.column_stack([np.interp(g, t, xy[:, j]) for j in range(2)])
-                      for g, t, xy in zip(grid, times, poses)])
-    c, s = np.cos(pose[:, 2]), np.sin(pose[:, 2])
-    rot = np.stack([c, -s, s, c], axis=1).reshape(-1, 2, 2)
-    return (world - pose[:, None, :2]) @ rot
 
 
 @torch.no_grad()

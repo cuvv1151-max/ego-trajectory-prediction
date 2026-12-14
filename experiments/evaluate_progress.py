@@ -6,21 +6,10 @@ import numpy as np
 import torch
 from experiments.train_ppo import Selector, read_replay, OUT, SEEDS, verified, WEIGHTS
 from experiments.evaluate_multimodal import save
-from experiments.evaluate_loop import measure, align
+from src.evaluation.replay import measure, align, groups
 from experiments.evaluate_temporal import paired
 from src.features.hdmap import read_map
 from src.models.ppo import ActorCritic
-
-
-def groups(d):
-    xy = d["poses"][:,:, :2]
-    v = np.linalg.norm(xy[:,4]-xy[:,3],axis=1)/(-d["times"][:,3])
-    peak = np.linalg.norm(xy[:,4:]-xy[:,4:5],axis=2).max(1)
-    low = v < .5
-    masks = dict(start=low & (peak>=2), hold=low & (peak<=.5),
-                 creep=low & (peak>.5) & (peak<2), moving=~low)
-    assert (np.sum(list(masks.values()),axis=0)==1).all()
-    return dict(all=np.ones(len(v),bool),**masks)
 
 
 def compare(path):
