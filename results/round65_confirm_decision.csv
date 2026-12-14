@@ -1,0 +1,6 @@
+criterion,cohort,metric,statistic,rule,value,passed
+P1,all,mean_error,high,< 0.0,-0.231871,True
+G1,hold,reaches_2m,high,<= 0.015,0.000000,True
+G2,all,overlap,difference,<= 0.005,-0.006356,True
+G3,all,off_map,difference,<= 0.005,0.002119,True
+verdict,calibrated,,,,,confirmed
