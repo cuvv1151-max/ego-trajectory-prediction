@@ -32,11 +32,15 @@ THRESHOLD = .70
 SEED = 20261212
 
 
-def candidates(d, map_path, layers, signals):
-    """Signal state and stop-region distance of the ego approach, and the junction flag, at t = 0."""
-    s = SignalContext(map_path, layers, signals, d).features(d["poses"][:, 4], 0)
-    _, geo, _, _ = match(d["poses"][:, 4, :2], d["poses"][:, 4, 2], *layers[:3])
+def cue_columns(lights, layers, pose, tick):
+    """Signal state and stop-region distance of the ego approach, and the junction flag."""
+    s = lights.features(pose, tick)
+    _, geo, _, _ = match(pose[:, :2], pose[:, 2], *layers[:3])
     return np.column_stack([s[:, 0], s[:, 1], s[:, 2], s[:, 3], s[:, 5]+s[:, 6], s[:, 4], geo[:, 5]])
+
+
+def candidates(d, map_path, layers, signals):
+    return cue_columns(SignalContext(map_path, layers, signals, d), layers, d["poses"][:, 4], 0)
 
 
 def situations(d):

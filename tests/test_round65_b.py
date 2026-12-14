@@ -6,7 +6,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from experiments import round65_cue, round65_prepare
+from experiments import round65_cue, round65_prepare, round65_signal
+from experiments.history55 import METRICS, SEEDS, digest
 from experiments.singapore_freeze import encode, sha
 from experiments.singapore_prepare import extract
 from tests.test_singapore_round6b import NAME, database, empty
@@ -62,6 +63,49 @@ class CueTests(unittest.TestCase):
             use, start, _ = round65_cue.situations(d)
         np.testing.assert_array_equal(use, [True, False, True, True, False, True])
         np.testing.assert_array_equal(start[use], [True, False, False, False])
+
+
+class SecondGateTests(unittest.TestCase):
+    def test_opens_only_when_stopped_without_lead_and_above_threshold(self):
+        k = 14 + len(round65_cue.CANDIDATES)
+        gate = dict(mu=np.zeros(k), sd=np.ones(k), b=np.r_[0., np.zeros(k-1), 5.], cut=np.array([.5, .9]))
+        x = np.zeros((4, 14))
+        c = np.zeros((4, len(round65_cue.CANDIDATES)))
+        c[:, -1] = [1, 1, 1, -1]
+        x[1, 0] = .3          # rolling
+        x[2, 5] = 1           # lead vehicle present
+        np.testing.assert_array_equal(round65_signal.second(x, c, gate), [True, False, False, False])
+
+    def test_report_compares_with_the_switch_by_drive(self):
+        rng = np.random.default_rng(4)
+        n = 48
+        poses = np.zeros((n, 17, 3))
+        poses[::2, 4:, 0] = np.arange(13)[None]*1.
+        times = np.tile(np.arange(-4, 13)*.5, (n, 1))
+        d = dict(T=np.arange(n), parent=np.repeat(np.array(list("abcdef")), 8), poses=poses, times=times)
+        x = np.zeros((n, 14))
+        x[:12, 5] = 1
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            for s in SEEDS:
+                base = {k: rng.integers(0, 2, n).astype(float) for k in METRICS}
+                np.savez(tmp/f"switch_{s}.npz", split=digest(), T=d["T"], **base)
+                cue = dict(base, reaches_2m=np.where(np.arange(n) % 2 == 0, 1., base["reaches_2m"]))
+                np.savez(tmp/f"cue_{s}.npz", split=digest(), T=d["T"], extra=np.zeros((n, 12), bool), **cue)
+            with patch.object(round65_signal, "data", lambda city: d), \
+                 patch.object(round65_signal, "initial_features", lambda d: x), \
+                 patch.object(round65_signal, "baseline", lambda v, s, c: tmp/f"switch_{s}.npz"), \
+                 patch.object(round65_signal, "output", lambda s, c: tmp/f"cue_{s}.npz"), \
+                 patch.object(round65_signal, "RESULTS", tmp), patch("builtins.print"):
+                round65_signal.report("boston")
+            import csv
+            with (tmp/"round65_cue_boston.csv").open(encoding="utf-8") as f:
+                rows = {(r["seeds"], r["cohort"], r["metric"]): r for r in csv.DictReader(f)}
+        near = rows["all_seeds", "near_no_lead", "reaches_2m"]
+        self.assertEqual(int(near["clips"]), 18)
+        self.assertEqual(float(near["cue"]), 1.)
+        self.assertGreaterEqual(float(near["difference"]), 0)
+        self.assertEqual(float(rows["all_seeds", "hold", "reaches_2m"]["difference"]), 0.)
 
 
 def signal_database():
