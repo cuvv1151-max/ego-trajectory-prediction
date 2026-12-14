@@ -7,7 +7,9 @@ from unittest.mock import patch
 import numpy as np
 
 from experiments import round65_cue, round65_prepare, round65_signal
-from experiments.history55 import METRICS, SEEDS, digest
+from experiments.history55 import METRICS, SEEDS
+
+DIGEST = "test-split"
 from experiments.singapore_freeze import encode, sha
 from experiments.singapore_prepare import extract
 from tests.test_singapore_round6b import NAME, database, empty
@@ -89,10 +91,10 @@ class SecondGateTests(unittest.TestCase):
             tmp = Path(tmp)
             for s in SEEDS:
                 base = {k: rng.integers(0, 2, n).astype(float) for k in METRICS}
-                np.savez(tmp/f"switch_{s}.npz", split=digest(), T=d["T"], **base)
+                np.savez(tmp/f"switch_{s}.npz", split=DIGEST, T=d["T"], **base)
                 cue = dict(base, reaches_2m=np.where(np.arange(n) % 2 == 0, 1., base["reaches_2m"]))
-                np.savez(tmp/f"cue_{s}.npz", split=digest(), T=d["T"], extra=np.zeros((n, 12), bool), **cue)
-            with patch.object(round65_signal, "data", lambda city: d), \
+                np.savez(tmp/f"cue_{s}.npz", split=DIGEST, T=d["T"], extra=np.zeros((n, 12), bool), **cue)
+            with patch.object(round65_signal, "data", lambda city: d), patch.object(round65_signal, "digest", lambda: DIGEST), \
                  patch.object(round65_signal, "initial_features", lambda d: x), \
                  patch.object(round65_signal, "baseline", lambda v, s, c: tmp/f"switch_{s}.npz"), \
                  patch.object(round65_signal, "output", lambda s, c: tmp/f"cue_{s}.npz"), \

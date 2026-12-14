@@ -8,7 +8,9 @@ import numpy as np
 import torch
 
 from experiments import round65_calibrate as rc
-from experiments.history55 import METRICS, SEEDS, digest
+from experiments.history55 import METRICS, SEEDS
+
+DIGEST = "test-split"
 from src.models import calibration
 
 
@@ -61,11 +63,11 @@ class CalibrationTests(unittest.TestCase):
 
     def test_calibration_must_match_split(self):
         with tempfile.TemporaryDirectory() as tmp:
-            with patch.object(rc, "path", lambda s: Path(tmp)/f"c{s}.npz"):
+            with patch.object(rc, "path", lambda s: Path(tmp)/f"c{s}.npz"), patch.object(rc, "digest", lambda: DIGEST):
                 np.savez(rc.path(17), seed=17, split="other", parts=np.array(rc.TRAIN), a=np.ones(6), c=np.zeros(6))
                 with self.assertRaises(ValueError):
                     rc.read(17)
-                np.savez(rc.path(17), seed=17, split=digest(), parts=np.array(rc.TRAIN), a=np.ones(6), c=np.zeros(6))
+                np.savez(rc.path(17), seed=17, split=DIGEST, parts=np.array(rc.TRAIN), a=np.ones(6), c=np.zeros(6))
                 a, c = rc.read(17)
                 np.testing.assert_array_equal(a, np.ones(6))
 
@@ -85,8 +87,8 @@ class ReportTests(unittest.TestCase):
                 base = {k: rng.uniform(0, 1, n) for k in METRICS}
                 for v, shift in zip(rc.VARIANTS, (0., -.1)):
                     vals = {k: base[k] + (shift if k == "mean_error" else 0.) for k in METRICS}
-                    np.savez(tmp/f"{v}_{s}.npz", seed=s, variant=v, split=digest(), T=d["T"], **vals)
-            with patch.object(rc, "load", lambda part: d), patch.object(rc, "output", lambda v, s, c: tmp/f"{v}_{s}.npz"), \
+                    np.savez(tmp/f"{v}_{s}.npz", seed=s, variant=v, split=DIGEST, T=d["T"], **vals)
+            with patch.object(rc, "load", lambda part: d), patch.object(rc, "digest", lambda: DIGEST), patch.object(rc, "output", lambda v, s, c: tmp/f"{v}_{s}.npz"), \
                  patch.object(rc, "DIR", tmp), patch.object(rc, "RESULTS", tmp), patch("builtins.print"):
                 rc.report()
             with (tmp/"round65_calibration_boston.csv").open(encoding="utf-8") as f:
