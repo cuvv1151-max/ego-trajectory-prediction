@@ -1,0 +1,30 @@
+{
+  "c2_baseline": "R0",
+  "comparisons": [
+    "C2"
+  ],
+  "executor": "pursuit",
+  "plan": "docs/round7_plan.md",
+  "ppo_checks": {
+    "boston": {
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "primary": true
+    },
+    "singapore": {
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "primary": true
+    }
+  },
+  "ppo_stop": "continue",
+  "systems": [
+    "R0",
+    "R2",
+    "S"
+  ]
+}
