@@ -1,6 +1,6 @@
 # Singapore evaluation protocol | P3.1
 
-**Status: audit and freeze complete. No Singapore Train scores or selected drives yet. The decision rule was [amended](#amendment-1-decision-rule) on 14 December 2026, before any Singapore Train log was opened.**
+**Status: complete. The [round 6b result](round6b.md) is confirmed under the decision rule [amended](#amendment-1-decision-rule) on 14 December 2026, before any Singapore Train log was opened.**
 [Protocol](../configs/singapore.yaml) | [Frozen hashes and counts](../results/singapore_freeze.json) | [Audit code](../experiments/singapore_freeze.py)
 
 The question is whether the fixed speed switch from [round 5.9](history59.md)

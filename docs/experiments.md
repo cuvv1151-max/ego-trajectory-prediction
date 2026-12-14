@@ -4,7 +4,7 @@
 
 Each report names its data split and training inputs. Some later studies revisit an earlier holdout. Check the report before treating a number as independent evidence. The links below follow the research questions and the main dependencies.
 
-[Singapore audit and frozen evaluation protocol](singapore.md) (P3, pending new logs; decision rule amended before any Singapore log was read)
+[Singapore audit and frozen evaluation protocol](singapore.md) (P3; decision rule amended before any Singapore log was read; [result](round6b.md) confirmed)
 
 ## 1. Transfer across datasets
 
@@ -76,6 +76,7 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [5.8 · Hard negatives](history58.md) | Which starts are lost when the model learns to stay still? |
 | [5.9 · Expert routing](history59.md) | Can a speed switch recover slow rolls, and does full replay reproduce the results? |
 | [6a · Boston test](round6a.md) | Does the switch keep its advantage on drives that played no part in selecting it? Confirmed, with a smaller effect. |
+| [6b · Singapore](round6b.md) | Does it transfer to another city without retraining? Confirmed, with a gain similar to development. |
 
 ## Reproduce the early failure analysis
 
