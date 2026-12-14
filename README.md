@@ -269,3 +269,4 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 ![Temporal model comparison](figures/history5.png)
 
 [Residual timing ablation](docs/history54.md) compares four envelopes across three seeds. Linear scaling reduced mean replay error from 2.0417 to 1.9835 m but increased false departures from 0.19% to 2.24%. Adaptive scaling reached 18.41% start crossing with 3.36% false departures. The student remains the primary model.
+The [start intent gate](docs/history55.md) switched between frozen fusion models. Start crossing rose from 7.30% to 10.79% versus quadratic scaling, while false departures rose from 0.19% to 0.47%.
