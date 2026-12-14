@@ -83,6 +83,7 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [6.5 · Confirmation](round65.md) | Does per-seed calibration hold on 50 sealed Singapore drives? Confirmed: mean error −0.248 m, every drive improved. |
 | [7 · Plan](round7_plan.md) | Does an MPC executor reduce contacts, and does a PPO residual reduce replay error, with the confirmed predictor unchanged? |
 | [7 · Development](round7_dev.md) | Which executor and residual go forward? The MPC cuts overlap but moves held vehicles; the PPO residual goes to the test. |
+| [7 · Confirmation](round7.md) | Does the PPO residual lower replay error on 70 sealed Singapore drives? Not confirmed: −0.002 m (−0.012 to +0.007), guardrails held. |
 
 ## Reproduce the early failure analysis
 
