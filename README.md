@@ -57,7 +57,7 @@ A [start expert](docs/history57.md) predicts onset and acceleration, then integr
 
 The first two rates measure reaching 2 m during recorded starts, split into 84 near-rest and 21 slow-roll clips. False departure measures the same event on 357 recorded holds. Mean error covers all 1,683 clips from 30 drives.
 
-**Decision.** The switch recovered 11 net slow-roll crossings compared with hard negatives, at a cost of six additional false departures across three seeds. It remains a candidate for independent validation. The same 21 slow rolls were replayed three times. [Paired comparisons](results/history59_pairs.csv) · [Full-replay audit](docs/history59.md#verification)
+**Decision.** The switch recovered 11 net slow-roll crossings compared with hard negatives, at a cost of six additional false departures across three seeds. It remains a candidate for independent validation, fixed in the [round 6a protocol](docs/round6_protocol.md) before any test replay. The same 21 slow rolls were replayed three times. [Paired comparisons](results/history59_pairs.csv) · [Full-replay audit](docs/history59.md#verification)
 
 ## Quick start
 
