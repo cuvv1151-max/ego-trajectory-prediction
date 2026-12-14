@@ -2,11 +2,12 @@
 
     python -m experiments.round65_calibrate fit
     python -m experiments.round65_calibrate dev MAP SEED
-    python -m experiments.round65_calibrate report
+    python -m experiments.round65_calibrate sgdev MAP SEED
+    python -m experiments.round65_calibrate report [boston|singapore]
 
 `fit` uses the four Boston training parts only and writes h65_calibration_{seed}.npz.
-`dev` replays every Boston development clip with the current fixed switch and with the
-calibrated base model, and writes h65_dev_{variant}_{seed}.npz. `report` compares them by
+`dev` replays every Boston development clip, and `sgdev` every Singapore development clip,
+with the current fixed switch and with the calibrated base model. `report` compares them by
 paired drive bootstrap, with and without seed 17. Development only.
 """
 import csv
@@ -21,6 +22,7 @@ from experiments.history55 import DIR, SEEDS, METRICS, digest
 from experiments.history59 import Mix, restore, revision
 from experiments.multicity_split import load
 from experiments.round6_report import cohorts, contrast
+from experiments.round65_prepare import load_part
 from src.evaluation.replay import stats
 from src.models import calibration
 from src.models.checkpoints import load_model
@@ -28,7 +30,8 @@ from src.models.start import Expert
 from src.simulation.replay import run
 
 VARIANTS = ("switch", "calibrated")
-RESULT = Path(__file__).resolve().parents[1]/"results"/"round65_dev_calibration.csv"
+CITIES = ("boston", "singapore")
+RESULTS = Path(__file__).resolve().parents[1]/"results"
 
 
 def base_model(seed):
@@ -81,23 +84,29 @@ def policy(seed, map_path, variant):
     return p
 
 
-def output(variant, seed):
-    return DIR/f"h65_dev_{variant}_{seed}.npz"
+def output(variant, seed, city="boston"):
+    return DIR/(f"h65_dev_{variant}_{seed}.npz" if city == "boston" else f"h65_sgdev_{variant}_{seed}.npz")
 
 
-def evaluate(map_path, seed):
+def data(city):
+    assert city in CITIES
+    return load("dev") if city == "boston" else load_part("development")
+
+
+def evaluate(map_path, seed, city="boston"):
     assert seed in SEEDS
-    d = load("dev")
+    d = data(city)
     for variant in VARIANTS:
-        if output(variant, seed).exists():
+        if output(variant, seed, city).exists():
             print(seed, variant, "already complete", flush=True)
             continue
         p = policy(seed, map_path, variant)
+        assert set(p.gate["drives"]).isdisjoint(d["parent"])
         p.variant, p.active, p.world, p.weights = "switch", [], [], []
         rings = list(p.layers[1].values()) + p.layers[2]
         trace = run(p, "greedy", d["poses"][:, :5], d["times"][:, :5], d["boxes"], d["offsets"])
         values = stats(trace, d, rings)
-        np.savez(output(variant, seed), seed=seed, variant=variant, split=digest(), T=d["T"],
+        np.savez(output(variant, seed, city), seed=seed, variant=variant, split=digest(), T=d["T"],
                  parent=d["parent"], first=p.first, active=np.stack(p.active, 1),
                  revision=revision(np.stack(p.world, 1)), **{k: values[k] for k in METRICS})
         print(seed, variant, round(float(values["mean_error"].mean()), 5), "saved", flush=True)
@@ -108,16 +117,16 @@ ROWS = (("all", "mean_error"), ("all", "final_error"), ("moving", "mean_error"),
         ("all", "overlap"), ("all", "off_map"))
 
 
-def runs(d):
+def runs(d, city="boston"):
     out = {}
     for seed in SEEDS:
         for variant in VARIANTS:
-            with np.load(output(variant, seed)) as z:
+            with np.load(output(variant, seed, city)) as z:
                 assert (int(z["seed"]), z["variant"].item(), z["split"].item()) == (seed, variant, digest())
                 np.testing.assert_array_equal(z["T"], d["T"])
                 out[variant, seed] = {k: z[k].astype(float) for k in METRICS}
         reference = DIR/f"h59_full_switch_{seed}.npz"
-        if reference.exists():
+        if city == "boston" and reference.exists():
             with np.load(reference) as z:
                 np.testing.assert_array_equal(z["T"], d["T"])
                 gap = np.abs(z["mean_error"]-out["switch", seed]["mean_error"]).max()
@@ -125,21 +134,24 @@ def runs(d):
     return out
 
 
-def report():
-    d = load("dev")
+def report(city="boston"):
+    d = data(city)
     g = cohorts(d)
-    r = runs(d)
-    rows = []
+    r = runs(d, city)
+    rows, wanted = [], ROWS
+    if "on_map" in d:
+        g["on_map"] = d["on_map"].astype(bool)
+        wanted = ROWS + (("on_map", "mean_error"),)
     for label, seeds in (("all seeds", SEEDS), ("seeds 37 and 73", tuple(s for s in SEEDS if s != 17)),
                          *((f"seed {s}", (s,)) for s in SEEDS)):
-        for cohort, metric in ROWS:
+        for cohort, metric in wanted:
             m = g[cohort]
             if not m.any():
                 continue
             a, b = (np.mean([r[v, s][metric] for s in seeds], 0)[m] for v in VARIANTS)
             rows.append([label, cohort, metric, int(m.sum()), len(set(d["parent"][m])), a.mean(), b.mean(),
                          *contrast(b-a, d["parent"][m])])
-    with RESULT.open("w", newline="", encoding="utf-8") as f:
+    with (RESULTS/f"round65_calibration_{city}.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["seeds", "cohort", "metric", "clips", "drives", "switch", "calibrated", "difference", "low",
                     "high", "drives_lower", "drives_tied", "drives_higher"])
@@ -154,9 +166,9 @@ if __name__ == "__main__":
         for s in SEEDS:
             a, c, n = fit_seed(s)
             print(s, n, np.round(a, 4).tolist(), np.round(c, 4).tolist(), flush=True)
-    elif sys.argv[1] == "dev":
-        evaluate(Path(sys.argv[2]), int(sys.argv[3]))
+    elif sys.argv[1] in ("dev", "sgdev"):
+        evaluate(Path(sys.argv[2]), int(sys.argv[3]), "boston" if sys.argv[1] == "dev" else "singapore")
     elif sys.argv[1] == "report":
-        report()
+        report(sys.argv[2] if len(sys.argv) > 2 else "boston")
     else:
         raise SystemExit(f"Unknown command {sys.argv[1]!r}")

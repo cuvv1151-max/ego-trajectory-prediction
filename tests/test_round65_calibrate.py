@@ -86,10 +86,10 @@ class ReportTests(unittest.TestCase):
                 for v, shift in zip(rc.VARIANTS, (0., -.1)):
                     vals = {k: base[k] + (shift if k == "mean_error" else 0.) for k in METRICS}
                     np.savez(tmp/f"{v}_{s}.npz", seed=s, variant=v, split=digest(), T=d["T"], **vals)
-            with patch.object(rc, "load", lambda part: d), patch.object(rc, "output", lambda v, s: tmp/f"{v}_{s}.npz"), \
-                 patch.object(rc, "DIR", tmp), patch.object(rc, "RESULT", tmp/"out.csv"), patch("builtins.print"):
+            with patch.object(rc, "load", lambda part: d), patch.object(rc, "output", lambda v, s, c: tmp/f"{v}_{s}.npz"), \
+                 patch.object(rc, "DIR", tmp), patch.object(rc, "RESULTS", tmp), patch("builtins.print"):
                 rc.report()
-            with (tmp/"out.csv").open(encoding="utf-8") as f:
+            with (tmp/"round65_calibration_boston.csv").open(encoding="utf-8") as f:
                 rows = list(csv.DictReader(f))
         first = rows[0]
         self.assertEqual((first["seeds"], first["cohort"], first["metric"]), ("all_seeds", "all", "mean_error"))

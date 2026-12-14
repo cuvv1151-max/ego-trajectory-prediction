@@ -79,6 +79,7 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [6b · Singapore](round6b.md) | Does it transfer to another city without retraining? Confirmed, with a gain similar to development. |
 | [6 · Exploratory analysis](round6_analysis.md) | Why is seed 17 an outlier, and why do near-rest starts fail in Singapore? |
 | [6.5 · Plan](round65_plan.md) | Can seed 17's bias and starts without a lead vehicle be fixed, and confirmed on fresh Singapore drives? |
+| [6.5 · Development](round65_dev.md) | How do the two fixes do on development data? |
 
 ## Reproduce the early failure analysis
 
