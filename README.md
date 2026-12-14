@@ -274,3 +274,5 @@ The [start intent gate](docs/history55.md) switched between frozen fusion models
 [Prediction and control diagnostics](docs/history56.md) found 2/252 crossings from near rest versus 32/63 from slow rolling across three seeds. Neither longer gate activation nor a longer velocity preview increased near-rest crossing counts.
 
 [Start-specific trajectory generation](docs/history57.md) raised near-rest crossing from 0.79% to 48.41% on three Boston development seeds. False departures rose from 0.47% to 3.92%. Probability weighting reduced them to 2.24% while retaining 45.24% near-rest crossing. The distilled student remains the main model.
+
+[Start confidence and false departures](docs/history58.md) compares five variants with the weighted baseline. Hard-negative training halved false departures from 2.24% to 1.12%, while start crossing fell from 52.06% to 48.25% on Boston development drives.

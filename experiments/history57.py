@@ -65,6 +65,12 @@ def fit(seed, gate):
         assert a["split"].item() == digest()
         np.testing.assert_array_equal(a["drives"], gate["drives"])
         x, y, path = [torch.tensor(a[k], dtype=torch.float32) for k in ("x","y","path")]
+    net = train_expert(seed, x, y, path)
+    torch.save(dict(seed=seed, split=digest(), state=net.state_dict()), DIR/f"h57_{seed}.pt")
+    return net
+
+
+def train_expert(seed, x, y, path, weights=None):
     torch.manual_seed(seed)
     net = Expert()
     net.mu.copy_(x.mean(0))
@@ -77,7 +83,7 @@ def fit(seed, gate):
         for i in torch.randperm(len(x), generator=gen).split(128):
             pred, logits, z = net(x[i])
             start = y[i].bool()
-            loss = F.binary_cross_entropy_with_logits(logits, y[i])
+            loss = F.binary_cross_entropy_with_logits(logits, y[i], weight=None if weights is None else weights[i])
             if start.any():
                 loss = loss + F.smooth_l1_loss(pred[start], path[i][start])
                 loss = loss + .2*F.cross_entropy(z[start], timing[i][start])
@@ -85,7 +91,6 @@ def fit(seed, gate):
             loss.backward()
             nn.utils.clip_grad_norm_(net.parameters(), 1.)
             opt.step()
-    torch.save(dict(seed=seed, split=digest(), state=net.state_dict()), DIR/f"h57_{seed}.pt")
     return net.eval()
 
 
