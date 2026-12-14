@@ -80,6 +80,7 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [6 · Exploratory analysis](round6_analysis.md) | Why is seed 17 an outlier, and why do near-rest starts fail in Singapore? |
 | [6.5 · Plan](round65_plan.md) | Can seed 17's bias and starts without a lead vehicle be fixed, and confirmed on fresh Singapore drives? |
 | [6.5 · Development](round65_dev.md) | How do the two fixes do on development data? |
+| [6.5 · Confirmation](round65.md) | Does per-seed calibration hold on 50 sealed Singapore drives? Confirmed: mean error −0.248 m, every drive improved. |
 
 ## Reproduce the early failure analysis
 
