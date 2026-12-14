@@ -88,6 +88,21 @@ class HelperTests(unittest.TestCase):
         np.testing.assert_array_equal(vel0[ep0 == 1], [[0., 0.]])
         np.testing.assert_allclose(box[ep == 0, 0], 30. + 3.*1.)
 
+    def test_holes_are_cut_but_never_from_another_polygon(self):
+        rng = np.random.default_rng(1)
+        outer = np.array([[0, 0], [40, 0], [40, 30], [0, 30], [0, 0]], float)
+        hole = np.array([[10, 10], [30, 10], [30, 20], [10, 20], [10, 10]], float)
+        patch = np.array([[25, 12], [35, 12], [35, 18], [25, 18], [25, 12]], float)
+        rings = [(outer, hole), patch]
+        area = mpc.Drivable(rings, resolution=.25)
+        pts = rng.uniform([-5, -5], [45, 35], (20000, 2))
+        inside = (Polygon(outer).contains_points(pts) & ~Polygon(hole).contains_points(pts)) | Polygon(patch).contains_points(pts)
+        agree = area.outside(pts) == ~inside
+        edge = np.minimum(np.abs(pts[:, :1]-[0, 40, 10, 30, 25, 35]).min(1), np.abs(pts[:, 1:]-[0, 30, 10, 20, 12, 18]).min(1))
+        self.assertTrue(agree[edge > .5].all())
+        self.assertGreater(agree.mean(), .98)
+        np.testing.assert_array_equal(area.outside(np.array([[15., 15.], [5., 5.], [32., 15.]])), [True, False, False])
+
     def test_raster_matches_the_polygon_test(self):
         rng = np.random.default_rng(0)
         rings = [np.array([[0, 0], [30, 2], [25, 20], [3, 15], [0, 0]], float),
