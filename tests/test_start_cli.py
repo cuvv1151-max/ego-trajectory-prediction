@@ -17,6 +17,11 @@ class StartConfigTests(unittest.TestCase):
         self.path = Path(tmp.name) / "config.yaml"
         self.cfg = load_config("configs/start_expert.yaml", "train")
 
+    def test_bundled_configs_can_run_in_sequence(self):
+        replay = load_config("configs/boston.yaml", "evaluate")
+        self.assertEqual(replay["run"], self.cfg["run"])
+        self.assertLessEqual(set(replay["seeds"]), set(self.cfg["seeds"]))
+
     def test_overrides(self):
         cfg = load_config("configs/boston.yaml", "evaluate", "debug_1", 37)
         self.assertEqual(cfg["seeds"], [37])

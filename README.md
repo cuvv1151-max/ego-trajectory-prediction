@@ -1,5 +1,7 @@
 # Ego trajectory prediction and closed-loop replay
 
+[![CI](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml)
+
 [中文介绍](docs/README.zh-CN.md) · [Experiment guide](docs/experiments.md) · [Run the tests](#quick-start) · [Results](results/)
 
 Predict **3 seconds of ego motion from 2 seconds of history** using annotated vehicle tracks. Then put the predictions into a six-second driving simulation to see what happens when the ego vehicle follows them.
@@ -64,6 +66,14 @@ python -m experiments.figures
 ~~~
 
 No dataset download is needed for these checks. The figure script regenerates the [transfer comparison](figures/model_comparison.png), [failure analysis](figures/failure_cases.png) and [synthetic trajectory](figures/trajectory_prediction.png) using bundled tables and a synthetic example.
+
+### Continuous integration
+
+[CI](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml) checks pushes and pull requests on Ubuntu with Python 3.13 and CPU PyTorch.
+It checks dependencies, compiles the Python files, loads both CLI help screens and
+runs the test suite above, including the compatibility of the two Boston configs.
+No logs, maps, trained weights or GPU are required. Real-data replay is separate.
+To rerun a branch manually, select **Actions > CI > Run workflow**.
 
 ## Reproduce the frozen transfer result
 

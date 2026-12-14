@@ -1,5 +1,7 @@
 # 自车轨迹预测与闭环回放
 
+[![CI](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml)
+
 [English](../README.md) · [实验索引](experiments.md) · [数据与划分](experiment_report.md) · [实验结果](../results/)
 
 给定过去约 **2 秒的 5 帧自车位姿**和周围车辆标注，预测未来 **3 秒的 6 个位置点**。再让模拟自车每隔 0.5 秒重新规划一次，观察它在 6 秒内能否跟上记录轨迹、该起步时起步、该停时保持静止。
