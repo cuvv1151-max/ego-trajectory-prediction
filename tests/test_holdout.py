@@ -1,3 +1,5 @@
+import contextlib
+import io
 import unittest
 from pathlib import Path
 import sqlite3
@@ -40,7 +42,7 @@ class HoldoutTests(unittest.TestCase):
             archive = root / "logs.zip"
             with zipfile.ZipFile(archive, "w") as z:
                 z.write(dbfile, "sub/" + dbfile.name)
-            with patch.object(prepare_signals, "ROOT", root):
+            with patch.object(prepare_signals, "ROOT", root), contextlib.redirect_stdout(io.StringIO()):
                 prepare_signals.extract(root, "test")
                 with np.load(root / "signals_test.npz") as data:
                     local = dict(data)

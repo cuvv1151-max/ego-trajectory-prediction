@@ -8,6 +8,7 @@ data/
 *.zip
 *.tgz
 *.json
+!results/*.json
 .env*
 .venv/
 __pycache__/

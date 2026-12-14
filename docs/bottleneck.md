@@ -4,16 +4,25 @@ Use only the [Boston development caches](neighbors.md) and the previous student 
 
 ## Reproduce
 
-From the repo root with dependencies installed and the existing local caches, run the following in CMD. EGO_PY optionally selects a Python executable. Replace the map path on other machines.
+From the repo root with dependencies installed and the existing local caches, run the following in CMD. EGO_PY optionally selects a Python executable. Replace the map path with your own.
 
 ~~~cmd
 diagnose.cmd tests
-diagnose.cmd full "E:\nuplan\maps\us-ma-boston\9.12.1817\map.gpkg"
+diagnose.cmd full "C:\path\to\maps\us-ma-boston\9.12.1817\map.gpkg"
 diagnose.cmd
 diagnose.cmd --temps 1 1.25 1.5 2
 ~~~
 
-On other systems run python -m experiments.bottleneck MAP_PATH and python -m experiments.bottleneck_temperature. Each run replaces its corresponding CSVs under artifacts/joint. Archive a run before changing settings. The committed results below preserve the original six temperatures.
+On Linux or macOS, diagnose.sh takes the same arguments.
+
+~~~bash
+./diagnose.sh tests
+./diagnose.sh full /path/to/maps/us-ma-boston/9.12.1817/map.gpkg
+./diagnose.sh
+./diagnose.sh --temps 1 1.25 1.5 2
+~~~
+
+Both scripts call python -m experiments.bottleneck MAP_PATH and python -m experiments.bottleneck_temperature. Each run replaces its corresponding CSVs under artifacts/joint. Archive a run before changing settings. The committed results below preserve the original six temperatures.
 
 ## Read the diagnostics
 
