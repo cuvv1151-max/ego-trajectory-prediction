@@ -35,13 +35,13 @@ def prepare():
     print("low, starts, late starts", len(y), y.sum(), (onset(torch.tensor(path[y]))==6).sum().item())
 
 
-def fit(seed, gate):
+def fit(seed, gate, *, output=DIR, **training):
     with np.load(DIR/"h57_train.npz") as a:
         assert a["split"].item() == digest()
         np.testing.assert_array_equal(a["drives"], gate["drives"])
         x, y, path = [torch.tensor(a[k], dtype=torch.float32) for k in ("x","y","path")]
-    net = train_expert(seed, x, y, path)
-    torch.save(dict(seed=seed, split=digest(), state=net.state_dict()), DIR/f"h57_{seed}.pt")
+    net = train_expert(seed, x, y, path, **training)
+    torch.save(dict(seed=seed, split=digest(), state=net.state_dict()), output/f"h57_{seed}.pt")
     return net
 
 
@@ -63,14 +63,14 @@ class StartPolicy(Dynamic):
         return new
 
 
-def evaluate(path, seed, resume=False):
+def evaluate(path, seed, resume=False, *, checkpoint_dir=DIR, output=DIR, variants=MODES[1:]):
     assert seed in SEEDS
     gate, d = inputs()
     policy = StartPolicy(gate, seed, path, "lead")
     if resume:
-        policy.net = load_model(Expert(), DIR / f"h57_{seed}.pt", seed=seed, split=digest())
+        policy.net = load_model(Expert(), checkpoint_dir / f"h57_{seed}.pt", seed=seed, split=digest())
     else:
-        policy.net = fit(seed, gate)
+        policy.net = fit(seed, gate, output=output)
     rings = list(policy.layers[1].values()) + policy.layers[2]
     with np.load(DIR/f"h56_base_{seed}.npz") as a:
         assert a["split"].item() == digest() and a["seed"].item() == seed
@@ -78,8 +78,8 @@ def evaluate(path, seed, resume=False):
         baseline = a["active"]
         original = a["plans"][:, 0]
         before = {k:a[k] for k in METRICS}
-    for variant in MODES[1:]:
-        dest = DIR/f"h57_{variant}_{seed}.npz"
+    for variant in variants:
+        dest = output/f"h57_{variant}_{seed}.npz"
         if resume and dest.exists():
             with np.load(dest) as z:
                 assert (z["seed"].item(), z["split"].item(), z["mode"].item()) == (seed, digest(), variant)

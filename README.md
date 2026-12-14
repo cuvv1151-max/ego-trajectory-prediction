@@ -77,6 +77,16 @@ python -m experiments.evaluate
 
 Compare `artifacts/metrics.csv` with [results/metrics.csv](results/metrics.csv). The scripts check release-specific counts and source metrics. Use a separate working copy for modified protocols to preserve local caches. Later replay studies need additional logs, maps and intermediate checkpoints. Follow the [experiment guide](docs/experiments.md) for their dependencies and commands.
 
+## Boston start expert
+
+With the prepared Boston caches, run [training and development replay](docs/start_cli.md)
+from YAML. The new commands write to a separate run directory and preserve the reference outputs.
+
+~~~bash
+python train.py --config configs/start_expert.yaml
+python evaluate.py --config configs/boston.yaml --map /path/to/map.gpkg
+~~~
+
 ## Repository
 
 | Path | Contents |

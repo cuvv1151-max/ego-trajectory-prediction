@@ -1,0 +1,6 @@
+run: start_v1
+seeds: [17, 37, 73]
+threads: 2
+epochs: 40
+batch_size: 128
+lr: 0.003

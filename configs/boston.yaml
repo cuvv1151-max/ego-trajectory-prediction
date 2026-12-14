@@ -1,0 +1,5 @@
+run: start_v1
+seeds: [17, 37, 73]
+threads: 2
+variants: [weighted]
+# Pass --map or set BOSTON_MAP for a machine-specific map.gpkg path.
