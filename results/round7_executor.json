@@ -1,0 +1,215 @@
+{
+  "checks": {
+    "boston": {
+      "mpc0": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.028719
+      },
+      "mpc1": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.024163
+      },
+      "mpc2": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.028124
+      },
+      "mpc3": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.024559
+      },
+      "mpc4": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.02753
+      },
+      "mpc5": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": false,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.020994
+      },
+      "mpc6": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.027728
+      },
+      "mpc7": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": false,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.02139
+      }
+    },
+    "singapore": {
+      "mpc0": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.014778
+      },
+      "mpc1": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.011228
+      },
+      "mpc2": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.014778
+      },
+      "mpc3": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.011311
+      },
+      "mpc4": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.014118
+      },
+      "mpc5": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.010815
+      },
+      "mpc6": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.0142
+      },
+      "mpc7": {
+        "checks": {
+          "G1": false,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.011022
+      }
+    }
+  },
+  "chosen": null,
+  "config": null,
+  "executor": "pursuit",
+  "grid": [
+    {
+      "contact": 100.0,
+      "map": 1.0,
+      "margin": 0.0
+    },
+    {
+      "contact": 100.0,
+      "map": 1.0,
+      "margin": 0.5
+    },
+    {
+      "contact": 100.0,
+      "map": 10.0,
+      "margin": 0.0
+    },
+    {
+      "contact": 100.0,
+      "map": 10.0,
+      "margin": 0.5
+    },
+    {
+      "contact": 1000.0,
+      "map": 1.0,
+      "margin": 0.0
+    },
+    {
+      "contact": 1000.0,
+      "map": 1.0,
+      "margin": 0.5
+    },
+    {
+      "contact": 1000.0,
+      "map": 10.0,
+      "margin": 0.0
+    },
+    {
+      "contact": 1000.0,
+      "map": 10.0,
+      "margin": 0.5
+    }
+  ],
+  "plan": "docs/round7_plan.md",
+  "qualifying": []
+}
