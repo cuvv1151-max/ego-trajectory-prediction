@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "calibrated": {
+      "boston": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "primary": true
+      },
+      "singapore": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "primary": true
+      }
+    },
+    "cue": {
+      "boston": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "primary": true
+      },
+      "singapore": {
+        "G1": false,
+        "G2": true,
+        "G3": true,
+        "primary": true
+      }
+    }
+  },
+  "plan": "docs/round65_plan.md",
+  "rule": "primary in the intended direction and all guardrails, on Boston and Singapore development separately",
+  "variants": [
+    "calibrated"
+  ]
+}

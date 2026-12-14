@@ -134,30 +134,43 @@ def runs(d, city="boston"):
     return out
 
 
-def report(city="boston"):
-    d = data(city)
-    g = cohorts(d)
-    r = runs(d, city)
-    rows, wanted = [], ROWS
-    if "on_map" in d:
-        g["on_map"] = d["on_map"].astype(bool)
-        wanted = ROWS + (("on_map", "mean_error"),)
+def table(d, g, r, wanted, variants=VARIANTS):
+    """Seed-mean contrasts of the second variant against the first, for all seeds, without seed 17 and per seed."""
+    rows = []
     for label, seeds in (("all seeds", SEEDS), ("seeds 37 and 73", tuple(s for s in SEEDS if s != 17)),
                          *((f"seed {s}", (s,)) for s in SEEDS)):
         for cohort, metric in wanted:
             m = g[cohort]
             if not m.any():
                 continue
-            a, b = (np.mean([r[v, s][metric] for s in seeds], 0)[m] for v in VARIANTS)
+            a, b = (np.mean([r[v, s][metric] for s in seeds], 0)[m] for v in variants)
             rows.append([label, cohort, metric, int(m.sum()), len(set(d["parent"][m])), a.mean(), b.mean(),
                          *contrast(b-a, d["parent"][m])])
-    with (RESULTS/f"round65_calibration_{city}.csv").open("w", newline="", encoding="utf-8") as f:
+    return rows
+
+
+def write_table(path, rows, variants=VARIANTS):
+    with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["seeds", "cohort", "metric", "clips", "drives", "switch", "calibrated", "difference", "low",
+        w.writerow(["seeds", "cohort", "metric", "clips", "drives", *variants, "difference", "low",
                     "high", "drives_lower", "drives_tied", "drives_higher"])
         w.writerows([r[0].replace(" ", "_"), *r[1:5], *(f"{v:.6f}" for v in r[5:10]), *r[10:]] for r in rows)
     for row in rows:
         print(*row[:5], *(f"{v:+.4f}" if isinstance(v, float) else v for v in row[5:]), sep=" | ")
+
+
+def cohorts_with_map(d):
+    g, wanted = cohorts(d), ROWS
+    if "on_map" in d:
+        g["on_map"] = d["on_map"].astype(bool)
+        wanted = ROWS + (("on_map", "mean_error"),)
+    return g, wanted
+
+
+def report(city="boston"):
+    d = data(city)
+    g, wanted = cohorts_with_map(d)
+    write_table(RESULTS/f"round65_calibration_{city}.csv", table(d, g, runs(d, city), wanted))
 
 
 if __name__ == "__main__":

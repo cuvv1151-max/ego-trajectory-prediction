@@ -104,8 +104,51 @@ The verdict is **feasible**: 0.710 is above the 0.70 stop threshold, so B2 runs 
 
 The stop rule tested the combined model, not the increase from the cues. That was a weakness of the plan, and it is recorded here rather than changed. B2 is expected to change little; the development comparison decides.
 
-## Still to run
+## Fix B2 on development
 
-**Fix B2.** `python -m experiments.round65_signal fit MAP` fits the second gate on the B1 situations. Then run `dev BOSTON_MAP SEED` and `sgdev SINGAPORE_MAP SEED` for each seed, followed by `report boston` and `report singapore`.
+The second gate was fitted on the 883 B1 situations. Its threshold, 0.452, is the 98th percentile of the 721 training holds. The baseline is the current fixed switch replays from fix A.
 
-The baseline is the current fixed switch replays from fix A. A closed second gate reproduces those replays exactly.
+How often the second gate ever opened, averaged over seeds:
+
+| Clips | Boston | Singapore |
+|---|---:|---:|
+| Near-rest starts without a lead vehicle | 43.7% of 45 | 29.4% of 261 |
+| Near-rest starts with a lead vehicle | 0.9% of 39 | 4.2% of 63 |
+| Holds | 4.2% of 357 | 8.1% of 1,200 |
+| Moving clips | 0.3% of 1,193 | 0.3% of 6,343 |
+
+| Outcome | Boston (95% interval) | Singapore (95% interval) |
+|---|---:|---:|
+| 2 m crossing, near-rest starts without a lead vehicle (primary) | 16.3% → 31.1%, +14.8 pp (+5.2 to +24.8) | 1.5% → 11.9%, +10.3 pp (+7.1 to +13.9) |
+| 2 m crossing, all near-rest starts | +7.9 pp (+2.6 to +14.2) | +8.3 pp (+5.7 to +11.2) |
+| False departure, holds | 1.68% → 2.15%, +0.47 pp (0 to +1.15) | 1.81% → 2.83%, +1.03 pp (+0.54 to **+1.59**) |
+| Mean error, all clips | −0.007 m (−0.019 to +0.005) | −0.000 m (−0.005 to +0.005) |
+| Box overlap | −0.08 pp (−0.23 to +0.04) | −0.04 pp (−0.09 to +0.01) |
+| Map departure | 0 | +0.02 pp (0 to +0.06) |
+
+No drive moved against the primary outcome: 6 Boston drives and 29 Singapore drives rose, and the rest tied. In Singapore, the upper bound for false departure per seed was 1.78, 1.54 and 1.71 pp.
+
+**Reading.**
+- **B2 works better than B1 suggested.** The candidate cues added only 0.012 to the cross-validated AUC, so most of the gain likely comes from a gate fitted to stopped situations without a lead vehicle, not from the signals. The original gate was fitted on all low-speed starts and holds, where lead-vehicle features dominate. No ablation was run to separate the two, so this remains a hypothesis.
+- **The gain costs false departures.** In Singapore the upper bound of the false-departure increase is 1.59 pp, above the 1.5 pp guardrail.
+
+## Selection
+
+`python -m experiments.round65_confirm select` applies the plan's rule to the development tables and writes `results/round65_selection.json`.
+
+| Variant | Boston | Singapore | Goes forward |
+|---|---|---|---|
+| A, calibration | all checks pass | all checks pass | yes |
+| B, second gate | all checks pass | fails the false-departure guardrail (+1.59 pp > +1.5 pp) | no |
+
+Only fix A goes to confirmation. B stays a candidate for a later round with its own plan, for example a stricter threshold or the same gate without the signal cues. Singapore development has now been used to evaluate B, so that round would need drives not yet used, such as the 140 untouched reserve drives.
+
+## Confirmation run
+
+The run follows the [plan](round65_plan.md):
+1. Lock with `python -m experiments.round65_confirm lock MAP`, then commit and push `results/round65_lock.json`. The public lock unseals the holdout.
+2. Ingest the holdout with `python -m experiments.round65_prepare holdout ARCHIVE MAP`, then commit and push `results/round65_holdout_ingest.json`.
+3. Replay with `python -m experiments.round65_confirm eval-all MAP`. Every holdout clip is replayed with the current fixed switch and with fix A, for each seed.
+4. Report with `python -m experiments.round65_confirm report`. It writes `results/round65_confirm_scores.csv` and `results/round65_confirm_decision.csv`.
+
+The lock fingerprints the plan, the selection, the split records, the models, the calibrations, the map, the runtime and every code file the run imports. No code may change between the lock and the report.
