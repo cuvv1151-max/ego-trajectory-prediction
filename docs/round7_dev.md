@@ -39,3 +39,27 @@ python -m experiments.round7_mpc choose
 ~~~
 
 `choose` applies the plan's rule to both cities. It writes `results/round7_executor.json`, which names the configuration that goes forward, or the pursuit tracker if none qualifies.
+
+## 7b: PPO implementation
+
+`experiments/round7_ppo.py` follows the plan. A few details the plan left open:
+
+- **Observation.** The 32 inputs pass through a signed log transform, sign(x)·log(1 + |x|), as in the earlier PPO pilot. No statistics are fitted.
+- **Losses.** One Adam optimizer covers both networks. The loss is the clipped surrogate, plus 0.5 times the squared value error, minus 0.001 times the entropy.
+- **Sampling.** Actions are sampled in the pre-tanh space; the probability ratio is taken there, where the tanh Jacobian cancels. Evaluation uses the mean action. Randomness comes from generators seeded with the planner seed.
+- **Identity check.** An identity residual reproduces its executor's replay exactly, as a test confirms.
+- **Training log.** Each batch records the mean return, mean scale and shift, the two standard deviations, the approximate KL, the clip fraction and the run time. The log is stored in the checkpoint.
+- **Stop rule.** Each seed's final policy and the identity policy run on all Boston training part 3 episodes. The mean undiscounted return is compared, and the result is written to `results/round7_ppo_stop.json`.
+
+The code path was run end to end on 300 clips of the round 6b test cache: three batches of 96 episodes, then the stop rule, development replay and report. Those numbers were not used for any decision.
+
+~~~text
+python -m experiments.round7_ppo train BOSTON_MAP SEED
+python -m experiments.round7_ppo stop BOSTON_MAP
+python -m experiments.round7_ppo dev BOSTON_MAP boston SEED
+python -m experiments.round7_ppo dev SINGAPORE_MAP singapore SEED
+python -m experiments.round7_ppo report boston
+python -m experiments.round7_ppo report singapore
+~~~
+
+`dev` and `report` refuse to run unless the stop rule says continue.
