@@ -8,9 +8,10 @@ from unittest.mock import patch
 import numpy as np
 
 from experiments import round7_mpc as r7
-from experiments.history55 import SEEDS, digest
+from experiments.history55 import SEEDS
 from src.models import mpc
 
+DIGEST = "test-split"
 HEAD = ["config", "seeds", "cohort", "metric", "clips", "drives", "R0", "mpc", "difference", "low", "high",
         "drives_lower", "drives_tied", "drives_higher"]
 
@@ -80,8 +81,8 @@ class ReportTests(unittest.TestCase):
                 base = {k: rng.uniform(0, 1, n) for k in r7.METRICS}
                 for name in r7.NAMES:
                     vals = dict(base, overlap=base["overlap"]-(.1 if name != "R0" else 0.))
-                    np.savez(tmp/f"{name}_{s}.npz", seed=s, name=name, split=digest(), T=d["T"], **vals)
-            with patch.object(r7, "data", lambda city: d), patch.object(r7, "output", lambda c, n, s: tmp/f"{n}_{s}.npz"), \
+                    np.savez(tmp/f"{name}_{s}.npz", seed=s, name=name, split=DIGEST, T=d["T"], **vals)
+            with patch.object(r7, "data", lambda city: d), patch.object(r7, "digest", lambda: DIGEST), patch.object(r7, "output", lambda c, n, s: tmp/f"{n}_{s}.npz"), \
                  patch.object(r7, "RESULTS", tmp), patch("builtins.print"):
                 r7.report("boston")
             with (tmp/"round7_mpc_boston.csv").open(encoding="utf-8") as f:
