@@ -276,3 +276,5 @@ The [start intent gate](docs/history55.md) switched between frozen fusion models
 [Start-specific trajectory generation](docs/history57.md) raised near-rest crossing from 0.79% to 48.41% on three Boston development seeds. False departures rose from 0.47% to 3.92%. Probability weighting reduced them to 2.24% while retaining 45.24% near-rest crossing. The distilled student remains the main model.
 
 [Start confidence and false departures](docs/history58.md) compares five variants with the weighted baseline. Hard-negative training halved false departures from 2.24% to 1.12%, while start crossing fell from 52.06% to 48.25% on Boston development drives.
+
+[Speed-aware expert routing](docs/history59.md) uses the hard-negative expert below 0.1 m/s and the weighted expert above it. Slow-roll crossing recovered from 61.90% to 79.37%, while false departures rose from 1.12% to 1.68%. A learned router and a smooth blend did not improve on this fixed switch. The seed 37 full-replay check of the smooth blend awaits an audit.

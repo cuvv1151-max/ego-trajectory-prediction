@@ -68,8 +68,16 @@ def check_field(key, cached, full):
     return float(np.max(np.abs(cached-full)))
 
 
-def evaluate(path,seed,verify=False):
-    assert seed in SEEDS
+def option(argv, name):
+    """Last --name=value in argv, else None."""
+    hits = [a.split("=",1)[1] for a in argv if a.startswith(f"--{name}=")]
+    return hits[-1] if hits else None
+
+
+def evaluate(path,seed,verify=False,only=None,tag=None):
+    """only restricts the modes; tag writes h59_{tag}_* instead of the canonical files."""
+    assert seed in SEEDS and (only is None or only in MODES)
+    assert not (verify and tag), "verify never writes canonical files"
     gate, full = inputs()
     p = Mix(gate,seed,path,"lead")
     p.hard = restore(Expert(),"h58_hard",seed)
@@ -86,6 +94,8 @@ def evaluate(path,seed,verify=False):
     for mode in MODES:
         if verify and mode not in ("smooth", "switch"):
             continue
+        if only is not None and mode != only:
+            continue
         p.variant, p.active, p.world, p.weights = mode, [], [], []
         trace = run(p,"greedy",d["poses"][:,:5],d["times"][:,:5],d["boxes"],d["offsets"])
         values = stats(trace,d,rings)
@@ -101,6 +111,10 @@ def evaluate(path,seed,verify=False):
         out["revision"] = revision(np.stack(p.world,1))[ever[take]]
         out["weight"] = np.stack(p.weights,1)[ever[take]]
         dest = DIR/f"h59_{mode}_{seed}.npz"
+        meta = dict(seed=seed,mode=mode,T=full["T"],split=digest(),ever=ever)
+        if verify:
+            # Keep the full replay so a failed check can be audited field by field.
+            np.savez(DIR/f"h59_full_{mode}_{seed}.npz",**meta,**out)
         if mode in ("hard","weighted") or verify:
             src = dest if verify else DIR/(f"h58_eval_hard_{seed}.npz" if mode=="hard" else f"h57_weighted_{seed}.npz")
             with np.load(src) as old:
@@ -115,10 +129,11 @@ def evaluate(path,seed,verify=False):
                     for k in ("revision","weight"):
                         print(seed, mode, k, check_field(k,old[k],out[k]), flush=True)
         if not verify:
-            np.savez(dest,seed=seed,mode=mode,T=full["T"],split=digest(),ever=ever,**out)
+            np.savez(DIR/f"h59_{tag}_{mode}_{seed}.npz" if tag else dest,**meta,**out)
         print(seed,mode,out["mean_error"].mean(),"verified" if verify else "saved",flush=True)
 
 
 if __name__ == "__main__":
     torch.set_num_threads(2)
-    evaluate(Path(sys.argv[1]),int(sys.argv[2]),"--verify" in sys.argv)
+    evaluate(Path(sys.argv[1]),int(sys.argv[2]),"--verify" in sys.argv,
+             option(sys.argv,"only"),option(sys.argv,"tag"))
