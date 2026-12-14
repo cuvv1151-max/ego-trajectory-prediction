@@ -1,0 +1,15 @@
+{
+  "cache_sha256": "91c1acffb79c37cbb5b4c834fb55be90f50be8ee1a3a65964e8ebd7e711bd172",
+  "databases": 493,
+  "drives": 70,
+  "episodes": 5449,
+  "initial_pose_on_map": 5378,
+  "part": "test",
+  "plan": "docs/round7_plan.md",
+  "rejected": {
+    "no eligible window under the Boston sampling rule": 414
+  },
+  "scenes": 5863,
+  "signal_records": 189963,
+  "split_sha256": "f5124cffdf912757044452a9412ef6e8effbcc3e7156acbee239794593909229"
+}
