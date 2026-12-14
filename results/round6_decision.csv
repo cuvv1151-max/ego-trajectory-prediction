@@ -1,0 +1,6 @@
+criterion,subset,metric,statistic,rule,value,passed
+P1,rolling,reaches_2m,lo,> 0.0,0.01515151515151515,True
+P2,hold,reaches_2m,hi,<= 0.015,0.0075635175159296675,True
+G1,all,overlap,delta,<= 0.005,1.7644994034093397e-20,True
+G2,all,off_map,delta,<= 0.005,0.0,True
+verdict,,,,,confirmed,

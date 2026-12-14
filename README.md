@@ -57,7 +57,7 @@ A [start expert](docs/history57.md) predicts onset and acceleration, then integr
 
 The first two rates measure reaching 2 m during recorded starts, split into 84 near-rest and 21 slow-roll clips. False departure measures the same event on 357 recorded holds. Mean error covers all 1,683 clips from 30 drives.
 
-**Decision.** The switch recovered 11 net slow-roll crossings compared with hard negatives, at a cost of six additional false departures across three seeds. It remains a candidate for independent validation, fixed in the [round 6a protocol](docs/round6_protocol.md) before any test replay. The same 21 slow rolls were replayed three times. [Paired comparisons](results/history59_pairs.csv) · [Full-replay audit](docs/history59.md#verification)
+**Decision.** The switch recovered 11 net slow-roll crossings compared with hard negatives, at a cost of six additional false departures across three seeds. The [round 6a protocol](docs/round6_protocol.md) fixed the test rule before any replay. On 50 Boston test drives the [result](docs/round6a.md) was confirmed: slow-roll crossing +6.35 points (+1.52 to +12.50) and false departures +0.36 points (+0.05 to +0.76) against hard negatives, about a third of the development gain. The distilled student remains the primary system: the round 5 family still has 28 to 29 cm more replay error and 4.3 points more overlap, in exchange for far fewer false departures. [Paired comparisons](results/history59_pairs.csv) · [Full-replay audit](docs/history59.md#verification)
 
 ## Quick start
 

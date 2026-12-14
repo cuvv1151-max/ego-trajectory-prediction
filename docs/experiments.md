@@ -75,7 +75,7 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [5.7 · Start expert](history57.md) | Can onset and acceleration prediction rescue near-rest starts? |
 | [5.8 · Hard negatives](history58.md) | Which starts are lost when the model learns to stay still? |
 | [5.9 · Expert routing](history59.md) | Can a speed switch recover slow rolls, and does full replay reproduce the results? |
-| [6a · Boston test protocol](round6_protocol.md) | Does the switch keep its advantage on drives that played no part in selecting it? |
+| [6a · Boston test](round6a.md) | Does the switch keep its advantage on drives that played no part in selecting it? Confirmed, with a smaller effect. |
 
 ## Reproduce the early failure analysis
 
