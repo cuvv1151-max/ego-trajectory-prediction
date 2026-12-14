@@ -131,6 +131,8 @@ All 12 outputs carry lock stamp `e209867b…37b9c0`.
 
 The recorded environment is Python 3.13.5, PyTorch 2.15.0+cpu (MKL, two threads), NumPy 2.5.4 and SciPy 1.18.1.
 
+**Change after the run.** Commit d5ecb07 replaced the status line at the top of `docs/singapore.md`. Nothing else in the locked texts, code or data changed. As a result, `python -m experiments.singapore_eval status` now reports that one text as changed. The protocol used for the run is the version at 6e2e30e, and `git diff 6e2e30e d5ecb07 -- docs/singapore.md` shows the single changed line. Rerunning `singapore_freeze --archive` reproduces the same selection, and ingestion refuses a second run, both by design.
+
 **Disjointness.** Checked again from the cache and the exclusion list: there is no overlap in drives, scenes or anchor tokens.
 
 **Reproduction.** A separate Linux environment with the same package versions rebuilt the tables from the 12 replay files and the cache. The decision table and every closed-loop value were byte-identical. 34 cells of the secondary 3 s ADE differed in the last floating-point digit, by at most 2.2e-16. The report computes that metric on each platform, and the Windows and Linux maths libraries round it differently.
