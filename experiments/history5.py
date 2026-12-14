@@ -64,10 +64,10 @@ def fetch(parts):
     return [torch.cat(x) for x in zip(*(a["items"] for a in packs))]
 
 
-def fit(train,m,s):
+def fit(train,m,s,scale_kind="quadratic",*,destination=None):
     seq,prior,ctx,y,label = train
     torch.manual_seed(s)
-    model = History5(m if m in NEW[:3] else "transformer")
+    model = History5(m if m in NEW[:3] else "transformer", scale_kind)
     ctx = mask(ctx,m)
     opt = torch.optim.AdamW(model.parameters(),lr=.003)
     gen = torch.Generator().manual_seed(s)
@@ -81,7 +81,11 @@ def fit(train,m,s):
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
             opt.step()
-    torch.save(dict(seed=s,mode=m,split=digest(),state=model.state_dict()),DIR/f"h5_{m}_{s}.pt")
+    if destination is None:
+        if scale_kind != "quadratic":
+            raise ValueError("Provide a separate checkpoint for a new scale")
+        destination = DIR/f"h5_{m}_{s}.pt"
+    torch.save(dict(seed=s,mode=m,scale_kind=scale_kind,split=digest(),state=model.state_dict()),destination)
     return model.eval()
 
 
@@ -148,4 +152,3 @@ if __name__=="__main__":
         prepare(layers,lengths)
     else:
         evaluate(int(sys.argv[2]),layers,lengths)
-

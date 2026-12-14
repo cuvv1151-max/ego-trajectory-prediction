@@ -13,10 +13,29 @@ def history(raw):
     return seq,prior
 
 
+ENVELOPES = ("quadratic", "linear", "flat", "adaptive")
+
+
+def envelope(prior, kind):
+    """B x 6 x 1 (or broadcastable). Prior starts at 0.5 seconds."""
+    t = prior.new_tensor([1, 2, 3, 4, 5, 6])[None, :, None] / 6
+    if kind == "quadratic":
+        return t.square()
+    if kind == "linear":
+        return t
+    if kind == "flat":
+        return torch.ones_like(t)
+    if kind == "adaptive":
+        speed = 2 * prior[:, :1].norm(dim=-1, keepdim=True)
+        return torch.lerp(t, t.square(), speed.clamp(0, 1))
+    raise ValueError(kind)
+
+
 class History5(nn.Module):
-    def __init__(self,mode):
+    def __init__(self,mode,scale_kind="quadratic"):
         super().__init__()
         self.mode = mode
+        self.scale_kind = scale_kind
         if mode=="mlp":
             self.encoder = nn.Sequential(nn.Flatten(),nn.Linear(20,60),nn.SiLU(),nn.Linear(60,16))
         elif mode=="gru":
@@ -42,7 +61,6 @@ class History5(nn.Module):
         else:
             h = self.encoder(self.project(seq)+self.position)[:,-1]
         h = self.fuse(torch.cat([h,context],1))
-        scale = (torch.arange(1,7,dtype=seq.dtype)/6).square()
-        residual = self.trajectory(h).reshape(-1,6,2)*scale[None,:,None]
+        scale = envelope(prior, self.scale_kind)
+        residual = self.trajectory(h).reshape(-1,6,2)*scale
         return prior+residual,self.intent(h)
-
