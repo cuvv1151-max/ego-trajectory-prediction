@@ -84,6 +84,7 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [7 · Plan](round7_plan.md) | Does an MPC executor reduce contacts, and does a PPO residual reduce replay error, with the confirmed predictor unchanged? |
 | [7 · Development](round7_dev.md) | Which executor and residual go forward? The MPC cuts overlap but moves held vehicles; the PPO residual goes to the test. |
 | [7 · Confirmation](round7.md) | Does the PPO residual lower replay error on 70 sealed Singapore drives? Not confirmed: −0.002 m (−0.012 to +0.007), guardrails held. |
+| [8 · Pilot](round8_pilot.md) | Which direction is worth a plan? An MPC that cannot leave a planned stop keeps most of the overlap reduction; exploratory, development data only. |
 
 ## Reproduce the early failure analysis
 
