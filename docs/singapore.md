@@ -120,6 +120,38 @@ Everything else in rules 1 to 5 still applies. That includes sampling,
 exclusions, replay settings, the bootstrap, the secondary checks and the
 instruction not to promote a model on the two subgroup metrics alone.
 
+## Run round 6b
+
+The ingestion, evaluation and report code follows the rules above and Amendment 1.
+It was smoke-tested end to end on three Singapore Mini logs, with the real map and
+seed 17 models. Those logs are excluded from the test set.
+
+Run from the repository root with the locked environment. Set `SGP` to the
+sg-one-north map and `SGZ` to the Singapore Train ZIP. On Windows CMD, use `%SGP%`.
+Push each committed file before starting the next step.
+
+~~~bash
+python -m experiments.singapore_freeze --original ../outputs --mini /path/to/mini --map "$SGP" --archive "$SGZ"
+python -m experiments.singapore_prepare "$SGZ" "$SGP"
+git add results/singapore_ingest.json && git commit -m "Ingest Singapore test drives" && git push
+python -m experiments.singapore_eval lock "$SGP"
+git add results/singapore_lock.json && git commit -m "Lock round 6b evaluation" && git push
+python -m experiments.singapore_eval eval-all "$SGP"
+python -m experiments.singapore_report
+cp artifacts/joint/singapore_{scores,pairs,decision}.csv results/
+~~~
+
+What each script does:
+- **Ingestion** stops before writing anything if any of these differs from what was
+  locked: the freeze, the amendment, the exclusion list, the archive inventory, a
+  database's location or internal log name, drive membership, or scene and anchor
+  disjointness. It writes the local cache once and publishes counts only.
+- **The evaluation lock** fingerprints the protocol texts, the cache, the map (it must
+  match the hash in the freeze), every model, the code and the runtime.
+- **Replays** cover every clip for the student and the three experts. They never
+  overwrite an existing output.
+- **The report** applies Amendment 1, including the two-drive minimum.
+
 ## Verify without scoring
 
 Run from the repository root with the original split manifests and target.npz
