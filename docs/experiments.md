@@ -1,0 +1,90 @@
+# Experiment guide
+
+[Project overview](../README.md) · [中文主页](README.zh-CN.md) · [Reference tables](../results/) · [Figures](../figures/)
+
+Each report names its data split and training inputs. Some later studies revisit an earlier holdout. Check the report before treating a number as independent evidence. The links below follow the research questions and the main dependencies.
+
+## 1. Transfer across datasets
+
+| Report | Question |
+|---|---|
+| [Residual forecasting](experiment_report.md) | How much does motion history add to constant velocity on nuScenes and nuPlan Mini? |
+| [Learned low-speed gate](learned_gate.md) | Can Mini labels teach a frozen model when to suppress a correction? |
+| [Top-K agents](topk.md) | Do nearby tracks help after controlling for model capacity? |
+| [Temporal encoder](temporal.md) | What transfers to 40 held-out Pittsburgh drives with frozen weights? |
+| [Domain adaptation](joint.md) | How much nuScenes accuracy is lost after fine-tuning on Pittsburgh? |
+
+## 2. Candidate generation and selection
+
+| Report | Question |
+|---|---|
+| [HD maps](hdmap.md) | Which gains come from lane geometry and which from lead filtering? |
+| [Four trajectory hypotheses](multimodal.md) | Can the decoder cover the future even when the top choice misses it? |
+| [Reranking](ranking.md) | How much of that coverage can a scorer recover without future labels? |
+| [Six-second ego replay](closed_loop.md) | What changes when each plan affects the next observation? |
+| [PPO pilot](ppo.md) | How does learned selection compare with supervised ranking? |
+| [Progress reward](ppo_v2.md) | Who gains when the progress weight is quadrupled? |
+| [Lead interactions](ppo_v3.md) | Does the gain survive on held-out Pittsburgh logs? |
+| [Oracle selection](oracle.md) | Did a missed start have a usable candidate? |
+
+## 3. Learning a single replay policy
+
+| Report | Question |
+|---|---|
+| [Behavior cloning](bc.md) | What changes after PPO fine-tuning? |
+| [BC regularization](regularized.md) | Can retaining the cloning objective recover missed starts? |
+| [Consensus](consensus.md) | Is selecting the medoid of three plans worth the inference cost? |
+| [Distillation](distill.md) | How much of that behavior can one student recover? |
+| [DAgger](dagger.md) | Do student-state labels beat equal-budget logged-state training? |
+| [Motion classes](intent.md) | Does classification accuracy hide missed creep cases? |
+| [Traffic lights](signals.md) | How many training anchors have usable signal associations? |
+| [Low-speed mining](mining.md) | Does additional low-speed training help starts and holds together? |
+| [False departures](departures.md) | What happens when the training replay supplies hard holds? |
+| [Historical holdout](holdout.md) | Did the development-selected penalty transfer to previously evaluated drives? |
+
+## 4. Cities, maps and interaction
+
+| Report | Question |
+|---|---|
+| [Frozen Boston transfer](boston.md) | Does the Pittsburgh calibration transfer to Boston logs? |
+| [Braking](braking.md) | How often does a slowing ego have a measurable lead? |
+| [Directed lane search](corridor.md) | Does filling an empty lead slot improve replay? |
+| [Frenet scoring](frenet.md) | Does lane-relative scoring outperform Cartesian scoring? |
+| [Multi-city training](multicity.md) | How do joint training and fine-tuning compare on 50 held-out Boston drives? |
+| [Traffic pooling](neighbors.md) | Does attention beat a single map-prioritized vehicle? |
+| [Bottleneck diagnostics](bottleneck.md) | Which errors arise from missing candidates, scoring or traffic inputs? |
+| [Score calibration](score_calibration.md) | Can lower open-loop error coexist with more false departures? |
+| [Cross-attention](cross_attention.md) | Does conditioning on ego state improve on uniform pooling? |
+| [Longitudinal intent](longitudinal.md) | Can the classifier identify three-second starts? |
+| [Class imbalance](intent_balance.md) | How do sampling and weighting change recall and false positives? |
+| [Directed lane proposals](route_bank.md) | Do map routes improve turn coverage at a fixed candidate count? |
+| [Map-8 fallback](route_gate.md) | Can a low-speed fallback preserve the student's start decisions? |
+
+## 5. Why a stopped car stays stopped
+
+These seven reports use the same Boston development cohort. Run their preparation steps in order when rebuilding cached models.
+
+| Report | Question |
+|---|---|
+| [5 · Temporal baselines](history5.md) | What do intent supervision, lane geometry and nearby vehicles add? |
+| [5.4 · Residual timing](history54.md) | Does the time envelope suppress motion early in the plan? |
+| [5.5 · Start intent](history55.md) | When the gate opens, does the simulated ego actually move? |
+| [5.6 · Prediction vs control](history56.md) | Did the plan request enough acceleration? |
+| [5.7 · Start expert](history57.md) | Can onset and acceleration prediction rescue near-rest starts? |
+| [5.8 · Hard negatives](history58.md) | Which starts are lost when the model learns to stay still? |
+| [5.9 · Expert routing](history59.md) | Can a speed switch recover slow rolls, and does full replay reproduce the results? |
+
+## Reproduce the early failure analysis
+
+First complete the [frozen transfer run](../README.md#reproduce-the-frozen-transfer-result). Run these commands from the repository root with the same paths. The lock fixes the drive split before gate selection. The last two commands reuse test examples for exploratory analysis.
+
+~~~bash
+python -m experiments.direction_filter /path/to/v1.0-trainval
+python -m experiments.lock
+python -m experiments.low_speed_gate dev
+python -m experiments.low_speed_gate test
+python -m experiments.extract_lead /path/to/data/cache/mini artifacts
+python -m experiments.lead_start_analysis
+~~~
+
+[Direction ablation](../results/direction.csv) · [Gate scores](../results/test_scores.csv) · [Paired intervals](../results/test_paired.csv) · [Lead-motion replay](../results/replay.csv)
