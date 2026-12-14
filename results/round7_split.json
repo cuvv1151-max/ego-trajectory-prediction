@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "remainder": 70,
+    "test": 70
+  },
+  "plan": "docs/round7_plan.md",
+  "sha256": {
+    "remainder": "14ac651d223c507e249e838df3e874819b513e72aa6b0e3151c81b972e7dada4",
+    "test": "f5124cffdf912757044452a9412ef6e8effbcc3e7156acbee239794593909229"
+  },
+  "untouched_sha256": "d8f0d2c4fdd28e391fd6dcd235445986775020f6843eabc4ad46159c54c6914b"
+}
