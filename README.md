@@ -264,6 +264,6 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 
 ### Five-pose temporal prediction
 
-[MLP, GRU and Transformer comparison](docs/history5.md) on Boston development with intent supervision and context ablations. The Transformer improved open ADE over the MLP but had higher six-second replay error.
+[MLP, GRU and Transformer comparison](docs/history5.md) on Boston development with intent supervision and context ablations. Adding nearby vehicles to the lane-aware Transformer reduced six-second replay error across all three seeds (mean 2.1736 to 2.0417 m). Only 7.30% of starts reached 2 m in replay, so the student remains the main model.
 
 ![Temporal model comparison](figures/history5.png)

@@ -13,6 +13,8 @@ Keep the student and the Map-8 hard gate as the independent-confirmation candida
 | GRU | 0.8366 | 2.4294 | 7.94% |
 | Transformer | 0.6093 | 2.1905 | 6.03% |
 | Transformer + intent | 0.6152 | 2.4180 | 6.67% |
+| Add lane | 0.5982 | 2.1736 | 10.79% |
+| Add lane and nearby vehicles | 0.5864 | 2.0417 | 7.30% |
 
 ![Boston development seed variation](../figures/history5.png)
 
@@ -20,22 +22,15 @@ Seeds 17, 37 and 73. Transformer minus MLP was -3.42 cm for open ADE (95% interv
 
 [Scores](../results/history5_scores.csv) | [Paired contrasts](../results/history5_pairs.csv) | [Auxiliary metrics](../results/history5_aux.csv)
 
-## Matched fusion comparison on seeds 17 and 37
+## Context fusion on three seeds
 
-Seed 73 has no completed lane or fusion replay. For comparability, use only the two shared seeds in this table. The earlier table reports all three seeds.
+Adding nearby vehicles to the lane model lowered six-second mean error on all three seeds and on 28 of 30 drives after averaging seeds. The paired change was -13.19 cm (95% drive bootstrap interval -15.75 to -10.50 cm), or a 6.07% reduction. Open ADE changed by -1.17 cm (-1.65 to -0.66 cm). These results apply to this development sample.
 
-| Model | 3 s ADE (m) | 6 s mean (m) |
-|---|---:|---:|
-| Transformer + intent | 0.6023 | 2.2516 |
-| Add lane | 0.6051 | 2.2818 |
-| Add nearby vehicles | 0.5926 | 2.1355 |
-| Map-8 hard gate reference | 0.5073 | 1.7050 |
+The lane effect is sensitive to seed choice. On seeds 17 and 37, adding the lane increased replay error from 2.2516 to 2.2818 m on average. On seed 73 it reduced error from 2.7508 to 1.9571 m. The three-seed mean favors the lane by 24.45 cm. The historical [two-seed scores](../results/history5_matched_scores.csv), [contrasts](../results/history5_matched_pairs.csv) and [auxiliary metrics](../results/history5_matched_aux.csv) are supplementary. The report option --partial recreates the earlier cohorts and overwrites the primary artifact tables. Run the default report again before exporting complete results.
 
-Adding vehicles reduced replay error by 14.63 cm vs lane alone in the two-seed average. Fusion still crossed 2 m in only 8.10% of start scenes. Inspect early predicted movement before adding capacity. A useful follow-up is to vary only the residual time envelope and track both starts and false departures.
+Fusion still trails the student by 32.16 cm in replay. Its mean final error was 6.109 m, off-map rate 4.48% and overlap rate 9.74%. Mean replay errors reached 2.804 m during deceleration and 4.747 m on turns. Only 7.30% of starts reached 2 m, while 0.19% of holds crossed that threshold. The separate three-second intent classifier achieved 59.04% macro F1 and zero start recall.
 
-[Matched scores](../results/history5_matched_scores.csv) | [Matched contrasts](../results/history5_matched_pairs.csv) | [Matched auxiliary metrics](../results/history5_matched_aux.csv)
-
-To reproduce these two reporting cohorts instead of the complete three-seed analysis below, append --partial to the report command and copy history5_matched_*.csv to results as well.
+Next, vary only the quadratic residual envelope under the same seeds and data. Compare the first predicted displacement, start crossing, false departures and overall replay error. Early residual suppression is a hypothesis to test.
 
 ## Controlled design
 
