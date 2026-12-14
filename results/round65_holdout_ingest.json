@@ -1,0 +1,15 @@
+{
+  "cache_sha256": "ed74932f934d1f0bf3d4423e2d74ed16ba2c18560c4f99dbc149c3881db0aa43",
+  "databases": 339,
+  "drives": 50,
+  "episodes": 3776,
+  "initial_pose_on_map": 3738,
+  "part": "holdout",
+  "plan": "docs/round65_plan.md",
+  "rejected": {
+    "no eligible window under the Boston sampling rule": 276
+  },
+  "scenes": 4052,
+  "signal_records": 131633,
+  "split_sha256": "d285980597df6775365be432e59b6494f0757c7949208a3dfc4bedddf1dd1a1a"
+}
