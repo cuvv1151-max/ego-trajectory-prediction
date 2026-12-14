@@ -1,0 +1,15 @@
+{
+  "amendment": 1,
+  "cache_sha256": "8062b9fbad25be240e1730cbf65872a127d924f08a45e440ced0795ac62cc4a9",
+  "databases": 344,
+  "drives": 50,
+  "episodes": 3903,
+  "initial_pose_on_map": 3848,
+  "inventory": "e397d8a7e2a47d92060663c3176d608c185b64d9335429cf8e18b00c7cecf719",
+  "protocol": "singapore-v1",
+  "rejected": {
+    "no eligible window under the Boston sampling rule": 280
+  },
+  "scenes": 4183,
+  "selection_sha256": "252280422ade0e44d1e8982a08ec0d38a0cea001dc26135ef2509d49772cc945"
+}
