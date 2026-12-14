@@ -293,7 +293,7 @@ The [start intent gate](docs/history55.md) switched between frozen fusion models
 
 ### Speed-aware expert routing
 
-[Speed-aware expert routing](docs/history59.md) uses the hard-negative expert below 0.1 m/s and the weighted expert above it. Slow-roll crossing recovered from 61.90% to 79.37%, while false departures rose from 1.12% to 1.68%. A learned router and a smooth blend did not improve on this fixed switch. The seed 37 full-replay check of the smooth blend awaits an audit.
+[Speed-aware expert routing](docs/history59.md) uses the hard-negative expert below 0.1 m/s and the weighted expert at or above it. Slow-roll crossing recovered from 61.90% to 79.37%, while false departures rose from 1.12% to 1.68%. A learned router and a smooth blend did not improve on this fixed switch. Full replay matched all crossing, gate, overlap and off-map decisions for both rules. The [seed 37 audit](docs/history59.md#verification) lists 16 drive counts affected by numerical differences.
 
 ## License
 

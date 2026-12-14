@@ -77,7 +77,7 @@ def describe(i, d, g, saved, other, ever):
         w = np.asarray(saved["weight"][pos])[active]
         out.update(first_active=int(active.argmax()), active_steps=int(active.sum()),
                    weights=np.round(w, 4).tolist(), in_ramp=bool(((w > 0) & (w < 1)).any()))
-    out["diffs_mm"] = {k: round(float(per_clip(saved[k][s], other[k][s])[0])*1000, 6)
+    out["diffs_native"] = {k: float(per_clip(saved[k][s], other[k][s])[0])
                        for k, s in rows.items()}
     return out
 
@@ -168,7 +168,7 @@ def main(path, seed, mode):
     print(f"\nSaved run vs full replay, seed {seed}, {mode} ({ever.sum()} active clips of {len(ever)})")
     for r in rows:
         print(f"  {r['field']:12s} {r['kind']:10s} differing={r['differing']:4d} "
-              f"max={r['max_abs']*1000:.4f} mm")
+              f"max_abs={r['max_abs']:.9g}")
     save(f"history59_audit_{mode}_{seed}_fields", "field kind differing max_abs clips",
          [[r["field"], r["kind"], r["differing"], r["max_abs"], " ".join(map(str, r["clips"]))]
           for r in rows])
@@ -199,6 +199,8 @@ def main(path, seed, mode):
         found = table_changes(read_table(RESULTS/f"history59_{table}.csv"),
                               read_table(OUT/f"{prefix}_{table}.csv"), keys)
         changes += [(table, *c) for c in found]
+    save(f"{prefix}_changes", "table row_key column saved full",
+         [[table, "|".join(key), column, old, new] for table, key, column, old, new in changes])
     print(f"\nPublished values that moved by 5e-6 or more: {len(changes)}")
     for c in changes[:40]:
         print("  ", c)

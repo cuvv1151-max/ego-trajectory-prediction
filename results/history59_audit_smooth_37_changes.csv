@@ -1,0 +1,17 @@
+table,row_key,column,saved,full
+pairs,all|ade|smooth|hard,negative_drives,8,9
+pairs,all|ade|smooth|switch,negative_drives,2,3
+pairs,all|ade|learned|smooth,negative_drives,10,11
+pairs,start|ade|learned|smooth,negative_drives,8,9
+pairs,hold|mean_error|smooth|switch,negative_drives,4,5
+pairs,hold|final_error|smooth|switch,negative_drives,4,5
+pairs,hold|ade|smooth|hard,negative_drives,1,2
+pairs,hold|ade|smooth|switch,negative_drives,0,1
+pairs,moving|mean_error|smooth|weighted,negative_drives,1,2
+pairs,moving|mean_error|smooth|switch,negative_drives,1,2
+pairs,moving|final_error|smooth|weighted,negative_drives,1,2
+pairs,moving|final_error|smooth|switch,negative_drives,1,2
+pairs,moving|ade|smooth|hard,negative_drives,0,1
+pairs,moving|ade|smooth|weighted,negative_drives,0,1
+pairs,moving|ade|smooth|switch,negative_drives,0,1
+pairs,near|ade|learned|smooth,negative_drives,7,8

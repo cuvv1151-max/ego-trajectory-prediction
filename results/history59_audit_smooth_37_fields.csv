@@ -1,0 +1,10 @@
+field,kind,differing,max_abs,clips
+mean_error,continuous,4,2.2508562051437586e-06,669 797 1393 1660
+final_error,continuous,4,1.506438443854563e-05,669 797 1393 1660
+off_map,event,0,0.0,
+overlap,event,0,0.0,
+reaches_2m,event,0,0.0,
+first,continuous,3,9.5367431640625e-07,669 797 1660
+active,event,0,0.0,
+revision,continuous,4,7.268408322824715e-06,669 797 1393 1660
+weight,continuous,1,2.384185791015625e-07,1393

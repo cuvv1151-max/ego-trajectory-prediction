@@ -1,6 +1,6 @@
 # Speed-aware expert routing
 
-Keep the distilled student as the primary system. Carry the fixed 0.1 m/s switch forward as the low-speed candidate for independent validation. The switch recovered the slow-roll crossings that [hard-negative training](history58.md) lost, at a cost of six more false departures across 1,071 hold runs. Neither the learned router nor the smooth blend improved on it. The seed 37 full-replay check of the smooth blend is still open. See [Verification](#verification).
+Keep the distilled student as the primary system. Carry the fixed 0.1 m/s switch forward as the low-speed candidate for independent validation. The switch recovered the slow-roll crossings that [hard-negative training](history58.md) lost, at a cost of six more false departures across 1,071 hold runs. Neither the learned router nor the smooth blend improved on it. The seed 37 audit found 16 drive sign counts sensitive to batch composition. All discrete events matched. See [Verification](#verification).
 
 ## Boston development replay
 
@@ -18,7 +18,7 @@ All five policies share the start gate and the frozen experts. They differ only 
 
 **Fixed switch versus hard negatives.** Slow-roll crossing rose by 17.46 percentage points (95% interval +4.17 to +31.88). Twelve runs gained a crossing and one lost it, from 39 to 50 of 63. False departures rose by 0.56 points (0.00 to +1.30): six new among 1,071 hold runs, from 12 to 18, with none removed. Near-rest crossing fell by 0.40 points (−1.32 to 0.00), one run of 252. Hold mean error rose by 15.01 mm (+2.03 to +32.12). The overall change was +2.10 mm (−2.43 to +6.51).
 
-**Fixed switch versus weighted.** Every slow roll produced identical results, because the switch chose the weighted expert at every active step of every slow roll (mean weight 1.00). The switch removed 6 of the weighted expert's 24 false departures (−0.56 points, −1.18 to −0.09). Near-rest crossing changed by −0.79 points (−3.42 to +1.57), with two runs gained and four lost. The switch therefore keeps the weighted expert's slow-roll behaviour and half of the false-departure reduction from hard negatives.
+**Fixed switch versus weighted.** Every slow roll had the same crossing outcome, because the switch chose the weighted expert at every active step of every slow roll (mean weight 1.00). The switch removed 6 of the weighted expert's 24 false departures (−0.56 points, −1.18 to −0.09). Near-rest crossing changed by −0.79 points (−3.42 to +1.57), with two runs gained and four lost. The switch therefore keeps the weighted expert's slow-roll behaviour and half of the false-departure reduction from hard negatives.
 
 **Learned router.** Relative to the switch, slow-roll crossing fell by 9.52 points (−16.67 to −3.33), losing six runs and gaining none. Start crossing fell by 1.90 points (−3.45 to −0.56). The hold total was unchanged, with four runs gained and four lost. The router favoured the hard-negative expert: its mean weight on active steps was 0.38, against 0.75 for the switch, and 0.66 against 1.00 on slow rolls.
 
@@ -54,12 +54,16 @@ All policies are identical before the first gate activation. The optimized repla
 | Seed | Fixed switch | Smooth blend |
 |---|---|---|
 | 17 | Matched | Matched |
-| 37 | Matched | One clip off by about 0.015 mm. Audit pending |
+| 37 | Matched | Matched events, maximum endpoint difference 0.015064 mm |
 | 73 | Matched | Matched |
 
-In the seed 37 smooth check, one of 1,683 per-clip values exceeded the 0.01 mm tolerance. The check stops at the first failing field, so the remaining fields were not compared.
+The three full runs for both the fixed switch and smooth blend reproduced gate activations, 2 m crossing, overlap and off-map flags exactly. The original seed 37 smooth check exceeded the initial tolerance at the six-second final error for clip 1393. The endpoint limit was revised to half a 0.0001 m reporting step after inspecting that failure. The separate audit below uses the predeclared table rule.
 
-A candidate explanation is untested. The full replay passes 1,683 clips through each network at once, whereas the saved run passes 169. Float32 library kernels can round differently for different batch sizes and memory layouts. The smooth weight then turns such differences into plan changes: its slope peaks at 15 per m/s at 0.1 m/s. The fixed switch passes them on only when a threshold is crossed. On a Linux MKL machine with random weights, full and subset batches gave bit-identical outputs, so the explanation may depend on the hardware.
+**Verdict: update.** The [field audit](../results/history59_audit_smooth_37_fields.csv) shows differences in four clips (669, 797, 1393 and 1660). The maximum mean error difference was 0.002251 mm. The largest endpoint difference was 0.015064 mm. Stored distances are metres and weights are dimensionless. Repeating with the same 169 clips reproduced the saved arrays exactly. Changing to 1,683 clips changed the first plan by up to 0.000954 mm, with identical initial weights. This supports a batch-dependent numerical effect. It does not identify a specific kernel or prove that the ramp caused the discrepancy.
+
+Rebuilding the three tables with only seed 37 smooth replaced by the full run changed 16 integer cells. Each negative_drives count rose by one. This statistic counts drives with a strictly negative sum of paired errors, so even a tiny change around zero can move a count. For example, the overall ADE count for smooth versus switch changed from 2 to 3. The [published correction table](../results/history59_audit_smooth_37_changes.csv) gives both values for every affected row. Use its full column for this comparison. The original three tables remain available as the optimized-run reference for reproducibility. No continuous cell moved by 5e-6 or more. The recommendation is unchanged.
+
+This local audit used Python 3.13.5, NumPy 2.5.4, SciPy 1.18.1 and PyTorch 2.15.0+cpu with MKL and two Torch threads. The pinned requirements differ. This audit establishes same-environment repeatability only.
 
 The audit and its decision rule were fixed before it was run:
 
@@ -70,7 +74,7 @@ The audit and its decision rule were fixed before it was run:
 | events | Overlap, map departure, crossing or activation differs for a clip | Rerun the smooth blend for all seeds without reuse |
 | nondet | Rerunning on the saved clip set does not reproduce the saved run | Fix thread or library settings before anything else |
 
-Until the audit runs, the seed 37 smooth figures come from the optimized replay. A continuous difference of 0.015 mm in one clip cannot alter the smooth-versus-switch conclusion. A flipped event could, which is why the audit checks events first.
+The audit compares integer counts exactly and applies the stated numerical threshold only to floating-point values.
 
 ## Next
 
@@ -98,12 +102,13 @@ do
 done
 ~~~
 
-A failed check leaves the full replay in `h59_full_{mode}_{seed}.npz`. To audit the open seed 37 case:
+Verification saves the full replay before comparison. To reproduce the seed 37 audit, run the following.
 
 ~~~bash
-python -m experiments.history59 "$BOS" 37 --verify --only=smooth   # writes the full replay, then fails as before
+python -m experiments.history59 "$BOS" 37 --verify --only=smooth
 python -m experiments.history59 "$BOS" 37 --only=smooth --tag=repeat
 python -m experiments.history59_audit "$BOS" 37 smooth
+cp artifacts/joint/history59_audit_smooth_37_{changes,fields}.csv results/
 ~~~
 
 The audit lists every field that differs, describes each affected clip and reruns the first replanning step on both batch compositions. It then rebuilds the three tables with the full replay substituted and prints the verdict. The second command is optional: it checks that the saved run is reproducible on the same clips and writes only to tagged files.
