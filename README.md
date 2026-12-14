@@ -261,3 +261,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Map-8 with a 0.5 m/s hard gate](docs/route_gate.md) preserved the student crossing decisions on Boston development while reducing mean turn replay error by 22.30 cm. Independent confirmation remains open.
 
 ![Gated replay comparisons](figures/route_gate.png)
+
+### Five-pose temporal prediction
+
+[MLP, GRU and Transformer comparison](docs/history5.md) on Boston development with intent supervision and context ablations. The Transformer improved open ADE over the MLP but had higher six-second replay error.
+
+![Temporal model comparison](figures/history5.png)
