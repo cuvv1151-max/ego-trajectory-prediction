@@ -18,19 +18,21 @@ All three seeds improved mean replay error. The average change was -4.28 cm (95%
 
 [Main scores](../results/history57_core_scores.csv) | [Paired differences](../results/history57_core_pairs.csv) | [Auxiliary tasks](../results/history57_core_aux.csv)
 
-## Probability weighting, matched seeds 17 and 73 only
+## Probability weighting on all three seeds
 
-The weighted seed 37 replay is missing. Compare only within this table.
+| Policy | 3 s ADE | Replay mean | Start | Near rest | False departure | Overlap | Off-map |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Probability scaled | 0.5703 | 1.9900 | 52.06% | 45.24% | 2.24% | 8.81% | 4.48% |
 
-| Policy | Replay mean | Start | Near rest | False departure |
-|---|---:|---:|---:|---:|
-| Frozen gate | 2.0922 | 9.52% | 1.19% | 0.28% |
-| Conditional expert | 2.0485 | 56.67% | 48.21% | 3.92% |
-| Probability scaled | 2.0444 | 51.90% | 45.24% | 2.24% |
+Seed 37 completed with a replay mean of 1.8811 m, 52.38% start crossing and 2.24% false departure. Its saved model was reused. Pooling all three seeds, scaling reduced false departures from 42 to 24 of 1,071 hold runs, but also reduced successful starts from 179 to 164 of 315 runs. Near-rest successes decreased from 122 to 114 of 252. Each clip contributes three runs.
 
-The two-seed comparison suggests a trade-off. Evaluate false triggers and departure timing with drive-disjoint calibration before deciding on a new controller input.
+Relative to the unscaled expert, the change in hold crossing was -1.68 percentage points (95% paired drive interval -3.25 to -0.48), and start crossing changed by -4.76 points (-9.03 to -1.33). Hold mean error improved from 0.1625 to 0.1202 m while start mean error increased from 2.7609 to 2.8224 m. Replay mean changed by -0.61 cm (-1.81 to +0.58 cm). The interval includes zero. Relative to the frozen gate, scaling improved replay mean by 4.89 cm (2.06 to 7.58 cm), but still yielded 19 more false departures in aggregate.
 
-[Matched scores](../results/history57_matched_scores.csv) | [Matched differences](../results/history57_matched_pairs.csv)
+Retain scaling for calibration experiments. It does not replace the student. Compare start success at matched false departure budgets using drive-disjoint calibration data. Overlap and off-map proxies do not establish real-world safety.
+
+[All scores](../results/history57_scores.csv) | [Paired differences including weighted versus expert](../results/history57_pairs.csv)
+
+The historical [two-seed scores](../results/history57_matched_scores.csv) and [paired differences](../results/history57_matched_pairs.csv) use seeds 17 and 73 only.
 
 ## Method
 
@@ -51,6 +53,8 @@ for seed in 17 37 73
 do
     python -m experiments.history57 "$BOS" "$seed"
 done
+python -m experiments.history57_report
+cp artifacts/joint/history57_{scores,pairs}.csv results/
 python -m experiments.history57_report --partial
 cp artifacts/joint/history57_core_*.csv artifacts/joint/history57_matched_{scores,pairs}.csv results/
 python -m unittest discover -s tests

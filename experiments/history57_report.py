@@ -62,6 +62,8 @@ def main(seeds=SEEDS, modes=MODES, prefix_out="history57"):
                 refs = [] if mode == "base" else ["base"]
                 if mode in ("expert","weighted"):
                     refs.append("mean")
+                if mode == "weighted" and prefix_out == "history57":
+                    refs.append("expert")
                 for ref in refs:
                     b = np.stack(values[ref,k])[:,mask]
                     delta = paired(avg-b.mean(0), d["parent"][mask])
