@@ -267,3 +267,5 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [MLP, GRU and Transformer comparison](docs/history5.md) on Boston development with intent supervision and context ablations. Adding nearby vehicles to the lane-aware Transformer reduced six-second replay error across all three seeds (mean 2.1736 to 2.0417 m). Only 7.30% of starts reached 2 m in replay, so the student remains the main model.
 
 ![Temporal model comparison](figures/history5.png)
+
+[Residual timing ablation](docs/history54.md) across three seeds raised start crossing from 7.30% to 13.65% with linear scaling, while false departures rose from 0.19% to 2.24%. The student remains the primary model.
