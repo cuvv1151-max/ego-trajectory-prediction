@@ -30,19 +30,36 @@ def library(accel=ACCEL, steer=STEER):
 
 
 class Drivable:
-    """Union of lane, connector and intersection polygons, rasterized for the rear-point test."""
+    """Union of lane, connector and intersection polygons, rasterized for the rear-point test.
+
+    A polygon given as (exterior, hole, ...) covers its exterior minus its holes, as in the
+    map-departure metric; holes never remove area covered by another polygon.
+    """
 
     def __init__(self, rings, resolution=.5, pad=60.):
-        if any(isinstance(r, tuple) for r in rings):
-            raise ValueError("Polygons with holes are not supported")
-        pts = np.vstack(rings)
+        pts = np.vstack([r[0] if isinstance(r, tuple) else r for r in rings])
         self.lo, self.res = pts.min(0)-pad, resolution
         w, h = (np.ceil((pts.max(0)+pad-self.lo)/resolution).astype(int)+1).tolist()
         img = Image.new("1", (w, h), 0)
         draw = ImageDraw.Draw(img)
+        holed = []
         for r in rings:
+            if isinstance(r, tuple) and len(r) > 1:
+                holed.append(r)
+                continue
+            r = r[0] if isinstance(r, tuple) else r
             draw.polygon([tuple(p) for p in ((r-self.lo)/self.res).tolist()], fill=1, outline=1)
-        self.mask = np.asarray(img, bool)
+        self.mask = np.array(img, bool)
+        for exterior, *holes in holed:
+            pix = (exterior-self.lo)/self.res
+            u0, v0 = np.floor(pix.min(0)).astype(int)-1
+            u1, v1 = np.ceil(pix.max(0)).astype(int)+2
+            local = Image.new("1", (int(u1-u0), int(v1-v0)), 0)
+            ld = ImageDraw.Draw(local)
+            ld.polygon([tuple(p) for p in (pix-(u0, v0)).tolist()], fill=1, outline=1)
+            for hole in holes:
+                ld.polygon([tuple(p) for p in ((hole-self.lo)/self.res-(u0, v0)).tolist()], fill=0, outline=0)
+            self.mask[v0:v1, u0:u1] |= np.asarray(local, bool)
 
     def outside(self, xy):
         u = np.rint((xy[..., 0]-self.lo[0])/self.res).astype(np.int64)
