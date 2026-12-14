@@ -173,4 +173,8 @@ C1 and C2 answer different questions and are decided separately, without a multi
 
 ## Amendments
 
-None.
+**1. Contact weight grid.** Pushed before any MPC replay on real data.
+
+**Change.** In the 7a grid, w_c takes the values 100 and 1000 instead of 10 and 100. Everything else is unchanged: the candidates, the other cost terms, the 0.9 discount, w_m, m and the selection rule.
+
+**Reason.** On synthetic straight-road scenes with a stopped vehicle ahead, w_c = 10 never braked in time at 10 or 15 m/s. Its overlaps against the tracking cost were too small. With w_c = 100 the MPC avoided the vehicle at 5 and 10 m/s but not at 15 m/s. With w_c = 1000 it avoided all four scenes. The test and the scale table are in [round 7 development](round7_dev.md).

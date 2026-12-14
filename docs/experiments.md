@@ -82,6 +82,7 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [6.5 · Development](round65_dev.md) | How do the two fixes do on development data? |
 | [6.5 · Confirmation](round65.md) | Does per-seed calibration hold on 50 sealed Singapore drives? Confirmed: mean error −0.248 m, every drive improved. |
 | [7 · Plan](round7_plan.md) | Does an MPC executor reduce contacts, and does a PPO residual reduce replay error, with the confirmed predictor unchanged? |
+| [7 · Development](round7_dev.md) | How is the MPC built, and which configuration goes forward? |
 
 ## Reproduce the early failure analysis
 
