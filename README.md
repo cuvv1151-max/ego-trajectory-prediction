@@ -255,3 +255,9 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 [Matched four- and eight-candidate experiments](docs/route_bank.md) reduced turn misses to 21.21% with Map-8 versus 30.68% for Arc-8. Closed-loop turn error fell relative to the student, but false departures increased.
 
 ![Selected Boston turn examples](figures/route_bank.png)
+
+### Low-speed fallback and route ranking
+
+[Map-8 with a 0.5 m/s hard gate](docs/route_gate.md) preserved the student crossing decisions on Boston development while reducing mean turn replay error by 22.30 cm. Independent confirmation remains open.
+
+![Gated replay comparisons](figures/route_gate.png)
