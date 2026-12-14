@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "development": 100,
+    "holdout": 50,
+    "untouched": 140
+  },
+  "plan": "docs/round65_plan.md",
+  "selection_sha256": "252280422ade0e44d1e8982a08ec0d38a0cea001dc26135ef2509d49772cc945",
+  "sha256": {
+    "development": "24095492cd108664d0101f506ed1f2722f3cf3646fd21f717fe6148e325a947f",
+    "holdout": "d285980597df6775365be432e59b6494f0757c7949208a3dfc4bedddf1dd1a1a",
+    "untouched": "d8f0d2c4fdd28e391fd6dcd235445986775020f6843eabc4ad46159c54c6914b"
+  }
+}
