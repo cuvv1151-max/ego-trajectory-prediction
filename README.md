@@ -11,6 +11,10 @@ Two results motivate the project.
 - **Cross-dataset transfer.** A residual MLP trained on nuScenes reduced average displacement error by **26.8%** against constant velocity on 9,258 external nuPlan Mini windows, with weights and normalization frozen.
 - **Starting from rest.** A dedicated longitudinal predictor raised near-rest start success from **0.79% to 48.41%** on Boston development replay. False departures also rose from **0.47% to 3.92%**. [Hard-negative training and expert routing](#when-should-the-ego-vehicle-move) explore that trade-off.
 
+![Boston start replay comparing a weighted expert and the base gate](figures/boston.gif)
+
+*Selected Boston development clip, seed 17.* The weighted expert (mint) starts while the base gate (pink) stays near the origin. Mean position error over six seconds is **0.56 m vs 3.08 m** in this example. [Download MP4](figures/boston.mp4) · [Reading the replay and reproducing it](docs/replay_demo.md)
+
 ![The highest-scored path stays still while the recorded ego moves about 3.5 m](figures/multimodal.png)
 
 *Pittsburgh development example, seed 17.* The model gave 63.8% of the score to staying almost still. Its third choice tracked the start more closely. This case led to two separate questions. Did the model generate a useful path? Could it choose that path using only the observed history? [Inspect the four candidates](docs/multimodal.md)

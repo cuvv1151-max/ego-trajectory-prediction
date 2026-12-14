@@ -42,9 +42,10 @@ jobs:
 
       - name: Check Python syntax and CLI imports
         run: |
-          python -m compileall -q src experiments tests train.py evaluate.py
+          python -m compileall -q src experiments tests train.py evaluate.py visualize.py
           python train.py --help
           python evaluate.py --help
+          python visualize.py --help
 
       - name: Run data-free tests including configuration checks
         run: python -m unittest discover -s tests -v
