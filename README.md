@@ -272,3 +272,5 @@ The scripts write local checkpoints, arrays, splits and detailed CSVs to **artif
 The [start intent gate](docs/history55.md) switched between frozen fusion models. Start crossing rose from 7.30% to 10.79% versus quadratic scaling, while false departures rose from 0.19% to 0.47%.
 
 [Prediction and control diagnostics](docs/history56.md) found 2/252 crossings from near rest versus 32/63 from slow rolling across three seeds. Neither longer gate activation nor a longer velocity preview increased near-rest crossing counts.
+
+[Start-specific trajectory generation](docs/history57.md) raised near-rest crossing from 0.79% to 48.41% on three Boston development seeds. False departures rose from 0.47% to 3.92%. The distilled student remains the main model.
