@@ -1,0 +1,7 @@
+comparison,criterion,cohort,metric,statistic,rule,value,passed
+C2,P1,all,mean_error,high,< 0.0,0.007003,False
+C2,G1,hold,reaches_2m,high,<= 0.015,0.000000,True
+C2,G2,all,off_map,difference,<= 0.005,0.000122,True
+C2,G3,all,overlap,difference,<= 0.005,-0.003670,True
+C2,G4,near,reaches_2m,difference,>= -0.02,0.000000,True
+C2,verdict,,,,,,not confirmed
