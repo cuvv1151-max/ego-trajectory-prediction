@@ -1,0 +1,23 @@
+{
+  "episodes": 1920,
+  "part": "train3",
+  "plan": "docs/round7_plan.md",
+  "seeds": {
+    "17": {
+      "final": -3.13458989680767,
+      "higher": true,
+      "identity": -3.2672024982763115
+    },
+    "37": {
+      "final": -2.934274615870472,
+      "higher": true,
+      "identity": -2.995282329750493
+    },
+    "73": {
+      "final": -2.9848005485993405,
+      "higher": true,
+      "identity": -2.989187546621358
+    }
+  },
+  "verdict": "continue"
+}
