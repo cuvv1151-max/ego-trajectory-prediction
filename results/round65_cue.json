@@ -1,0 +1,35 @@
+{
+  "auc_gate_inputs": 0.6977020941422236,
+  "auc_with_cues": 0.7099193506960497,
+  "candidates": [
+    "signalized",
+    "stop_distance",
+    "red",
+    "green",
+    "unknown",
+    "recent_change",
+    "intersection"
+  ],
+  "coverage": {
+    "green": 0,
+    "intersection": 48,
+    "recent_change": 0,
+    "red": 697,
+    "signalized": 706,
+    "unknown": 9
+  },
+  "drives": 119,
+  "holds": 721,
+  "interval_gate_inputs": [
+    0.6401769157115446,
+    0.751680148072558
+  ],
+  "interval_with_cues": [
+    0.6569288602433243,
+    0.7661669016199714
+  ],
+  "plan": "docs/round65_plan.md",
+  "starts": 162,
+  "threshold": 0.7,
+  "verdict": "feasible"
+}
