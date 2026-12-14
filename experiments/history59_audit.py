@@ -83,7 +83,7 @@ def describe(i, d, g, saved, other, ever):
 
 
 def read_table(path):
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 

@@ -60,8 +60,8 @@ class LockTests(unittest.TestCase):
     def test_lock_then_check(self):
         with Workspace() as w:
             round6.lock()
-            locked = json.loads(round6.LOCK.read_text())
-            self.assertEqual(locked, json.loads(round6.PUBLIC.read_text()))
+            locked = json.loads(round6.LOCK.read_text(encoding="utf-8"))
+            self.assertEqual(locked, json.loads(round6.PUBLIC.read_text(encoding="utf-8")))
             self.assertEqual(len(locked["files"]), 1 + 4*len(SEEDS) + len(PARTS) + len(PARTS)*len(SEEDS))
             self.assertIn("artifacts/multicity/test0/replay.npz", locked["files"])
             self.assertEqual(round6.check_lock(), round6.stamp(locked))
@@ -267,7 +267,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(round6_report.contrast(diff, parent)[3:], [1, 1, 1])
 
     def test_rules_match_protocol(self):
-        text = Path(round6.__file__).resolve().parents[1].joinpath("docs", "round6_protocol.md").read_text()
+        text = Path(round6.__file__).resolve().parents[1].joinpath("docs", "round6_protocol.md").read_text(encoding="utf-8")
         self.assertIn("Upper interval bound ≤ +1.5 percentage points", text)
         self.assertIn("Lower interval bound > 0", text)
         self.assertEqual([r[-1] for r in round6_report.RULES], [0.0, 0.015, 0.005, 0.005])

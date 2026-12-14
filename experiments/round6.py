@@ -123,7 +123,7 @@ def lock():
     current = manifest()
     text = json.dumps(current, sort_keys=True, indent=2) + "\n"
     if LOCK.exists():
-        changed = differences(json.loads(LOCK.read_text()), current)
+        changed = differences(json.loads(LOCK.read_text(encoding="utf-8")), current)
         if changed:
             raise SystemExit(f"A different round 6 lock exists; changed: {changed}")
         print("Lock unchanged", stamp(current))
@@ -139,8 +139,8 @@ def lock():
 def check_lock():
     if not LOCK.exists() or not PUBLIC.exists():
         raise SystemExit("Run `python -m experiments.round6 lock` and commit results/round6_lock.json first")
-    locked = json.loads(LOCK.read_text())
-    if json.loads(PUBLIC.read_text()) != locked:
+    locked = json.loads(LOCK.read_text(encoding="utf-8"))
+    if json.loads(PUBLIC.read_text(encoding="utf-8")) != locked:
         raise SystemExit("results/round6_lock.json differs from the lock used for replay")
     changed = differences(locked, manifest())
     if changed:
@@ -154,7 +154,7 @@ def status():
     if not LOCK.exists():
         print("No round 6 lock")
         return False
-    locked = json.loads(LOCK.read_text())
+    locked = json.loads(LOCK.read_text(encoding="utf-8"))
     changed = differences(locked, manifest())
     print("Lock", stamp(locked), "matches" if not changed else f"MISMATCH {changed}")
     return not changed
