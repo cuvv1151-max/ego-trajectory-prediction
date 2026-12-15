@@ -86,6 +86,7 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [7 · Confirmation](round7.md) | Does the PPO residual lower replay error on 70 sealed Singapore drives? Not confirmed: −0.002 m (−0.012 to +0.007), guardrails held. |
 | [8 · Pilot](round8_pilot.md) | Which direction is worth a plan? An MPC that cannot leave a planned stop keeps most of the overlap reduction; exploratory, development data only. |
 | [8 · Plan](round8_plan.md) | Does an MPC that cannot leave a planned stop reduce contacts on the last untouched drives, and does the calibrated switch beat the student on replay error in Singapore? |
+| [8 · Development](round8_dev.md) | Which MPC candidate goes forward? H2, which leaves faster vehicles ahead out of the contact cost. |
 
 ## Reproduce the early failure analysis
 
