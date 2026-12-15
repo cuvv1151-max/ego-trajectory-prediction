@@ -1,0 +1,101 @@
+{
+  "candidates": {
+    "H0": {
+      "prediction": "cv",
+      "skip_faster": false
+    },
+    "H1": {
+      "prediction": "ca",
+      "skip_faster": false
+    },
+    "H2": {
+      "prediction": "cv",
+      "skip_faster": true
+    }
+  },
+  "checks": {
+    "boston": {
+      "H0": {
+        "checks": {
+          "G1": true,
+          "G2": true,
+          "G3": true,
+          "G4": false,
+          "primary": true
+        },
+        "overlap": 0.034858
+      },
+      "H1": {
+        "checks": {
+          "G1": true,
+          "G2": true,
+          "G3": true,
+          "G4": false,
+          "primary": true
+        },
+        "overlap": 0.036839
+      },
+      "H2": {
+        "checks": {
+          "G1": true,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.035849
+      }
+    },
+    "singapore": {
+      "H0": {
+        "checks": {
+          "G1": true,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.015934
+      },
+      "H1": {
+        "checks": {
+          "G1": true,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.01614
+      },
+      "H2": {
+        "checks": {
+          "G1": true,
+          "G2": true,
+          "G3": true,
+          "G4": true,
+          "primary": true
+        },
+        "overlap": 0.016388
+      }
+    }
+  },
+  "chosen": "H2",
+  "comparisons": [
+    "C1",
+    "C3"
+  ],
+  "config": {
+    "contact": 100.0,
+    "map": 10.0,
+    "margin": 0.0
+  },
+  "plan": "docs/round8_plan.md",
+  "qualifying": [
+    "H2"
+  ],
+  "systems": [
+    "R0",
+    "R1",
+    "S"
+  ]
+}
