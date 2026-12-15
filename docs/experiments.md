@@ -1,6 +1,6 @@
 # Experiment guide
 
-[Project overview](../README.md) · [中文主页](README.zh-CN.md) · [Reference tables](../results/) · [Figures](../figures/)
+[Project overview](../README.md) · [中文主页](README.zh-CN.md) · [Reproduce](reproduce.md) · [Reference tables](../results/) · [Figures](../figures/)
 
 Each report names its data split and training inputs. Some later studies revisit an earlier holdout. Check the report before treating a number as independent evidence. The links below follow the research questions and the main dependencies.
 
