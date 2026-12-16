@@ -1,11 +1,13 @@
 """P1 gate: closed-loop development replays of the imitation planner (docs/v2_dev.md).
 
-    python -m experiments.v2_dev_replay dev MAP SET
+    python -m experiments.v2_dev_replay dev MAP SET [JOBS]
     python -m experiments.v2_dev_replay report SET
 
 SET is boston or singapore. `dev` replays every P1 model (route and free variants, seeds 17,
 37 and 73) with the pursuit tracker and with the hold-rule MPC H2, on every development clip,
-skipping replays already saved and never overwriting. `report` compares, seed for seed and with
+skipping replays already saved and never overwriting. JOBS replays run side by side in separate
+processes (default 1); most of the time goes to the MPC and token building on the CPU, so CPU
+cores, not a GPU, are what speed this up. Each process holds its own copy of the set. `report` compares, seed for seed and with
 the paired drive bootstrap of rounds 6.5 to 8:
 - P1 with pursuit against R0 (the calibrated fixed switch with pursuit, round 7 replays);
 - P1 with H2 against R1 (the same switch with H2, round 8 replays);
@@ -17,6 +19,7 @@ import hashlib
 import os
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -57,7 +60,7 @@ def index_for(map_path, name):
     return layers, index
 
 
-def evaluate(map_path, name):
+def evaluate(map_path, name, jobs=1):
     if name not in DEVELOPMENT:
         raise SystemExit(f"SET must be one of {DEVELOPMENT}")
     map_path = Path(map_path)
@@ -67,6 +70,22 @@ def evaluate(map_path, name):
         print(name, "already complete", flush=True)
         return
     REPLAYS.mkdir(parents=True, exist_ok=True)
+    missing = [f"p1_{v}_{s}.pt" for v in VARIANTS for s in SEEDS if not (FOLDER/f"p1_{v}_{s}.pt").exists()]
+    if missing:
+        raise SystemExit(f"Missing models: {', '.join(missing)}")
+    if jobs <= 1:
+        replay(map_path, name, todo)
+        return
+    threads = max(1, (os.cpu_count() or 1)//jobs)
+    with ProcessPoolExecutor(jobs) as pool:
+        for future in as_completed([pool.submit(replay, map_path, name, [job], threads) for job in todo]):
+            future.result()
+
+
+def replay(map_path, name, todo, threads=None):
+    """Replay the given (variant, seed, executor) jobs of one set, saving each when done."""
+    if threads:
+        torch.set_num_threads(threads)
     d = load(name)
     layers, index = index_for(map_path, name)
     rings = list(layers[1].values()) + layers[2]
@@ -142,7 +161,7 @@ if __name__ == "__main__":
     torch.set_num_threads(min(8, os.cpu_count() or 1))
     command = sys.argv[1]
     if command == "dev":
-        evaluate(sys.argv[2], sys.argv[3])
+        evaluate(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 1)
     elif command == "report":
         report(sys.argv[2])
     else:

@@ -238,8 +238,19 @@ The P1 gate is closed-loop. `src/simulation/v2_policy.py` wraps a trained model 
 
 The rows are those of round 8: overlap, map departure and mean error over all clips; 2 m crossings on holds, near-rest starts and slow-roll starts; mean error while moving; progress and jerk. These are development numbers on drives reused since round 7, so they only steer P2.
 
+Most of a replay's time goes to the MPC and to building tokens, both on the CPU; the model is a small part. So a GPU would barely help, and moving the replays to the training server would mean uploading maps, caches and v1 models first. Instead, `dev` takes a number of jobs and runs that many replays side by side on local cores. `tests/test_v2_dev_replay.py` runs a pursuit replay and an H2 replay end to end on a synthetic set.
+
 ~~~bash
-python -m experiments.v2_dev_replay dev "$BOS" boston && python -m experiments.v2_dev_replay report boston
-python -m experiments.v2_dev_replay dev "$SGP" singapore && python -m experiments.v2_dev_replay report singapore
+python -m experiments.v2_dev_replay dev "$BOS" boston 4 && python -m experiments.v2_dev_replay report boston
+python -m experiments.v2_dev_replay dev "$SGP" singapore 4 && python -m experiments.v2_dev_replay report singapore
 ~~~
+
+**Trained models.** All six P1 models trained on the RTX 4090 at about 3 s an epoch, through all 30 epochs, with the cosine schedule. The lowest train3 errors:
+
+| Variant | Seed 17 | Seed 37 | Seed 73 | Mean ADE / FDE |
+|---|---|---|---|---|
+| Route | 0.486 / 1.086 (epoch 27) | 0.491 / 1.095 (28) | 0.494 / 1.100 (29) | 0.490 / 1.094 m |
+| Route-free | 0.499 / 1.127 (27) | 0.507 / 1.139 (28) | 0.498 / 1.121 (27) | 0.501 / 1.129 m |
+
+With the decaying rate the last epochs moved by 0.002 m or less, where the pilot swung by up to 0.1 m. Training and train3 errors ended level, near 0.49 m: no overfitting, and room for a larger model or more data. The route variant is better in every seed, by about 2% in ADE and 3% in FDE. Its worst FDE (1.100) is below the route-free variant's best (1.121). This is open-loop on training drives; the closed-loop development replays decide whether the route helps where it matters.
 
