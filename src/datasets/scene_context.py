@@ -1,12 +1,20 @@
-"""Ego and vehicle tokens for a scene encoder, built from a runner_v2 Context (v2).
+"""Ego, vehicle, lane and traffic light tokens for a scene encoder (v2).
 
-Everything is expressed in the current ego frame: x forward, y left, metres, angles relative
-to the ego heading. Only the Context is read, so nothing after the current frame can leak in.
-Map polylines and traffic lights are added in a later step.
+Everything is expressed in the current ego frame (x forward, y left, metres, angles relative
+to the ego heading) as float32. Vehicles come from a runner_v2 Context, which holds no rows after the
+current frame. Lanes come from the static map. Traffic lights are read for the current frame
+only, so nothing after it can leak in.
 """
 from dataclasses import dataclass
 
 import numpy as np
+from scipy.spatial import cKDTree
+
+from src.features.signals import COLORS
+
+SIGNAL_FRAMES = (0, 1, 2, 3, 4, *range(9, 60, 5))  # frames stored in signals.npz, by position
+SEGMENT_LENGTH = 20.
+SEGMENT_POINTS = 10
 
 AGENT_FEATURES = ("x", "y", "cos", "sin", "length", "width", "valid")
 
@@ -40,13 +48,13 @@ def frame_rows(context, i, j):
     return context.boxes[context.offsets[k]:context.offsets[k+1]]
 
 
-def scene_tokens(context, k=32, radius=60.):
+def scene_tokens(context, k=48, radius=60.):
     """The k vehicles nearest to the ego in the current frame, within radius metres,
     each with its rows in the five observed frames, matched by vehicle id."""
     n = len(context.state)
     now = context.history[:, -1]
-    ego = np.zeros((n, 5, 4))
-    agents = np.zeros((n, k, 5, len(AGENT_FEATURES)))
+    ego = np.zeros((n, 5, 4), np.float32)
+    agents = np.zeros((n, k, 5, len(AGENT_FEATURES)), np.float32)
     mask = np.zeros((n, k), bool)
     ids = np.full((n, k), -1, np.int64)
     for i in range(n):
@@ -72,5 +80,103 @@ def scene_tokens(context, k=32, radius=60.):
                 x, y = to_ego(row[1:3], pose)
                 rel = row[3] - pose[2]
                 agents[i, s, h] = [x, y, np.cos(rel), np.sin(rel), row[4], row[5], 1]
-    times = context.times - context.times[:, -1:]
-    return SceneTokens(ego, times, context.state[:, 3].copy(), agents, mask, ids)
+    times = (context.times - context.times[:, -1:]).astype(np.float32)
+    return SceneTokens(ego, times, context.state[:, 3].astype(np.float32), agents, mask, ids)
+
+
+@dataclass(frozen=True)
+class MapIndex:
+    """Lane centerlines cut into segments of at most 20 m, each resampled to 10 points.
+
+    points: (S, 10, 2) map coordinates; heading: (S, 10) tangent direction;
+    key: (S,) lane fid, or minus the lane connector fid, as in read_map's lines.
+    """
+    points: np.ndarray
+    heading: np.ndarray
+    key: np.ndarray
+    tree: cKDTree
+
+    @classmethod
+    def build(cls, lines, length=SEGMENT_LENGTH, count=SEGMENT_POINTS):
+        points, keys = [], []
+        for key in sorted(lines):
+            line = np.asarray(lines[key], float)
+            line = line[np.r_[True, np.linalg.norm(np.diff(line, axis=0), axis=1) > 1e-6]]
+            if len(line) < 2:
+                continue
+            arc = np.r_[0, np.linalg.norm(np.diff(line, axis=0), axis=1).cumsum()]
+            pieces = max(1, int(np.ceil(arc[-1]/length - 1e-9)))
+            edges = np.linspace(0, arc[-1], pieces + 1)
+            for a, b in zip(edges[:-1], edges[1:]):
+                q = np.linspace(a, b, count)
+                points.append(np.column_stack([np.interp(q, arc, line[:, 0]), np.interp(q, arc, line[:, 1])]))
+                keys.append(key)
+        points = np.asarray(points).reshape(-1, count, 2)
+        step = np.gradient(points, axis=1)
+        heading = np.arctan2(step[..., 1], step[..., 0])
+        return cls(points, heading, np.asarray(keys, np.int64), cKDTree(points.reshape(-1, 2)))
+
+
+class Lights:
+    """Traffic light colour per clip, frame and lane connector, read as v1's SignalContext reads it:
+    1 red, 2 green, 0 for any other status or for conflicting reports."""
+
+    def __init__(self, episode, frame, connector, status):
+        self.states = {}
+        for i, h, c, s in zip(episode, frame, connector, status):
+            key = (int(i), SIGNAL_FRAMES[int(h)], int(c))
+            value = COLORS.get(str(s), 0)
+            self.states[key] = value if self.states.get(key, value) == value else 0
+
+    @classmethod
+    def load(cls, path, d):
+        with np.load(path) as z:
+            np.testing.assert_array_equal(z["T"], d["T"])
+            return cls(z["episode"], z["frame"], z["connector"], z["status"])
+
+    def at(self, clip, frame, connector):
+        return self.states.get((clip, frame, connector), 0)
+
+
+@dataclass(frozen=True)
+class MapTokens:
+    """lanes: (n, m, 10, 4) x, y, cos, sin of each segment point in the ego frame.
+    attributes: (n, m, 3) connector, red light, green light, for the current frame.
+    mask: (n, m) True where a segment slot is used. keys: (n, m) segment keys, 0 if unused.
+    """
+    lanes: np.ndarray
+    attributes: np.ndarray
+    mask: np.ndarray
+    keys: np.ndarray
+
+
+def map_tokens(context, index, lights=None, m=96, radius=60.):
+    """The m lane segments nearest to the ego, among those with a point within radius metres."""
+    n = len(context.state)
+    count = index.points.shape[1]
+    lanes = np.zeros((n, m, count, 4), np.float32)
+    attributes = np.zeros((n, m, 3), np.float32)
+    mask = np.zeros((n, m), bool)
+    keys = np.zeros((n, m), np.int64)
+    now = context.history[:, -1]
+    for i, near in enumerate(index.tree.query_ball_point(now[:, :2], radius)):
+        if not near:
+            continue
+        pose = now[i]
+        segments = np.unique(np.asarray(near) // count)
+        gap = np.linalg.norm(index.points[segments] - pose[:2], axis=2).min(1)
+        chosen = segments[np.lexsort((segments, gap))[:m]]
+        used = len(chosen)
+        mask[i, :used] = True
+        keys[i, :used] = index.key[chosen]
+        lanes[i, :used, :, :2] = to_ego(index.points[chosen], pose)
+        rel = index.heading[chosen] - pose[2]
+        lanes[i, :used, :, 2], lanes[i, :used, :, 3] = np.cos(rel), np.sin(rel)
+        connector = index.key[chosen] < 0
+        attributes[i, :used, 0] = connector
+        if lights is not None:
+            for s in np.flatnonzero(connector):
+                colour = lights.at(i, context.current, int(-index.key[chosen[s]]))
+                if colour:
+                    attributes[i, s, colour] = 1
+    return MapTokens(lanes, attributes, mask, keys)

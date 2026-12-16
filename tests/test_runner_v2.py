@@ -150,10 +150,10 @@ class Tokens(unittest.TestCase):
         tokens = scene_tokens(self.context(rows), k=4)
         self.assertEqual(tokens.mask[0].tolist(), [True, True, False, False])
         self.assertEqual(tokens.ids[0, :2].tolist(), [2, 1])  # nearest first
-        np.testing.assert_allclose(tokens.agents[0, 0, -1, :6], [0, 3, 0, 1, 4., 1.8], atol=1e-12)
-        np.testing.assert_allclose(tokens.agents[0, 1, -1, :6], [10, 0, 1, 0, 4.5, 1.9], atol=1e-12)
+        np.testing.assert_allclose(tokens.agents[0, 0, -1, :6], [0, 3, 0, 1, 4., 1.8], atol=1e-5)
+        np.testing.assert_allclose(tokens.agents[0, 1, -1, :6], [10, 0, 1, 0, 4.5, 1.9], atol=1e-5)
         self.assertEqual(tokens.agents[0, 1, :, 6].tolist(), [0, 1, 1, 1, 1])
-        np.testing.assert_allclose(tokens.ego[0, -1], [0, 0, 1, 0], atol=1e-12)
+        np.testing.assert_allclose(tokens.ego[0, -1], [0, 0, 1, 0], atol=1e-5)
         np.testing.assert_allclose(tokens.times[0], [-2, -1.5, -1, -.5, 0])
 
     def test_empty_scene(self):

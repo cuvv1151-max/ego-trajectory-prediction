@@ -1,0 +1,27 @@
+{
+  "city": "singapore",
+  "seed": 17,
+  "clips": 8075,
+  "drives": 100,
+  "runs": {
+    "pursuit": {
+      "identical": true,
+      "seconds_v1": 27.2,
+      "seconds_v2": 29.6,
+      "max_abs_difference": 0.0
+    },
+    "H2": {
+      "identical": true,
+      "seconds_v1": 196.1,
+      "seconds_v2": 196.2,
+      "max_abs_difference": 0.0
+    }
+  },
+  "vehicles_within_60m": {
+    "p50": 2.0,
+    "p90": 10.0,
+    "p99": 31.0,
+    "max": 66,
+    "share_above_32": 0.00891640866873065
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "city": "boston",
+  "seed": 17,
+  "clips": 1683,
+  "drives": 30,
+  "runs": {
+    "pursuit": {
+      "identical": true,
+      "seconds_v1": 9.8,
+      "seconds_v2": 9.8,
+      "max_abs_difference": 0.0
+    },
+    "H2": {
+      "identical": true,
+      "seconds_v1": 133.3,
+      "seconds_v2": 134.1,
+      "max_abs_difference": 0.0
+    }
+  },
+  "vehicles_within_60m": {
+    "p50": 18.0,
+    "p90": 32.0,
+    "p99": 46.180000000000064,
+    "max": 68,
+    "share_above_32": 0.0843731431966726
+  }
+}
