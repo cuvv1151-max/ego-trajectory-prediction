@@ -83,7 +83,7 @@ def main(map_path, name, *sources):
     lines, graph = layers[0], layers[3]
     drives = set(d["parent"])
     by_drive = {}
-    for drive, name, read in logs(sources, drives):
+    for drive, _, read in logs(sources, drives):
         by_drive.setdefault(drive, []).append(read)
     routes, covered = [None]*len(d["T"]), np.zeros(len(d["T"]))
     mismatched = 0
