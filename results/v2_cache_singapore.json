@@ -1,0 +1,25 @@
+{
+  "set": "singapore",
+  "clips": 8075,
+  "drives": 100,
+  "ticks": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "samples": 56525,
+  "megabytes": 45.7,
+  "mean_vehicles": 4.31,
+  "mean_lane_segments": 68.26,
+  "share_with_route_segment": 1.0,
+  "share_with_red_or_green": 0.36773109243697477,
+  "share_final_under_half_metre": 0.17954887218045112,
+  "final_displacement_m": {
+    "mean": 13.363,
+    "p90": 25.41
+  }
+}

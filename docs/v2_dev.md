@@ -196,12 +196,12 @@ python -m experiments.v2_eval_open "$SGP" singapore
 
 ### CPU pilot and the move to a GPU
 
-The first run, route variant with seed 17, trained on the CPU with a constant learning rate. It was stopped after 15 epochs to move training to a rented GPU. Epochs took about 4 minutes after the first few.
+The first run, route variant with seed 17, trained on the CPU with a constant learning rate. Epochs took about 4 minutes after the first few. The run stopped itself after epoch 18, five epochs without improvement. It kept epoch 13, at 0.591 m, and took 100 minutes. Its record is `results/v2_p1_pilot_cpu_route_17.json`. Its model file was replaced by the GPU model of the same name. Every replay records the SHA-256 of the model it used.
 
-| Epoch | 0 | 2 | 4 | 7 | 8 | 9 | 12 | 13 | 14 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Training ADE (m) | 1.994 | 0.916 | 0.788 | 0.699 | 0.679 | 0.674 | 0.651 | 0.625 | 0.598 |
-| train3 ADE (m) | 0.986 | 0.790 | 0.684 | 0.643 | 0.625 | 0.677 | 0.731 | 0.591 | 0.658 |
+| Epoch | 0 | 2 | 4 | 7 | 8 | 9 | 12 | 13 | 14 | 15 | 18 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Training ADE (m) | 1.994 | 0.916 | 0.788 | 0.699 | 0.679 | 0.674 | 0.651 | 0.625 | 0.598 | 0.604 | 0.611 |
+| train3 ADE (m) | 0.986 | 0.790 | 0.684 | 0.643 | 0.625 | 0.677 | 0.731 | 0.591 | 0.658 | 0.709 | 0.661 |
 
 **What the pilot showed.**
 - **No overfitting yet.** Validation error followed training error down.
@@ -253,4 +253,44 @@ python -m experiments.v2_dev_replay dev "$SGP" singapore 4 && python -m experime
 | Route-free | 0.499 / 1.127 (27) | 0.507 / 1.139 (28) | 0.498 / 1.121 (27) | 0.501 / 1.129 m |
 
 With the decaying rate the last epochs moved by 0.002 m or less, where the pilot swung by up to 0.1 m. Training and train3 errors ended level, near 0.49 m: no overfitting, and room for a larger model or more data. The route variant is better in every seed, by about 2% in ADE and 3% in FDE. Its worst FDE (1.100) is below the route-free variant's best (1.121). This is open-loop on training drives; the closed-loop development replays decide whether the route helps where it matters.
+
+### P1 results
+
+Development numbers on drives reused since round 7: they steer P2 and decide nothing. The tables give the mean over seeds 17, 37 and 73, and closed-loop intervals are paired drive bootstraps. Results: `results/v2_p1_open_{boston,singapore}.json` and `results/v2_p1_closed_{boston,singapore}.csv`. The six GPU training records are still on the training server and will be added with P2.
+
+**Open loop.** These are the same logged contexts for every planner. Held samples move under 0.5 m in 3 s. Starts are samples at under 0.1 m/s whose logged ego moves 2 m or more.
+
+| | Boston ADE / FDE | Boston held departs / starts reached | Singapore ADE / FDE | Singapore held departs / starts reached |
+|---|---|---|---|---|
+| Constant velocity | 0.980 / 2.236 | 1.53% / 0% | 0.890 / 2.038 | 1.82% / 0% |
+| R0's planner | 0.581 / 1.377 | 0.36% / 18.2% | **0.521 / 1.226** | **0.45%** / **4.2%** |
+| P1 route-free | 0.513 / 1.157 | **0.27%** / 0.7% | 0.616 / 1.363 | 1.04% / 0.8% |
+| P1 route | **0.500 / 1.115** | 0.45% / 2.2% | 0.578 / 1.261 | 1.44% / 1.3% |
+
+**Closed loop against v1.** Each row is P1 route minus the v1 system with the same executor.
+
+| City, executor | Mean error | Box overlap | Off map | 2 m on holds | 2 m on near-rest starts |
+|---|---|---|---|---|---|
+| Boston, pursuit (vs R0) | **−0.255 m** (−0.334 to −0.182) | −0.24 pp (−1.16 to +0.66) | −1.01 pp (−2.00 to −0.04) | −0.47 pp (−2.20 to +1.31) | **−36.5 pp** (−48.0 to −24.4): 44.4% → 7.9% |
+| Boston, H2 (vs R1) | **−0.270 m** (−0.351 to −0.198) | +0.24 pp (−0.58 to +0.97) | −0.28 pp (−0.91 to +0.31) | −0.09 pp (−1.21 to +1.07) | **−38.1 pp** (−48.8 to −27.2): 42.9% → 4.8% |
+| Singapore, pursuit (vs R0) | **+0.377 m** (+0.334 to +0.420) | +1.06 pp (+0.66 to +1.45) | +0.76 pp (+0.10 to +1.44) | **+5.42 pp** (+3.28 to +8.00): 1.8% → 7.2% | +5.45 pp (−0.20 to +10.76) |
+| Singapore, H2 (vs R1) | **+0.248 m** (+0.210 to +0.286) | +0.29 pp (+0.05 to +0.54) | +2.25 pp (+1.67 to +2.87) | +1.31 pp (+0.31 to +2.37) | −2.06 pp (−6.83 to +2.60) |
+
+**Route against route-free, closed loop.**
+- **Mean error.** The route variant has lower error with both executors in both cities: −0.096 and −0.088 m in Boston, −0.207 and −0.144 m in Singapore, every interval below zero.
+- **Singapore safety rows.** It leaves the map less (−2.94 pp with pursuit, −1.35 pp with H2). It reaches 2 m from holds more often (+1.92 and +1.61 pp), together with more correct starts.
+- **Boston with H2.** Overlap is lower (−0.59 pp, −1.12 to −0.13).
+
+**What this says.**
+1. **In its training city, the learned planner follows the log far better than v1.** Mean error is 14% lower, and 0.40 m lower while moving. The plans are smoother (jerk −0.20 with pursuit), with no more overlap.
+2. **It almost never starts from rest.** Near-rest starts reaching 2 m fall from 44% to 8% with pursuit and from 43% to 5% with H2. Open loop, P1 reaches 2 m in 1–2% of starts against 18% for R0's planner. This is the failure that rounds 5 to 5.9 were built to fix, and it returns as soon as one regression head has to cover both "go now" and "keep waiting". The average of the two is a creep that never reaches 2 m.
+3. **It transfers badly to Singapore.** Every safety row is worse than v1's, and false departures from holds quadruple with pursuit. Training saw only Boston, which drives on the right; Singapore drives on the left. Las Vegas, the round 9 city, drives on the right, so Singapore is the harder test of the two.
+4. **Navigation helps, and shows no sign of leaking timing.** Open loop in Singapore, both learned variants depart more often from holds when the route's logged part is under 60 m: 2.79% against 1.30% with the route, and 1.86% against 0.97% without it. Those holds are harder for any learned planner. The route variant is higher in both groups by a similar ratio. A model reading start time from the route would show the opposite: fewer departures where the route was extended.
+5. **H2 roughly halves P1's overlap in both cities,** as it did for v1's planner.
+
+**For P2, before any P2 comparison runs.**
+- **Multimodal heads.** A diffusion or token planner can keep "wait" and "go" as separate modes instead of averaging them. P2 reports near-rest starts and hold departures alongside mean error.
+- **Mirror augmentation.** Reflecting a training scene across the ego's heading turns right-hand traffic into left-hand traffic. It is compared in development as a fix for the Singapore gap.
+- **More training data.** Pittsburgh (right-hand traffic) joins the training pool if P2 is data-limited.
+- **The selection rule stands.** It is written in the plan: lowest mean error among candidates within R1's margins in both cities (overlap estimate at most +0.5 pp, upper bound of hold departures at most +1.5 pp). P1 route with H2 would fail it in Singapore, with an upper bound of +2.37 pp on hold departures.
 

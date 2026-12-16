@@ -1,0 +1,98 @@
+{
+  "set": "singapore",
+  "samples": 56525,
+  "held": 10149,
+  "starts": 781,
+  "systems": {
+    "constant velocity": {
+      "ade": 0.8903268525522057,
+      "fde": 2.038241932738337,
+      "ade_tick0": 0.9583044294111973,
+      "held_departure": 0.01822839688639275,
+      "start_reach": 0.0,
+      "held_departure_route_logged_under_60m": 0.016741071428571428,
+      "held_departure_route_logged_60m_plus": 0.01837241975575489
+    },
+    "P1 free 17": {
+      "ade": 0.5915892124176025,
+      "fde": 1.3240547180175781,
+      "ade_tick0": 0.5923187136650085,
+      "held_departure": 0.007192826879495517,
+      "start_reach": 0.0038412291933418692,
+      "held_departure_route_logged_under_60m": 0.014508928571428572,
+      "held_departure_route_logged_60m_plus": 0.0064843834432076084
+    },
+    "P1 free 37": {
+      "ade": 0.6249452233314514,
+      "fde": 1.3662878274917603,
+      "ade_tick0": 0.6109609007835388,
+      "held_departure": 0.01507537688442211,
+      "start_reach": 0.015364916773367477,
+      "held_departure_route_logged_under_60m": 0.0234375,
+      "held_departure_route_logged_60m_plus": 0.014265643575056738
+    },
+    "P1 free 73": {
+      "ade": 0.6321595311164856,
+      "fde": 1.3981108665466309,
+      "ade_tick0": 0.6198093891143799,
+      "held_departure": 0.009064932505665584,
+      "start_reach": 0.0038412291933418692,
+      "held_departure_route_logged_under_60m": 0.017857142857142856,
+      "held_departure_route_logged_60m_plus": 0.008213552361396304
+    },
+    "P1 route 17": {
+      "ade": 0.5524373650550842,
+      "fde": 1.2067497968673706,
+      "ade_tick0": 0.5478206276893616,
+      "held_departure": 0.01586363188491477,
+      "start_reach": 0.02176696542893726,
+      "held_departure_route_logged_under_60m": 0.04017857142857143,
+      "held_departure_route_logged_60m_plus": 0.013509132173349184
+    },
+    "P1 route 37": {
+      "ade": 0.585423469543457,
+      "fde": 1.2688417434692383,
+      "ade_tick0": 0.5663862228393555,
+      "held_departure": 0.017243078135776923,
+      "start_reach": 0.012804097311139564,
+      "held_departure_route_logged_under_60m": 0.029017857142857144,
+      "held_departure_route_logged_60m_plus": 0.016102885550632228
+    },
+    "P1 route 73": {
+      "ade": 0.5947246551513672,
+      "fde": 1.3085609674453735,
+      "ade_tick0": 0.5891487002372742,
+      "held_departure": 0.009951719381219824,
+      "start_reach": 0.005121638924455826,
+      "held_departure_route_logged_under_60m": 0.014508928571428572,
+      "held_departure_route_logged_60m_plus": 0.009510429050037825
+    },
+    "R0 planner 17": {
+      "ade": 0.5254718661308289,
+      "fde": 1.2388416528701782,
+      "ade_tick0": 0.5257616639137268,
+      "held_departure": 0.004039806877524879,
+      "start_reach": 0.04737516005121639,
+      "held_departure_route_logged_under_60m": 0.002232142857142857,
+      "held_departure_route_logged_60m_plus": 0.0042148492380849455
+    },
+    "R0 planner 37": {
+      "ade": 0.5146253705024719,
+      "fde": 1.2122406959533691,
+      "ade_tick0": 0.4900386333465576,
+      "held_departure": 0.005025125628140704,
+      "start_reach": 0.04481434058898848,
+      "held_departure_route_logged_under_60m": 0.004464285714285714,
+      "held_departure_route_logged_60m_plus": 0.005079433697179293
+    },
+    "R0 planner 73": {
+      "ade": 0.5231916904449463,
+      "fde": 1.2260302305221558,
+      "ade_tick0": 0.5145541429519653,
+      "held_departure": 0.004335402502709627,
+      "start_reach": 0.034571062740076826,
+      "held_departure_route_logged_under_60m": 0.002232142857142857,
+      "held_departure_route_logged_60m_plus": 0.004539068410245326
+    }
+  }
+}

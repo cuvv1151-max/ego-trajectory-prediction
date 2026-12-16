@@ -1,0 +1,25 @@
+{
+  "set": "boston",
+  "clips": 1683,
+  "drives": 30,
+  "ticks": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "samples": 11781,
+  "megabytes": 27.6,
+  "mean_vehicles": 18.41,
+  "mean_lane_segments": 58.98,
+  "share_with_route_segment": 0.9976232917409388,
+  "share_with_red_or_green": 0.5001273236567354,
+  "share_final_under_half_metre": 0.24887530769883712,
+  "final_displacement_m": {
+    "mean": 14.5,
+    "p90": 30.004
+  }
+}

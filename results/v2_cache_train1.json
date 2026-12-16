@@ -1,0 +1,25 @@
+{
+  "set": "train1",
+  "clips": 1822,
+  "drives": 30,
+  "ticks": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "samples": 12754,
+  "megabytes": 30.9,
+  "mean_vehicles": 19.2,
+  "mean_lane_segments": 57.16,
+  "share_with_route_segment": 0.9994511525795828,
+  "share_with_red_or_green": 0.48447545867962993,
+  "share_final_under_half_metre": 0.23561235690763682,
+  "final_displacement_m": {
+    "mean": 14.713,
+    "p90": 29.971
+  }
+}
