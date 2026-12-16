@@ -224,3 +224,22 @@ python -m experiments.v2_eval_open "$BOS" boston
 python -m experiments.v2_eval_open "$SGP" singapore
 ~~~
 
+### Closed-loop development replay
+
+The P1 gate is closed-loop. `src/simulation/v2_policy.py` wraps a trained model as a `run_v2` planner. At every planning tick it builds vehicle, lane and traffic light tokens exactly as the training samples were built; `tests/test_v2_policy.py` checks this at a logged context. The route variant gets the clip's route, and the route-free variant gets none.
+
+`experiments/v2_dev_replay.py dev` replays every P1 model with the pursuit tracker and with H2 on every development clip, and never overwrites a replay. `report` makes these comparisons, seed by seed, with the paired drive bootstrap of rounds 6.5 to 8:
+
+| Reference | Candidate | Question |
+|---|---|---|
+| R0 (calibrated switch, pursuit; round 7 replays) | P1 with pursuit | Is the learned planner better than v1's planner with the same tracker? |
+| R1 (calibrated switch, H2; round 8 replays) | P1 with H2 | The same question with the hold-rule MPC |
+| P1 route-free | P1 route | What does navigation add, for each executor? |
+
+The rows are those of round 8: overlap, map departure and mean error over all clips; 2 m crossings on holds, near-rest starts and slow-roll starts; mean error while moving; progress and jerk. These are development numbers on drives reused since round 7, so they only steer P2.
+
+~~~bash
+python -m experiments.v2_dev_replay dev "$BOS" boston && python -m experiments.v2_dev_replay report boston
+python -m experiments.v2_dev_replay dev "$SGP" singapore && python -m experiments.v2_dev_replay report singapore
+~~~
+

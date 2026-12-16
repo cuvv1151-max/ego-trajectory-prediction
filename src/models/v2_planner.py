@@ -153,3 +153,16 @@ def take(tensors, rows):
         b[key] = b[key][:, :m]
     return b, tensors["target"][rows]
 
+
+def predict(model, samples, table, route, size=1024):
+    """Plans for every sample, in sample order; rows are grouped by token count for speed."""
+    model.eval()
+    device = next(model.parameters()).device
+    order = np.argsort(token_count(samples), kind="stable")
+    out = np.zeros(samples["target"].shape, np.float32)
+    with torch.no_grad():
+        for start in range(0, len(order), size):
+            rows = order[start:start + size]
+            b = {k: v.to(device) for k, v in batch(samples, rows, table, route).items()}
+            out[rows] = model(b).cpu().numpy()
+    return out

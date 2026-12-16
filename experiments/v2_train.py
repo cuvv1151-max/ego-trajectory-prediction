@@ -19,8 +19,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from src.models.v2_planner import (RegressionPlanner, batch, batches, displacement, resident, segment_table,
-                                   take, token_count)
+from src.models.v2_planner import (RegressionPlanner, batch, batches, displacement, predict, resident,
+                                   segment_table, take, token_count)
 
 REPO = Path(__file__).resolve().parents[1]
 FOLDER = REPO/"artifacts"/"v2"
@@ -58,20 +58,6 @@ def evaluate(model, samples, table, route, size=1024, tensors=None):
             a, f = displacement(model(b), target)
             ade, fde = ade + float(a.sum()), fde + float(f.sum())
     return ade/len(order), fde/len(order)
-
-
-def predict(model, samples, table, route, size=1024):
-    """Plans for every sample, in sample order; rows are grouped by token count for speed."""
-    model.eval()
-    device = next(model.parameters()).device
-    order = np.argsort(token_count(samples), kind="stable")
-    out = np.zeros(samples["target"].shape, np.float32)
-    with torch.no_grad():
-        for start in range(0, len(order), size):
-            rows = order[start:start + size]
-            b = {k: v.to(device) for k, v in batch(samples, rows, table, route).items()}
-            out[rows] = model(b).cpu().numpy()
-    return out
 
 
 def predict_errors(model, samples, table, route, size=1024):
