@@ -139,3 +139,58 @@ python -m experiments.v2_cache "$SGP" singapore
 
 **Training pool for P1.** The four Boston training parts give about 6,700 clips, or 47,000 samples. That is small for a Transformer. If the model overfits, the pool grows with the Boston drives not yet cached and with Pittsburgh, as the plan says.
 
+**Development samples.**
+
+| | Boston development | Singapore development |
+|---|---:|---:|
+| Samples (clips × 7 ticks) | 11,781 | 56,525 |
+| File size | 27.6 MB | 45.7 MB |
+| Vehicles / lane segments per sample, mean | 18.4 / 59.0 | 4.3 / 68.3 |
+| Samples with an on-route segment | 99.8% | 100% |
+| Samples with a red or green connector | 50.0% | 36.8% |
+| Held: logged ego moves under 0.5 m in 3 s | 24.9% | 18.0% |
+| Logged displacement after 3 s: mean / 90th percentile | 14.5 / 30.0 m | 13.4 / 25.4 m |
+
+The first attempt at the training parts' routes failed before saving. A loop variable in `v2_routes.py` overwrote the set name with a log name. It is fixed, and `tests/test_v2_routes.py` now runs the whole script on a synthetic drive. That test fails on the old code.
+
+### Model and training
+
+**Model** (`src/models/v2_planner.py`).
+- **Tokens.** There is one ego token (5 poses, their times and the speed), one token per vehicle (its 5 observed frames, flattened) and one token per lane segment (a point-wise MLP max-pooled over its 10 points, plus the 4 flags). Positions are scaled to tens of metres.
+- **Encoder and head.** A pre-norm Transformer encoder (width 128, 3 layers, 4 heads) mixes the tokens. Empty slots are masked. The ego token's output predicts six positions. Slots carry no position, so the output does not depend on slot order.
+- **About 0.5 million parameters.**
+
+**Training** (`experiments/v2_train.py`).
+- **Data.** Training uses `train0` to `train2`. The kept epoch has the lowest ADE on `train3`. The development sets play no part in training or epoch choice.
+- **Optimiser.** The loss is mean displacement over the six positions, with AdamW at learning rate 3e-4, batches of 256 and gradient clipping. Training runs for at most 30 epochs and stops after 5 without improvement.
+- **Runs.** Seeds 17, 37 and 73, each in the route and route-free variants. A trained model is never overwritten.
+- **Speed.** Most of the cost is attention over up to 225 tokens. Batches group samples with similar token counts and drop trailing slots that no sample in the batch uses. On the cloud workspace's two cores, this cut a full-size step from 7.2 s to under 2 s.
+
+**Data-free tests** (`tests/test_v2_planner.py`, `tests/test_v2_train.py`):
+- output shape;
+- empty slots ignored;
+- slot order ignored;
+- trimming leaves the output unchanged;
+- batches cover every row once;
+- the route-free variant zeroes only the route flag;
+- a small set is learned;
+- training is repeatable for a seed and keeps the best epoch;
+- predictions keep sample order.
+
+### Open-loop comparison
+
+`experiments/v2_eval_open.py` scores, on the same development samples, every trained P1 model, constant velocity, and R0's planner (the calibrated fixed switch, for each seed) given the same logged contexts. Besides ADE and FDE it reports two open-loop start measures:
+- **Held departures:** held samples whose plan ends 2 m or more away.
+- **Start reach:** samples at under 0.1 m/s whose logged ego moves 2 m or more, and whose plan reaches 2 m.
+
+For the route variants, held departures are split by whether the route's logged part is shorter than 60 m. That is the residual noted under Navigation.
+
+Open-loop numbers are descriptive. The P1 gate is the closed-loop development replay with both executors, which comes next.
+
+~~~bash
+python -m experiments.v2_train route 17
+python -m experiments.v2_train free 17
+python -m experiments.v2_eval_open "$BOS" boston
+python -m experiments.v2_eval_open "$SGP" singapore
+~~~
+
