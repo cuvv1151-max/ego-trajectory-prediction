@@ -94,6 +94,7 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | Page | Question |
 |---|---|
 | [v2 plan](v2_plan.md) | Can a generative planner beat the confirmed system on new sealed drives, and at what runtime cost? Module layout, data roles and phases. |
+| [v2 development](v2_dev.md) | P0: a runner that hands planners a context without the future, and vehicle tokens for a scene encoder. |
 | [Round 9 draft](round9_draft.md) | Draft comparisons for Las Vegas: replicate the hold-rule MPC, test a generative planner against it, and place PDM-Closed. Not registered. |
 
 ## Reproduce the early failure analysis
