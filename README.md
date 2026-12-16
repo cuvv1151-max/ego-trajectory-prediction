@@ -5,7 +5,7 @@
 [![PyTorch 2.15 CPU](https://img.shields.io/badge/PyTorch-2.15%20CPU-EE4C2C)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
 
-[中文介绍](docs/README.zh-CN.md) · [Results](#results-at-a-glance) · [Current system](#current-system) · [How a confirmation works](#how-a-confirmation-works) · [Reproduce](#reproduce) · [Experiment guide](docs/experiments.md)
+[中文介绍](docs/README.zh-CN.md) · [Results](#results-at-a-glance) · [Current system](#current-system) · [How a confirmation works](#how-a-confirmation-works) · [Reproduce](#reproduce) · [Experiment guide](docs/experiments.md) · [Changelog](CHANGELOG.md)
 
 Predict **3 seconds of ego motion from 2 seconds of history** on nuScenes and nuPlan, then let a simulated car drive on those predictions for six seconds, replanning every 0.5 s. The project started as a forecasting study. It became a series of **pre-registered experiments**: each question is decided on drives that stay sealed until the decision rule, code and models are locked.
 
@@ -170,6 +170,16 @@ python evaluate.py --config configs/boston.yaml --map /path/to/us-ma-boston/9.12
 - **Data used up.** All 340 Singapore drives have now served as development or sealed test data. A new confirmation needs drives that no earlier step has touched, such as another city.
 - **Cost.** The hold-rule MPC takes about seven times the replay time of the pursuit tracker.
 - **Custom splits.** All splits are custom splits within nuPlan Train and Mini. The numbers are not comparable with the official nuPlan planning benchmark.
+
+## Status and next steps
+
+**v1.0 (December 2026) is complete.** Every Singapore drive has been used, all five confirmation rounds are reported, and the lock audit passes. See the [changelog](CHANGELOG.md). Open directions, each of which would need a new plan and lock:
+
+- **Reactive traffic.** Let other vehicles respond to the ego, for example with a car-following model, and add an at-fault contact measure, so that fewer overlaps can be read as safer driving.
+- **Faster MPC.** Bring the hold-rule MPC's replay cost closer to the pursuit tracker's, then confirm that its gains hold.
+- **New sealed data.** A further confirmation needs drives that no step has touched, for example the nuPlan Train archives of another city.
+
+New work goes into new modules. Files fingerprinted by a lock stay as they are, and the tests fail if their code changes.
 
 ## Repository
 
