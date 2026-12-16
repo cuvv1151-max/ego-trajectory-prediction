@@ -194,3 +194,33 @@ python -m experiments.v2_eval_open "$BOS" boston
 python -m experiments.v2_eval_open "$SGP" singapore
 ~~~
 
+### CPU pilot and the move to a GPU
+
+The first run, route variant with seed 17, trained on the CPU with a constant learning rate. It was stopped after 15 epochs to move training to a rented GPU. Epochs took about 4 minutes after the first few.
+
+| Epoch | 0 | 2 | 4 | 7 | 8 | 9 | 12 | 13 | 14 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Training ADE (m) | 1.994 | 0.916 | 0.788 | 0.699 | 0.679 | 0.674 | 0.651 | 0.625 | 0.598 |
+| train3 ADE (m) | 0.986 | 0.790 | 0.684 | 0.643 | 0.625 | 0.677 | 0.731 | 0.591 | 0.658 |
+
+**What the pilot showed.**
+- **No overfitting yet.** Validation error followed training error down.
+- **Large swings from epoch to epoch,** up to 0.1 m, so the epoch kept would partly be luck.
+
+**Two changes for every P1 run.**
+- **Learning rate.** It follows a cosine from 3e-4 to zero over the 30 epochs. Nothing else in the configuration changed.
+- **Hardware.** Every run trains on the GPU. On a GPU, `experiments/v2_train.py` keeps all samples as tensors on the device and slices batches there. `tests/test_v2_train.py` runs that path on the CPU and shows it trains alike, and `tests/test_v2_planner.py` shows it builds the same batches.
+
+The training script needs only NumPy, SciPy and PyTorch (`requirements-gpu.txt`), plus the sample files. Maps, logs and v1 models stay on the local machine, where the evaluation runs.
+
+~~~bash
+# on the training server
+git clone https://github.com/cuvv1151-max/ego-trajectory-prediction.git && cd ego-trajectory-prediction
+python -m pip install -r requirements-gpu.txt      # after installing the CUDA build of PyTorch
+mkdir -p artifacts/v2                              # then copy samples_train{0..3}.npz and segments_boston.npz here
+for v in route free; do for s in 17 37 73; do python -m experiments.v2_train $v $s; done; done
+# back on the local machine: copy artifacts/v2/p1_*.pt and results/v2_p1_train_*.json, then
+python -m experiments.v2_eval_open "$BOS" boston
+python -m experiments.v2_eval_open "$SGP" singapore
+~~~
+

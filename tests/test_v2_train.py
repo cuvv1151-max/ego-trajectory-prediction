@@ -14,10 +14,24 @@ class Training(unittest.TestCase):
         validation, _ = synthetic(n=32, seed=2)
         runs = [train(training, validation, table, "route", 17, SMALL, log=lambda line: None) for _ in range(2)]
         (state, epoch, history), (state2, _, history2) = runs
-        self.assertEqual(history, history2)
+        timeless = [[{k: v for k, v in h.items() if k != "seconds"} for h in run] for run in (history, history2)]
+        self.assertEqual(*timeless)  # wall-clock seconds differ between runs
         self.assertEqual(epoch, int(np.argmin([h["val_ade"] for h in history])))
         for k in state:
             self.assertTrue((state[k] == state2[k]).all(), k)
+
+    def test_resident_batches_train_alike(self):
+        """The GPU path (every sample held as tensors, batches sliced there) on the CPU."""
+        training, table = synthetic(n=64, seed=4)
+        validation, _ = synthetic(n=32, seed=5)
+        config = dict(SMALL, schedule="cosine")
+        runs = [train(training, validation, table, "free", 37, config, log=lambda line: None, resident_batches=r)
+                for r in (False, True)]
+        (_, epoch, history), (_, epoch2, history2) = runs
+        self.assertEqual(epoch, epoch2)
+        for h, h2 in zip(history, history2):
+            self.assertAlmostEqual(h["train_ade"], h2["train_ade"], places=3)
+            self.assertAlmostEqual(h["val_ade"], h2["val_ade"], places=3)
 
     def test_predictions_keep_sample_order(self):
         from src.models.v2_planner import RegressionPlanner

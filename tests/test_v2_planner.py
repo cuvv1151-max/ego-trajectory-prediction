@@ -4,7 +4,8 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
-from src.models.v2_planner import ROUTE_FLAG, RegressionPlanner, batch, batches, displacement, token_count
+from src.models.v2_planner import (ROUTE_FLAG, RegressionPlanner, batch, batches, displacement, resident, take,
+                                   token_count)
 
 
 def synthetic(n=32, k=6, m=10, segments=40, seed=0):
@@ -32,6 +33,19 @@ class Batches(unittest.TestCase):
         self.assertTrue(torch.equal(with_route["lane_mask"], torch.from_numpy(samples["segments"][rows] >= 0)))
         self.assertEqual(float(without["lane_flags"][..., ROUTE_FLAG].abs().sum()), 0.)
         self.assertTrue(torch.equal(with_route["lane_flags"][..., :ROUTE_FLAG], without["lane_flags"][..., :ROUTE_FLAG]))
+
+    def test_resident_tensors_give_the_same_batches(self):
+        samples, table = synthetic(n=50, k=9, m=14)
+        samples["agent_mask"][:, 6:] = False
+        samples["segments"][:, 11:] = -1
+        tensors = resident(samples, table, route=False, chunk=16)
+        rows = np.array([3, 17, 41, 8])
+        b, target = take(tensors, torch.as_tensor(rows))
+        expected = batch(samples, rows, table, route=False)
+        self.assertEqual(set(b), set(expected))
+        for k in b:
+            self.assertTrue(torch.equal(b[k], expected[k]), k)
+        self.assertTrue(torch.equal(target, torch.from_numpy(samples["target"][rows])))
 
     def test_batches_cover_every_row_once(self):
         samples, _ = synthetic(n=100)
@@ -91,7 +105,7 @@ class Planner(unittest.TestCase):
             optimiser.zero_grad()
             loss.backward()
             optimiser.step()
-        self.assertLess(float(loss), .2*first)
+        self.assertLess(loss.item(), .2*first)
 
 
 if __name__ == "__main__":

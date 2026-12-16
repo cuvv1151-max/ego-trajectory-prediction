@@ -119,3 +119,37 @@ def displacement(pred, target):
     """Per-sample ADE and FDE in metres."""
     dist = torch.linalg.norm(pred - target, dim=-1)
     return dist.mean(1), dist[:, -1]
+
+
+FIELDS = ("ego", "times", "speed", "agents", "agent_mask", "lanes", "lane_flags", "lane_mask")
+
+
+def resident(samples, table, route=True, device="cpu", chunk=4096):
+    """Every sample as tensors on device, with lanes rebuilt once; take() then slices batches
+    without going back to NumPy. Used for GPU training, where per-batch NumPy work would
+    leave the GPU idle."""
+    n = len(samples["target"])
+    out = {k: [] for k in FIELDS + ("target",)}
+    for start in range(0, n, chunk):
+        part = batch(samples, np.arange(start, min(n, start + chunk)), table, route, trim=False)
+        part["target"] = torch.from_numpy(samples["target"][start:start + chunk])
+        for k, v in part.items():
+            out[k].append(v.to(device))
+    return {k: torch.cat(v) for k, v in out.items()}
+
+
+def take(tensors, rows):
+    """The batch for rows (a LongTensor on the tensors' device), trimmed like batch()."""
+    b = {k: tensors[k][rows] for k in FIELDS}
+
+    def used(mask):
+        slots = mask.any(0).nonzero()
+        return max(1, int(slots[-1]) + 1) if len(slots) else 1
+
+    k, m = used(b["agent_mask"]), used(b["lane_mask"])
+    for key in ("agents", "agent_mask"):
+        b[key] = b[key][:, :k]
+    for key in ("lanes", "lane_flags", "lane_mask"):
+        b[key] = b[key][:, :m]
+    return b, tensors["target"][rows]
+

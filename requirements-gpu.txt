@@ -1,0 +1,9 @@
+# Training server for v2 (docs/v2_dev.md): the versions of requirements.txt with a CUDA build of
+# PyTorch. Install PyTorch first with the CUDA index that matches the server's driver, as listed
+# on pytorch.org, then this file. If a version is not available there, use the closest one:
+# each training log records the Python and PyTorch versions and the GPU it ran on.
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+torch==2.15.0
