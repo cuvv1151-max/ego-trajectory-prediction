@@ -146,11 +146,14 @@ class MapTokens:
     """lanes: (n, m, 10, 4) x, y, cos, sin of each segment point in the ego frame.
     attributes: (n, m, 4) connector, red light and green light at the current frame, and on route.
     mask: (n, m) True where a segment slot is used. keys: (n, m) segment keys, 0 if unused.
+    segments: (n, m) row of each segment in the MapIndex, -1 if unused. With the ego pose, this
+    is enough to rebuild lanes later (lane_points), so caches need not store the geometry.
     """
     lanes: np.ndarray
     attributes: np.ndarray
     mask: np.ndarray
     keys: np.ndarray
+    segments: np.ndarray
 
 
 def map_tokens(context, index, lights=None, routes=None, m=176, radius=60.):
@@ -166,6 +169,7 @@ def map_tokens(context, index, lights=None, routes=None, m=176, radius=60.):
     attributes = np.zeros((n, m, 4), np.float32)
     mask = np.zeros((n, m), bool)
     keys = np.zeros((n, m), np.int64)
+    rows = np.full((n, m), -1, np.int64)
     now = context.history[:, -1]
     for i, near in enumerate(index.tree.query_ball_point(now[:, :2], radius)):
         if not near:
@@ -177,9 +181,8 @@ def map_tokens(context, index, lights=None, routes=None, m=176, radius=60.):
         used = len(chosen)
         mask[i, :used] = True
         keys[i, :used] = index.key[chosen]
-        lanes[i, :used, :, :2] = to_ego(index.points[chosen], pose)
-        rel = index.heading[chosen] - pose[2]
-        lanes[i, :used, :, 2], lanes[i, :used, :, 3] = np.cos(rel), np.sin(rel)
+        rows[i, :used] = chosen
+        lanes[i, :used] = lane_points(index, chosen[None], pose[None])[0]
         connector = index.key[chosen] < 0
         attributes[i, :used, 0] = connector
         if lights is not None:
@@ -189,4 +192,16 @@ def map_tokens(context, index, lights=None, routes=None, m=176, radius=60.):
                     attributes[i, s, colour] = 1
         if routes is not None and len(routes[i]):
             attributes[i, :used, 3] = np.isin(index.group[chosen], np.asarray(routes[i]))
-    return MapTokens(lanes, attributes, mask, keys)
+    return MapTokens(lanes, attributes, mask, keys, rows)
+
+
+def lane_points(index, segments, poses):
+    """(n, m, 10, 4) x, y, cos, sin in each ego frame for MapIndex rows (n, m); -1 rows are zero."""
+    used = segments >= 0
+    rows = np.where(used, segments, 0)
+    points = index.points[rows] - poses[:, None, None, :2]
+    c, s = np.cos(poses[:, 2])[:, None, None], np.sin(poses[:, 2])[:, None, None]
+    rel = index.heading[rows] - poses[:, None, None, 2]
+    out = np.stack([points[..., 0]*c + points[..., 1]*s, -points[..., 0]*s + points[..., 1]*c,
+                    np.cos(rel), np.sin(rel)], -1).astype(np.float32)
+    return np.where(used[..., None, None], out, np.float32(0))

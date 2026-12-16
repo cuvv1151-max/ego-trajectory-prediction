@@ -1,13 +1,14 @@
 """Navigation routes for the development clips of one city (docs/v2_dev.md).
 
-    python -m experiments.v2_routes MAP CITY SOURCE [SOURCE ...]
+    python -m experiments.v2_routes MAP SET SOURCE [SOURCE ...]
 
-SOURCE is a nuPlan zip archive or a folder of .db logs that holds the development drives of
-CITY. Only the development drives' logs are opened. For each clip, the route is the sequence of
+SET is a development set (boston, singapore) or a Boston training part (train0 to train3), see
+experiments/v2_data.py. SOURCE is a nuPlan zip archive or a folder of .db logs that holds the
+drives of SET. Only those drives' logs are opened. For each clip, the route is the sequence of
 roadblocks the logged drive passes through over the 200 m after the clip's first planning tick
 (src/datasets/route.py). The drive's pose at that tick must equal the clip's cached pose.
 
-Writes artifacts/v2/routes_{city}.npz and results/v2_routes_{city}.json.
+Writes artifacts/v2/routes_{SET}.npz and results/v2_routes_{SET}.json.
 """
 from contextlib import closing
 import json
@@ -19,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from experiments.prepare_boston import parent
-from experiments.round65_calibrate import data
+from experiments.v2_data import city, load, routes_path
 from experiments.round7_mpc import check_map
 from experiments.singapore_prepare import POSES
 from src.datasets.route import DISTANCE, read_groups, route_ahead
@@ -45,7 +46,7 @@ def logs(sources, drives):
                     found.append((parent(name), name, lambda a=archive, n=name: a.read(n)))
     missing = drives - {d for d, _, _ in found}
     if missing:
-        raise SystemExit(f"{len(missing)} development drives are not in the sources, e.g. {sorted(missing)[:3]}")
+        raise SystemExit(f"{len(missing)} drives of the set are not in the sources, e.g. {sorted(missing)[:3]}")
     return found
 
 
@@ -72,10 +73,10 @@ def summary(values):
                 p50=float(np.percentile(values, 50)), p90=float(np.percentile(values, 90)))
 
 
-def main(map_path, city, *sources):
+def main(map_path, name, *sources):
     map_path = Path(map_path)
-    check_map(map_path, city)
-    d = data(city)
+    check_map(map_path, city(name))
+    d = load(name)
     layers = read_map(map_path)
     groups = read_groups(map_path)
     index = MapIndex.build(layers[0], groups)
@@ -102,13 +103,12 @@ def main(map_path, city, *sources):
     lengths = np.array([len(r) for r in routes])
     moved = np.linalg.norm(d["poses"][:, -1, :2] - d["poses"][:, 4, :2], axis=1)
     held = moved < .5
-    folder = REPO/"artifacts"/"v2"
-    folder.mkdir(parents=True, exist_ok=True)
+    routes_path(name).parent.mkdir(parents=True, exist_ok=True)
     flat = np.array([g for r in routes for g in r], np.int64)
-    np.savez(folder/f"routes_{city}.npz", T=d["T"], roadblocks=flat, offsets=np.r_[0, lengths.cumsum()],
+    np.savez(routes_path(name), T=d["T"], roadblocks=flat, offsets=np.r_[0, lengths.cumsum()],
              covered=covered)
     record = dict(
-        city=city, clips=int(len(routes)), drives=len(drives), distance_m=DISTANCE,
+        set=name, clips=int(len(routes)), drives=len(drives), distance_m=DISTANCE,
         share_without_route=float((lengths == 0).mean()),
         share_logged_to_full_distance=float((covered >= DISTANCE - 1).mean()),
         roadblocks=summary(lengths),
@@ -118,7 +118,7 @@ def main(map_path, city, *sources):
                         logged_m=summary(covered[held]) if held.any() else None),
         moving_clips=dict(count=int((~held).sum()), roadblocks=summary(lengths[~held]),
                           logged_m=summary(covered[~held])))
-    out = REPO/"results"/f"v2_routes_{city}.json"
+    out = REPO/"results"/f"v2_routes_{name}.json"
     out.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(record, indent=2))
     print("wrote", out.relative_to(REPO))

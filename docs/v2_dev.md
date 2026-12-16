@@ -99,3 +99,43 @@ One test checks the leak directly: a drive that holds for 120 poses and then tur
 python -m experiments.v2_routes "$BOS" boston "$ZIP"
 python -m experiments.v2_routes "$SGP" singapore "$SGZ"
 ~~~
+
+**Result.** Every clip's pose at its first planning tick matched its drive's log.
+
+| | Boston development | Singapore development |
+|---|---:|---:|
+| Clips / drives | 1,683 / 30 | 8,075 / 100 |
+| Clips without a route (first pose on no lane) | 0.24% | 0% |
+| Clips whose 200 m came entirely from the log | 65.3% | 70.6% |
+| Roadblocks per route: held / moving clips, mean (median) | 9.20 (9) / 9.68 (10) | 9.95 (9) / 10.48 (10) |
+| Logged metres, 10th percentile: held / moving clips | 21 / 103 | 68 / 129 |
+
+Held clips moved less than 0.5 m in 6 s: 362 in Boston and 1,239 in Singapore. Their routes reach about as many roadblocks ahead as those of moving clips, so the leak this design guards against is closed: a route that stops at the current roadblock whenever the vehicle holds.
+
+A weaker difference remains. Held clips sit near the end of a log more often, so more of their route comes from the straightest-successor extension. Tokens see only the 60 m around the ego, so this matters only when the logged part is shorter than 60 m. P1 reports how often that happens for held and moving samples, and compares the two variants' false departures on those samples. Results: `results/v2_routes_{boston,singapore}.json`.
+
+## P1 · Imitation baseline
+
+### Samples
+
+**Built.**
+- **`src/datasets/v2_samples.py`** turns a replay cache into open-loop samples. A sample is the scene at one planning tick of a clip, as the logged drive saw it, and its target is the logged ego positions over the next 3 s in the ego frame (v1's `logged_xy`). The context is the one `run_v2` would build at that tick if the ego had followed its log. Ticks 0, 5, …, 30 have a full 3 s of future inside the clip, so each clip gives 7 samples. Lanes are stored as segment rows plus the ego pose and rebuilt by `lane_points`, which keeps the files small.
+- **`experiments/v2_data.py`** lists what development may read: the two development sets and the Boston training parts `train0` to `train3`, 120 drives. No test or holdout set is reachable from it. `experiments/v2_routes.py` now takes any of these sets.
+- **`experiments/v2_cache.py`** writes the samples, the city's lane segment table and a summary.
+
+**Data-free tests** (`tests/test_v2_samples.py`):
+- the frames match the runner at every tick;
+- the tick-0 context equals the runner's;
+- later frames are hidden;
+- logged speed;
+- targets of a straight drive;
+- lanes rebuilt from segment rows equal `map_tokens` output.
+
+~~~bash
+for part in train0 train1 train2 train3; do python -m experiments.v2_routes "$BOS" $part "$ZIP"; done
+for s in boston train0 train1 train2 train3; do python -m experiments.v2_cache "$BOS" $s; done
+python -m experiments.v2_cache "$SGP" singapore
+~~~
+
+**Training pool for P1.** The four Boston training parts give about 6,700 clips, or 47,000 samples. That is small for a Transformer. If the model overfits, the pool grows with the Boston drives not yet cached and with Pittsburgh, as the plan says.
+
