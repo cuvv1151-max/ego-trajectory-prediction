@@ -1,0 +1,29 @@
+{
+  "city": "boston",
+  "clips": 1683,
+  "planning_ticks": 12,
+  "segments_in_map": 5622,
+  "signal_reports": 98966,
+  "vehicles_within_60m": {
+    "p50": 18.0,
+    "p90": 32.0,
+    "p99": 47.0,
+    "max": 71,
+    "share_above_32": 0.09016636957813429,
+    "share_above_48": 0.008268964151317093,
+    "share_above_64": 0.0007922360863537334
+  },
+  "segments_within_60m": {
+    "p50": 59.0,
+    "p90": 87.0,
+    "p99": 117.0,
+    "max": 130,
+    "share_above_64": 0.41889483065953653,
+    "share_above_96": 0.05218855218855219,
+    "share_above_128": 0.00024757377698554167,
+    "share_above_160": 0.0
+  },
+  "share_with_red_or_green_connector": 0.498167954050307,
+  "ms_per_clip_vehicle_tokens": 0.565,
+  "ms_per_clip_lane_tokens": 0.105
+}

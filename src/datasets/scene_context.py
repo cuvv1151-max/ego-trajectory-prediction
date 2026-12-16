@@ -153,7 +153,7 @@ class MapTokens:
     keys: np.ndarray
 
 
-def map_tokens(context, index, lights=None, routes=None, m=96, radius=60.):
+def map_tokens(context, index, lights=None, routes=None, m=176, radius=60.):
     """The m lane segments nearest to the ego, among those with a point within radius metres.
 
     routes, if given, holds one sequence of roadblock ids per clip (src.datasets.route); a

@@ -1,0 +1,29 @@
+{
+  "city": "singapore",
+  "clips": 8075,
+  "planning_ticks": 12,
+  "segments_in_map": 4526,
+  "signal_reports": 267640,
+  "vehicles_within_60m": {
+    "p50": 2.0,
+    "p90": 10.0,
+    "p99": 31.0,
+    "max": 73,
+    "share_above_32": 0.008864809081527349,
+    "share_above_48": 0.001434468524251806,
+    "share_above_64": 0.000196078431372549
+  },
+  "segments_within_60m": {
+    "p50": 63.0,
+    "p90": 117.0,
+    "p99": 161.0,
+    "max": 169,
+    "share_above_64": 0.473890608875129,
+    "share_above_96": 0.16732714138286894,
+    "share_above_128": 0.05724458204334365,
+    "share_above_160": 0.0104437564499484
+  },
+  "share_with_red_or_green_connector": 0.3670485036119711,
+  "ms_per_clip_vehicle_tokens": 0.329,
+  "ms_per_clip_lane_tokens": 0.283
+}

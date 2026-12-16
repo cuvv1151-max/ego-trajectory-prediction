@@ -52,6 +52,21 @@ python -m experiments.v2_context_check "$BOS" boston
 python -m experiments.v2_context_check "$SGP" singapore
 ~~~
 
+**Result.** Counts are taken over all 12 planning ticks of every development clip, with the pursuit tracker. The traffic light cache joined both development sets.
+
+| | Boston (1,683 clips) | Singapore (8,075 clips) |
+|---|---:|---:|
+| Vehicles within 60 m: median / 99th percentile / max | 18 / 47 / 71 | 2 / 31 / 73 |
+| Ticks with more than 48 vehicles | 0.83% | 0.14% |
+| Lane segments within 60 m: median / 99th percentile / max | 59 / 117 / 130 | 63 / 161 / 169 |
+| Ticks with more than 128 / 160 segments | 0.02% / 0% | 5.7% / 1.04% |
+| Ticks with a red or green connector among the 96 nearest segments | 49.8% | 36.7% |
+| Token time per clip and tick: vehicles / lanes | 0.57 / 0.11 ms | 0.33 / 0.28 ms |
+
+**Lane slots: 176.** In Singapore, 160 slots cover 98.96% of ticks, just under the 99% the rule asks for. The next multiple of 16, 176, covers every tick seen. `map_tokens` now defaults to 176. Agent slots stay at 48: over all ticks, both cities stay within 1%.
+
+Building tokens for all 8,075 Singapore clips takes about 5 s per planning tick, or about a minute per replay. The vehicle builder is the slower one: it loops in Python and can be vectorised if replays need it. Results: `results/v2_context_check_{boston,singapore}.json`.
+
 **Caches.** The v1 replay caches already hold what the tokens need: ego poses, vehicle rows with heading and size, and traffic light reports. With the maps, tokens can be built on the fly from them. The zip archives are needed only to enlarge the training pool beyond the existing caches.
 
 ### Navigation
