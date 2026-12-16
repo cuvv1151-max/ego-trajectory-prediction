@@ -72,7 +72,7 @@ class Tokens(unittest.TestCase):
         def colour(context):
             tokens = map_tokens(context, index, lights, m=16)
             s = tokens.keys[0].tolist().index(-7)
-            return tokens.attributes[0, s, 1:].tolist()
+            return tokens.attributes[0, s, 1:3].tolist()
 
         self.assertEqual(colour(seen[0]), [1, 0])
         self.assertEqual(colour(seen[1]), [0, 1])

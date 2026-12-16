@@ -89,15 +89,17 @@ class MapIndex:
     """Lane centerlines cut into segments of at most 20 m, each resampled to 10 points.
 
     points: (S, 10, 2) map coordinates; heading: (S, 10) tangent direction;
-    key: (S,) lane fid, or minus the lane connector fid, as in read_map's lines.
+    key: (S,) lane fid, or minus the lane connector fid, as in read_map's lines;
+    group: (S,) roadblock id from src.datasets.route.read_groups, 0 if not given.
     """
     points: np.ndarray
     heading: np.ndarray
     key: np.ndarray
+    group: np.ndarray
     tree: cKDTree
 
     @classmethod
-    def build(cls, lines, length=SEGMENT_LENGTH, count=SEGMENT_POINTS):
+    def build(cls, lines, groups=None, length=SEGMENT_LENGTH, count=SEGMENT_POINTS):
         points, keys = [], []
         for key in sorted(lines):
             line = np.asarray(lines[key], float)
@@ -114,7 +116,8 @@ class MapIndex:
         points = np.asarray(points).reshape(-1, count, 2)
         step = np.gradient(points, axis=1)
         heading = np.arctan2(step[..., 1], step[..., 0])
-        return cls(points, heading, np.asarray(keys, np.int64), cKDTree(points.reshape(-1, 2)))
+        group = np.array([(groups or {}).get(k, 0) for k in keys], np.int64)
+        return cls(points, heading, np.asarray(keys, np.int64), group, cKDTree(points.reshape(-1, 2)))
 
 
 class Lights:
@@ -141,7 +144,7 @@ class Lights:
 @dataclass(frozen=True)
 class MapTokens:
     """lanes: (n, m, 10, 4) x, y, cos, sin of each segment point in the ego frame.
-    attributes: (n, m, 3) connector, red light, green light, for the current frame.
+    attributes: (n, m, 4) connector, red light and green light at the current frame, and on route.
     mask: (n, m) True where a segment slot is used. keys: (n, m) segment keys, 0 if unused.
     """
     lanes: np.ndarray
@@ -150,12 +153,17 @@ class MapTokens:
     keys: np.ndarray
 
 
-def map_tokens(context, index, lights=None, m=96, radius=60.):
-    """The m lane segments nearest to the ego, among those with a point within radius metres."""
+def map_tokens(context, index, lights=None, routes=None, m=96, radius=60.):
+    """The m lane segments nearest to the ego, among those with a point within radius metres.
+
+    routes, if given, holds one sequence of roadblock ids per clip (src.datasets.route); a
+    segment is on route when its roadblock is in its clip's sequence. Without routes the flag
+    stays 0, which is the route-free variant.
+    """
     n = len(context.state)
     count = index.points.shape[1]
     lanes = np.zeros((n, m, count, 4), np.float32)
-    attributes = np.zeros((n, m, 3), np.float32)
+    attributes = np.zeros((n, m, 4), np.float32)
     mask = np.zeros((n, m), bool)
     keys = np.zeros((n, m), np.int64)
     now = context.history[:, -1]
@@ -179,4 +187,6 @@ def map_tokens(context, index, lights=None, m=96, radius=60.):
                 colour = lights.at(i, context.current, int(-index.key[chosen[s]]))
                 if colour:
                     attributes[i, s, colour] = 1
+        if routes is not None and len(routes[i]):
+            attributes[i, :used, 3] = np.isin(index.group[chosen], np.asarray(routes[i]))
     return MapTokens(lanes, attributes, mask, keys)

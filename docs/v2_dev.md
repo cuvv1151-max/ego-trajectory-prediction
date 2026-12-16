@@ -54,4 +54,33 @@ python -m experiments.v2_context_check "$SGP" singapore
 
 **Caches.** The v1 replay caches already hold what the tokens need: ego poses, vehicle rows with heading and size, and traffic light reports. With the maps, tokens can be built on the fly from them. The zip archives are needed only to enlarge the training pool beyond the existing caches.
 
-**Open before P1: navigation.** nuPlan gives planners the route as navigation, but v1's planners never had one. If G gets a route, a C2 win would mix the model with the extra input. The proposal: give G a lane-level route derived from the logged drive, as nuPlan does; train a route-free variant alongside; and report both in development. Round 9 then states which one goes forward.
+### Navigation
+
+**Decision.** G is trained in two variants, with a route and without one, and development reports both. The registered round 9 plan names the variant that goes forward.
+
+**What the route is.** It follows the nuPlan convention: roadblocks, meaning lane groups and the lane group connectors between them, taken from the logged drive. Parallel lanes share a lane group, so the route says which road to take but not which lane. An earlier note here said lane-level; roadblock-level is what nuPlan uses, and it gives away less.
+
+**Why the whole drive.** The route starts at the clip's first planning tick and follows the logged drive for 200 m, past the end of the clip when the drive continues. A route cut at the end of the clip would hold only the current roadblock for a vehicle that keeps holding, and would reach the next roadblock for one that starts. The model could then read the start time from the route. That is the false departure problem of rounds 5 to 8 entering through the back door. Where the log ends before 200 m, the route continues along the lane graph by the straightest successor.
+
+**Built.**
+- **`src/datasets/route.py`** reads roadblock ids from the map and matches poses to lanes: the nearest centerline point within 5 m whose heading is within 60°. It then drops a branch matched only briefly at a fork, when the lane graph connects its neighbours directly. Each lane and roadblock counts once, in order of first appearance, because poses at the joint of two lanes can match either one.
+- **`map_tokens`** gains a fourth flag: on route. It marks every segment whose roadblock is in the clip's route. Without routes the flag stays 0, which gives the route-free variant.
+- **`experiments/v2_routes.py`** opens only the development drives' logs. It checks that each drive's pose at the clip's first planning tick equals the cached pose, then writes `artifacts/v2/routes_{city}.npz` and a summary.
+
+**Data-free tests** (`tests/test_route.py`, `tests/test_v2_routes.py`):
+- roadblock ids;
+- heading and reach in matching;
+- the fork rule;
+- a straight drive with a lane change;
+- a right turn;
+- a log that ends early;
+- reading logs from an archive, merging a drive's chunks and refusing missing drives.
+
+One test checks the leak directly: a drive that holds for 120 poses and then turns has the same route as the same turn without the hold.
+
+**Check on real data.** The summary compares routes of clips where the vehicle held (moved less than 0.5 m in 6 s) with clips where it moved. Routes from the whole drive should look alike in both groups.
+
+~~~bash
+python -m experiments.v2_routes "$BOS" boston "$ZIP"
+python -m experiments.v2_routes "$SGP" singapore "$SGZ"
+~~~
