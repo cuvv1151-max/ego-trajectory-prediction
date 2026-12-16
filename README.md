@@ -181,6 +181,8 @@ python evaluate.py --config configs/boston.yaml --map /path/to/us-ma-boston/9.12
 
 New work goes into new modules. Files fingerprinted by a lock stay as they are, and the tests fail if their code changes.
 
+The next step is laid out in the [v2 plan](docs/v2_plan.md): a generative planner tested against the confirmed system on sealed Las Vegas drives, drafted in [round 9](docs/round9_draft.md).
+
 ## Repository
 
 | Path | Contents |

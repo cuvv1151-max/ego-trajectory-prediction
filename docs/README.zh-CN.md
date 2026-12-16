@@ -182,6 +182,8 @@ python evaluate.py --config configs/boston.yaml --map "E:\nuplan\maps\us-ma-bost
 
 新工作写在新模块里。被锁文件记录哈希的文件保持不变，其中的代码一旦被修改，测试就会失败。
 
+下一步见 [v2 计划](v2_plan.md)：在密封的 Las Vegas drive 上，用生成式规划器挑战已确认的系统，方案草稿见[第 9 轮](round9_draft.md)。
+
 ## 仓库导航
 
 | 路径 | 内容 |
