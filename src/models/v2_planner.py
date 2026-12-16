@@ -72,6 +72,39 @@ def segment_table(path):
         return SimpleNamespace(points=z["points"], heading=z["heading"], sha256=str(z["sha256"]))
 
 
+def merge_tables(tables):
+    """One segment table for samples from several cities (P2). tables maps city to table.
+
+    Returns the merged table and the row offset of each city; a sample's segment rows are shifted
+    by its city's offset, so lane_points reads the same points as from the city's own table."""
+    offsets, at = {}, 0
+    for place, table in tables.items():
+        offsets[place] = at
+        at += len(table.points)
+    merged = SimpleNamespace(points=np.concatenate([t.points for t in tables.values()]),
+                             heading=np.concatenate([t.heading for t in tables.values()]),
+                             sha256={place: t.sha256 for place, t in tables.items()})
+    return merged, offsets
+
+
+def mirror(b, target, flip):
+    """Reflect the scenes of the rows where flip is True across the ego's heading (P2).
+
+    In the ego frame this negates y and the sine of every heading, for the ego history, vehicles,
+    lane points and the target plan. Flags, sizes, times and speed do not change. A right-hand
+    traffic scene becomes a left-hand one. Unused slots are zero and stay zero."""
+    sign = 1 - 2*flip.to(torch.float32)
+    out = dict(b)
+    for key in ("ego", "agents", "lanes"):
+        x = b[key]
+        factor = torch.ones(len(x), x.shape[-1], device=x.device)
+        factor[:, 1] = factor[:, 3] = sign.to(x.device)
+        out[key] = x*factor.reshape(len(x), *([1]*(x.dim() - 2)), x.shape[-1])
+    factor = torch.ones(len(target), 2, device=target.device)
+    factor[:, 1] = sign.to(target.device)
+    return out, target*factor[:, None]
+
+
 def used_slots(mask):
     """Slots up to the last one any row uses; at least one."""
     used = np.flatnonzero(mask.any(0))

@@ -2,7 +2,8 @@
 
     python -m experiments.v2_cache MAP SET
 
-SET is boston or singapore (development) or train0 to train3 (Boston training parts). Needs the
+SET is boston or singapore (development), train0 to train3 (Boston training parts) or pit0 to
+pit3 (Pittsburgh training parts). Needs the
 set's replay cache, traffic light cache and routes (experiments/v2_routes.py). Writes
 artifacts/v2/samples_{SET}.npz, the city's lane segment table artifacts/v2/segments_{city}.npz,
 and results/v2_cache_{SET}.json.
@@ -14,8 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.round7_mpc import check_map
-from experiments.v2_data import FOLDER, REPO, city, load, read_routes, signals
+from experiments.v2_data import FOLDER, REPO, check_map, city, load, read_routes, signals
 from src.datasets.route import read_groups
 from src.datasets.scene_context import Lights, MapIndex
 from src.datasets.v2_samples import TICKS, build

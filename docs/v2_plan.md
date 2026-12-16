@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Experiment guide](experiments.md) · [Round 9 draft](round9_draft.md)
 
-**Status.** Working plan, not started. v1.0 is frozen. This page sets the direction and the module layout. It is not a pre-registration: the round 9 decision rules become binding only through `docs/round9_plan.md` and its lock.
+**Status.** In progress: P0 and P1 are done and P2 is under way ([development log](v2_dev.md)). v1.0 is frozen. This page sets the direction and the module layout. It is not a pre-registration: the round 9 decision rules become binding only through `docs/round9_plan.md` and its lock.
 
 ## The question
 

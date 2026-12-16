@@ -294,3 +294,70 @@ Development numbers on drives reused since round 7: they steer P2 and decide not
 - **More training data.** Pittsburgh (right-hand traffic) joins the training pool if P2 is data-limited.
 - **The selection rule stands.** It is written in the plan: lowest mean error among candidates within R1's margins in both cities (overlap estimate at most +0.5 pp, upper bound of hold departures at most +1.5 pp). P1 route with H2 would fail it in Singapore, with an upper bound of +2.37 pp on hold departures.
 
+## P2 · Data, then a diffusion head
+
+### Plan
+
+Written before any Pittsburgh log is opened for v2 and before any P2 model is trained or replayed. P1 left two problems: the planner almost never starts from rest, and it transfers badly to Singapore's left-hand traffic. P2 takes the cheaper one first. P2a changes only the training data, with the P1 head. P2b trains a diffusion head on the data P2a chose.
+
+**Training pool.**
+- **Boston.** train0 to train2 train, and train3 chooses the epoch, as in P1.
+- **Pittsburgh.** The 112 drives v1 trained on in Pittsburgh (`artifacts/joint/split.json`, checked against `artifacts/pittsburgh_split.json`). v1 never evaluated on them, and v2 never evaluates in Pittsburgh. They are ordered by the SHA-256 of `v2-pittsburgh:` plus the drive name and cut into pit0 to pit3, 28 drives each. pit0 to pit2 train; pit3 joins train3 to choose the epoch. Clips are cut as for the Boston parts (`experiments/v2_pittsburgh.py`).
+- **Mirroring.** Each time a training sample is drawn, it is reflected across the ego's heading with probability 0.5. In the ego frame, y and the sine of every heading change sign, for the ego history, vehicles, lane points and the target. Flags, sizes and speed stay. A right-hand traffic scene becomes a left-hand one: `tests/test_v2_p2.py` checks that a mirrored batch equals the tokens built from a reflected world. Validation samples are never mirrored.
+
+**P2a: data recipes.** The P1 regression head, route variant, with the P1 configuration unchanged and seeds 17, 37 and 73.
+
+| Recipe | Training parts | Mirrored | Epoch chosen on |
+|---|---|---|---|
+| A0 | train0 to train2 (the P1 route models) | no | train3 |
+| A1 | train0 to train2 | yes | train3 |
+| A2 | train0 to train2, pit0 to pit2 | no | train3, pit3 |
+| A3 | train0 to train2, pit0 to pit2 | yes | train3, pit3 |
+
+Every recipe is replayed with H2 on both development sets.
+
+*Rule.* The recipe with the lowest replay mean error, averaged over Boston and Singapore, goes to P2b. Each city's error is the mean over clips, then over seeds. A simpler recipe within 0.01 m of the lowest goes instead: the first recipe, in the order A0, A1, A2, A3, within that margin. `experiments/v2_p2_dev.py choose-data` applies the rule and writes `results/v2_p2a_choice.json`. Diffusion training refuses to start without that file.
+
+**P2b: diffusion head** (`src/models/v2_diffusion.py`).
+- **Model.** The P1 scene encoder, then a denoiser of two blocks over the six plan points. In each block the points attend to one another and to every scene token, conditioned on the noise level and the ego token through adaptive layer norm. The denoiser predicts the clean plan, normalised per point and axis by the training targets. The model has 1.2 M parameters, against 0.5 M for P1.
+- **Training.** A cosine noise schedule over a continuous level, levels drawn uniformly, and the squared error of the predicted clean plan as the loss. 60 epochs with P1's optimiser and cosine learning rate, and patience 10. The epoch is chosen by denoising loss on the validation parts, with noise levels and noise drawn once and reused at every epoch. Both variants, route and route-free, train on the P2a recipe with seeds 17, 37 and 73.
+- **Planning.** Sampling is deterministic DDIM in 10 steps. Each clip's starting noise at each tick comes from a generator keyed by (model seed, clip, tick), so a replay repeats exactly. One model plans in two ways:
+  - **D1:** one sample.
+  - **D16:** sixteen samples, and the plan is their medoid, the sample with the smallest summed distance to the others. It stands in for the most common mode: if most samples wait, the plan waits. D1's sample is the first of D16's sixteen.
+
+That gives four candidates: D1 and D16, each with the route and the route-free model. Every candidate is replayed with H2 on both development sets. The report compares each candidate with R1 (round 8 replays) on the round 8 rows and with the regression model of the P2a recipe. It also compares route against route-free and D16 against D1.
+
+**Selection of G (the P2 gate).** A candidate qualifies if, against R1 with H2 and pooled over seeds, it meets all three margins in both cities:
+- box overlap: estimate at most +0.5 pp;
+- map departure: estimate at most +0.5 pp;
+- 2 m crossings on holds: upper 95% bound at most +1.5 pp.
+
+These are the C2 guardrails proposed in the [round 9 draft](round9_draft.md), without first contact, which is still open there. The P1 report named only the overlap and hold margins. Map departure is added now, before any P2 result exists, because round 9 will judge it.
+
+Among qualifying candidates, the one with the lowest mean error averaged over the two cities is G. `experiments/v2_p2_dev.py choose` applies the rule and writes `results/v2_p2_selection.json`. If no candidate qualifies, P2 selects no G. The next step (guidance during sampling, a token head, or P4's hard samples) then gets its own rule, written before it runs. Near-rest starts are reported for every candidate but do not gate, as in the round 9 draft.
+
+**What P2 cannot show.** The development drives have been reused since round 7, so every P2 number is optimistic and only steers. Pittsburgh supplies training data only.
+
+### Running P2
+
+`experiments/v2_p2_dev.py data` builds the four Pittsburgh parts, their routes and their samples on the local machine. It reads the Pittsburgh archive and takes hours. `experiments/v2_p2_train.py check` trains each head for one short epoch on the training server and writes nothing. The diffusion head draws sixteen samples per clip for D16, which takes about three times the regression head's model time; a Singapore D16 replay should take about 15 minutes, against 8 for P1.
+
+~~~bash
+# local: Pittsburgh parts, routes and samples (PIZ and PIT as in docs/reproduce.md)
+python -m experiments.v2_p2_dev data "$PIZ" "$PIT" 2
+# training server: copy samples_pit{0..3}.npz and segments_pittsburgh.npz next to P1's files
+python -m experiments.v2_p2_train check
+for m in A1 A2 A3; do for s in 17 37 73; do python -m experiments.v2_p2_train $m $s; done; done
+# local: P2a replays, reports and the data choice
+python -m experiments.v2_p2_dev dev "$BOS" boston data 4 && python -m experiments.v2_p2_dev dev "$SGP" singapore data 4
+python -m experiments.v2_p2_dev report boston data && python -m experiments.v2_p2_dev report singapore data
+python -m experiments.v2_p2_dev choose-data
+# training server, with results/v2_p2a_choice.json
+for m in D_route D_free; do for s in 17 37 73; do python -m experiments.v2_p2_train $m $s; done; done
+# local: P2b replays, reports and the choice of G; open loop as a diagnostic
+python -m experiments.v2_p2_dev dev "$BOS" boston heads 4 && python -m experiments.v2_p2_dev dev "$SGP" singapore heads 4
+python -m experiments.v2_p2_dev report boston heads && python -m experiments.v2_p2_dev report singapore heads
+python -m experiments.v2_p2_dev choose
+python -m experiments.v2_p2_dev open boston && python -m experiments.v2_p2_dev open singapore
+~~~
+

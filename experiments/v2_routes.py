@@ -2,8 +2,8 @@
 
     python -m experiments.v2_routes MAP SET SOURCE [SOURCE ...]
 
-SET is a development set (boston, singapore) or a Boston training part (train0 to train3), see
-experiments/v2_data.py. SOURCE is a nuPlan zip archive or a folder of .db logs that holds the
+SET is a development set (boston, singapore), a Boston training part (train0 to train3) or a
+Pittsburgh training part (pit0 to pit3), see experiments/v2_data.py. SOURCE is a nuPlan zip archive or a folder of .db logs that holds the
 drives of SET. Only those drives' logs are opened. For each clip, the route is the sequence of
 roadblocks the logged drive passes through over the 200 m after the clip's first planning tick
 (src/datasets/route.py). The drive's pose at that tick must equal the clip's cached pose.
@@ -20,8 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from experiments.prepare_boston import parent
-from experiments.v2_data import city, load, routes_path
-from experiments.round7_mpc import check_map
+from experiments.v2_data import check_map, city, load, routes_path
 from experiments.singapore_prepare import POSES
 from src.datasets.route import DISTANCE, read_groups, route_ahead
 from src.datasets.scene_context import MapIndex
