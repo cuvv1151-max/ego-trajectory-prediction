@@ -363,7 +363,7 @@ python -m experiments.v2_p2_dev open boston && python -m experiments.v2_p2_dev o
 
 ### Pittsburgh parts
 
-Built by `experiments/v2_p2_dev.py data` in about 20 minutes, two parts at a time. Records: `results/v2_pittsburgh_pit{0..3}.json`, `results/v2_routes_pit{0..3}.json` and `results/v2_cache_pit{0..3}.json`.
+Built by `experiments/v2_p2_dev.py data`, two parts at a time. Records: `results/v2_pittsburgh_pit{0..3}.json`, `results/v2_routes_pit{0..3}.json` and `results/v2_cache_pit{0..3}.json`.
 
 | Part | Databases | Clips | Samples | Vehicles per sample | Final under 0.5 m | Route logged to 200 m |
 |---|---:|---:|---:|---:|---:|---:|
@@ -374,5 +374,5 @@ Built by `experiments/v2_p2_dev.py data` in about 20 minutes, two parts at a tim
 | Boston train0 to train3 | | 1,820 to 1,920 | 12,740 to 13,440 | 18.8 to 19.2 | 23.6% to 25.8% | 63.5% to 67.0% |
 
 - **Size.** Pittsburgh drives give about 95 clips each, against about 62 for Boston's, so recipes A2 and A3 train on 96,383 samples, 2.5 times P1's 38,472. They choose the epoch on 30,135 samples (train3 and pit3).
-- **Scenes.** Pittsburgh scenes have fewer vehicles than Boston's (about 12 against 19), and about as many held samples. Every clip has a route. Most traffic light rows are red (77%), as in Boston.
+- **Scenes.** Pittsburgh scenes have fewer vehicles than Boston's (about 12 against 19), and about as many held samples. Every clip has a route. Most traffic light rows are red (77%).
 
