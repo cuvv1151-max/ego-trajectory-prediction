@@ -538,3 +538,28 @@ Development numbers. Results: `results/v2_p2d_closed_{boston,singapore}.csv` and
 
 **What G means for round 9.** C2's primary outcome is the mean error on Las Vegas, which drives on the right as Boston does. On development G is 0.28 m below R1 in Boston and 0.13 m above in Singapore. These numbers are optimistic twice over: the development drives have been reused since round 7, and G was chosen among nine candidates (four in P2b, three in P2c, two in P2d). G is not a learned planner alone: its start decisions come from v1, and round 9 must name it so.
 
+## After P2
+
+### G frozen
+
+`experiments/v2_freeze.py freeze` writes `results/v2_g_freeze.json`. It records:
+- G's definition, read from the code that runs it;
+- the SHA-256 of its three diffusion models;
+- the hash of the round 8 lock, after checking every file that lock hashed, R0's planner among them;
+- the hashes of the P2 records that chose G;
+- a fingerprint of every repository source G runs on, the route extraction included.
+
+`tests/test_v2_freeze.py` fails if any of those sources or records changes afterwards, so P3, P5 and round 9 go into new modules. `experiments/v2_freeze.py check` recomputes everything, models included.
+
+### P5 plan: the latency budget
+
+Written before any timing. The v2 plan's P5 gate reads: G's planning time per tick must not exceed R1's in the same harness on two CPU threads; measure the budget first, then fix it here. The harness and the statistic are fixed now, before any measurement.
+- **Harness.** `experiments/v2_latency.py` replays 100 Boston development clips, a fixed random choice plus three more to warm up, one clip at a time. Each runs closed loop with H2 on two threads, once with R0's planner and once with G (seed 17). Every planning call is timed; the executor is not. G's time is also split into R0's planner, the tokens and the diffusion model.
+- **Budget.** R1's median planning time per call in that harness. G meets P5 if its median is at most the budget. The 99th percentiles are reported with it.
+- **After the measurement.** The first measurement fixes the budget. Work to meet it, with fewer samples, fewer steps or a distilled model, produces new planners in new modules. Each is timed in the same harness, and it replaces G only through a new selection under the P2 rule. As the plan says, if no planner meets the budget, G goes to round 9 with its measured cost reported.
+
+~~~bash
+python -m experiments.v2_freeze freeze
+python -m experiments.v2_latency "$BOS" boston
+~~~
+
