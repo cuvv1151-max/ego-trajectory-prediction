@@ -1,0 +1,52 @@
+{
+  "rule": "docs/v2_dev.md, P2d: against R1 with H2, pooled over seeds, in both cities: overlap estimate <= +0.5 pp, map departure estimate <= +0.5 pp, upper bound of 2 m crossings on holds <= +1.5 pp; among those, the lowest mean error averaged over the two cities",
+  "recipe": "A3",
+  "candidates": {
+    "D_route HG": {
+      "checks": {
+        "boston": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": true
+        },
+        "singapore": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": false
+        }
+      },
+      "mean_error": {
+        "boston": 1.516247,
+        "singapore": 1.754516
+      },
+      "two_city_mean": 1.6353814999999998
+    },
+    "D_route HS": {
+      "checks": {
+        "boston": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": true
+        },
+        "singapore": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": true
+        }
+      },
+      "mean_error": {
+        "boston": 1.5121,
+        "singapore": 1.757903
+      },
+      "two_city_mean": 1.6350015
+    }
+  },
+  "qualifying": [
+    "D_route HS"
+  ],
+  "chosen": "D_route HS",
+  "hybrids": {
+    "HG": "gate",
+    "HS": "switch"
+  }
+}

@@ -510,3 +510,31 @@ python -m experiments.v2_p2_dev report boston hybrid && python -m experiments.v2
 python -m experiments.v2_p2_dev choose-hybrid
 ~~~
 
+### P2d results
+
+Development numbers. Results: `results/v2_p2d_closed_{boston,singapore}.csv` and `results/v2_p2d_selection.json`.
+
+**Closed loop with H2.** Each cell gives the candidate's value and, in brackets, the difference from R1 (upper 95% bound for holds).
+
+| Candidate | Boston mean error | Boston overlap | Boston off map | Boston 2 m on holds | Boston near-rest starts |
+|---|---|---|---|---|---|
+| R1 | 1.789 m | 3.58% | 3.37% | 0.93% | 42.9% |
+| D_route HG | 1.516 (−0.273) | +0.48 pp | −1.94 pp | 1.21% (≤ +1.00 pp) | 37.3% |
+| D_route HS | **1.512 (−0.277)** | +0.06 pp | −2.02 pp | 0.93% (≤ +0.00 pp) | 42.5% |
+
+| Candidate | Singapore mean error | Singapore overlap | Singapore off map | Singapore 2 m on holds | Singapore near-rest starts |
+|---|---|---|---|---|---|
+| R1 | 1.624 m | 1.64% | 4.56% | 1.53% | 11.1% |
+| D_route HG | 1.755 (+0.130) | −0.07 pp | −1.67 pp | 2.67% (≤ +1.80 pp) | 17.5% |
+| D_route HS | 1.758 (+0.134) | −0.14 pp | −1.68 pp | 1.50% (≤ +0.00 pp) | 11.4% |
+
+**Selection.** D_route HS meets every margin in both cities. D_route HG fails the hold margin in Singapore. **G is D_route HS**: the diffusion planner on recipe A3 with the route, planning with the medoid of sixteen samples at 2/3 m/s or faster, and R0's planner below that speed, with H2. Its mean error averaged over the two cities is 1.635 m, against 1.707 m for R1.
+
+**What this says.**
+1. **Below 2/3 m/s, G behaves as R1.** Hold crossings are identical on every Boston drive and 1.50% against 1.53% in Singapore. Near-rest starts reach 2 m in 42.5% against 42.9%, and 11.4% against 11.1%.
+2. **Above it, the diffusion planner drives, with mixed results.** It leaves the map 2.0 pp less than R1 in Boston (−2.74 to −1.35) and 1.7 pp less in Singapore (−2.16 to −1.18). Mean error is 0.277 m lower in Boston (−0.366 to −0.193) but 0.134 m higher in Singapore (+0.095 to +0.172). Jerk is higher in both cities: +0.24 in Boston and +0.36 in Singapore.
+3. **Letting the diffusion samples drive when v1 waits costs holds.** HG against HS: Singapore hold crossings +1.17 pp (+0.55 to +1.82) and Boston overlap +0.42 pp (+0.11 to +0.73). A sample counts as waiting if it covers under 2 m in 3 s, so it may still creep. Re-planned every 0.5 s, such creeps can probably add up to a departure; the replays do not record it directly. The same mechanism may explain part of the hold crossings in P2b and P2c.
+4. **The cost of planning.** In the Singapore replays with four jobs in parallel, G's diffusion model took 1,152 to 1,895 s per replay against 47 to 82 s for R0's planner, about 25 to 40 times as much. P5's latency gate is far away.
+
+**What G means for round 9.** C2's primary outcome is the mean error on Las Vegas, which drives on the right as Boston does. On development G is 0.28 m below R1 in Boston and 0.13 m above in Singapore. These numbers are optimistic twice over: the development drives have been reused since round 7, and G was chosen among nine candidates (four in P2b, three in P2c, two in P2d). G is not a learned planner alone: its start decisions come from v1, and round 9 must name it so.
+
