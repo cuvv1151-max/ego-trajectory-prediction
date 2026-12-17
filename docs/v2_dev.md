@@ -441,3 +441,24 @@ Development numbers. Results: `results/v2_p2_train_D_{route,free}_{17,37,73}.jso
 4. **It is less accurate and less smooth than regression on the same data.** D16 with the route against A3: mean error +0.053 m in Boston (+0.005 to +0.097) and +0.117 m in Singapore, jerk +0.30 and +0.36, progress −0.60 and −0.48 m.
 5. **Navigation helps the diffusion head as it helped regression.** Route against route-free with D16: mean error −0.096 m in Boston and −0.108 m in Singapore, Singapore map departures −0.92 pp, hold crossings within 0.8 pp.
 
+### P2c plan: a go threshold
+
+Written after the P2b results and before any P2c replay. P2b selected no G: every diffusion candidate failed the hold margin in both cities, while all met the overlap and map departure margins. D16 against D1 showed that how a plan is taken from the samples sets the balance between starting and holding. P2c makes that balance an explicit threshold. It trains nothing and reuses the three D_route models.
+
+**Rule.** At every planning tick the planner draws the same sixteen samples as D16, from the same noise keys.
+- A sample *goes* if its 3 s end point lies at least 2 m from the ego: the distance that counts as a departure from a hold.
+- **Below 2/3 m/s**, where keeping the current speed would not carry the ego 2 m in 3 s, the planner goes only if at least a share τ of the samples go. It then plans with the medoid of the going samples, and otherwise with the medoid of the others.
+- **At 2/3 m/s or faster** it plans with the medoid of all sixteen, as D16 does. There the decision is not whether to start, and a few stopping samples should not force a stop.
+
+**Candidates.** τ = 0.5, 0.75 and 0.9 (T50, T75 and T90) with the D_route models of seeds 17, 37 and 73, replayed with H2 on both development sets. The values are fixed here, not tuned: 0.5 is a majority, close to D16, and 0.9 asks for nearly all samples. The report compares each candidate with R1, with D_route D16 and with the regression model on A3, and the thresholds with one another.
+
+**Selection.** The P2 rule, unchanged. A candidate qualifies if, against R1 with H2 and pooled over seeds, in both cities, the overlap estimate is at most +0.5 pp, the map departure estimate at most +0.5 pp, and the upper 95% bound of 2 m crossings on holds at most +1.5 pp. Among qualifying candidates, the lowest mean error averaged over the two cities is G. `experiments/v2_p2_dev.py choose-gate` applies the rule and writes `results/v2_p2c_selection.json`. If none qualifies, P2 again selects no G, and the three thresholds show how far the trade between starts and holds reaches.
+
+**What P2c cannot show.** The three thresholds are fixed in advance, but taking the best of three on the development drives adds a little to the optimism already noted for P2.
+
+~~~bash
+python -m experiments.v2_p2_dev dev "$BOS" boston gate 4 && python -m experiments.v2_p2_dev dev "$SGP" singapore gate 4
+python -m experiments.v2_p2_dev report boston gate && python -m experiments.v2_p2_dev report singapore gate
+python -m experiments.v2_p2_dev choose-gate
+~~~
+

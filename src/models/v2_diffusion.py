@@ -166,6 +166,31 @@ def medoid(plans):
     return plans[torch.arange(len(plans), device=plans.device), gaps.sum(2).argmin(1)]
 
 
+def medoid_within(plans, members):
+    """Per scene, the medoid of the samples marked in members (n, k), which must not be empty."""
+    gaps = torch.linalg.norm(plans[:, :, None] - plans[:, None], dim=-1).mean(-1)
+    sums = (gaps*members[:, None, :]).sum(2).masked_fill(~members, float("inf"))
+    return plans[torch.arange(len(plans), device=plans.device), sums.argmin(1)]
+
+
+def gated(plans, speed, threshold, slow=2/3, reach=2., chunk=4096):
+    """One plan per scene with a go threshold (docs/v2_dev.md, P2c); plans (n, k, 6, 2), speed (n,).
+
+    A sample goes if its last point is at least reach metres away. Below speed slow, the scene goes
+    only if at least a share threshold of its samples go, and plans with the medoid of the going
+    samples, or else of the others. At slow or faster it plans with the medoid of all samples."""
+    out = []
+    for i in range(0, len(plans), chunk):
+        many = torch.from_numpy(plans[i:i + chunk])
+        go = torch.linalg.norm(many[:, :, -1], dim=-1) >= reach
+        decide = torch.from_numpy(np.asarray(speed[i:i + chunk]) < slow)
+        going = go.float().mean(1) >= threshold
+        members = torch.where(going[:, None], go, ~go)
+        members = torch.where(decide[:, None], members, torch.ones_like(go))
+        out.append(medoid_within(many, members).numpy())
+    return np.concatenate(out)
+
+
 def sample_rows(model, samples, table, route, keys, count, size=512):
     """Every sample's plans (n, count, 6, 2) in metres; keys holds one tuple per sample row."""
     model.eval()

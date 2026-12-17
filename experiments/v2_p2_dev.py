@@ -6,6 +6,7 @@
     python -m experiments.v2_p2_dev report SET STAGE
     python -m experiments.v2_p2_dev choose-data
     python -m experiments.v2_p2_dev choose
+    python -m experiments.v2_p2_dev choose-gate
 
 data: builds the Pittsburgh training parts pit0 to pit3 from ARCHIVE (experiments/v2_pittsburgh.py),
 their routes (experiments/v2_routes.py) and samples (experiments/v2_cache.py) with the Pittsburgh
@@ -16,14 +17,19 @@ development SET (boston or singapore). Diagnostic only; nothing is chosen from i
 
 dev: closed-loop replays with the hold-rule MPC H2 on a development SET. STAGE data replays the
 regression models A1 to A3 (A0's replays are P1's); STAGE heads replays D_route and D_free, each
-planning with one sample (D1) and with the medoid of sixteen (D16). Replays are never overwritten.
+planning with one sample (D1) and with the medoid of sixteen (D16); STAGE gate (P2c) replays the
+D_route models with go thresholds of 0.5, 0.75 and 0.9 (T50, T75, T90). Replays are never
+overwritten.
 
-report: the round 8 rows against R1, and against the recipe A0 (STAGE data) or against the
-regression model of the chosen recipe (STAGE heads), plus route against route-free and D16
-against D1 for STAGE heads, with the paired drive bootstrap.
+report: the round 8 rows against R1, and against the recipe A0 (STAGE data), the regression model
+of the chosen recipe (STAGES heads and gate) or D_route D16 (STAGE gate). STAGE heads adds route
+against route-free and D16 against D1; STAGE gate adds the thresholds against one another. All
+with the paired drive bootstrap.
 
-choose-data: the P2a rule; writes results/v2_p2a_choice.json. choose: the P2 rule for G; writes
-results/v2_p2_selection.json. Both rules are written in docs/v2_dev.md before any P2 result.
+choose-data: the P2a rule; writes results/v2_p2a_choice.json. choose: the P2 rule for G on the
+P2b candidates; writes results/v2_p2_selection.json. choose-gate: the same rule on the P2c
+candidates; writes results/v2_p2c_selection.json. Every rule is written in docs/v2_dev.md before
+the replays it judges.
 """
 import csv
 import hashlib
@@ -44,8 +50,11 @@ from experiments.v2_train import SEEDS
 REPLAYS = FOLDER/"replays"
 RESULTS = REPO/"results"
 SELECTION = RESULTS/"v2_p2_selection.json"
-STAGES = ("data", "heads")
+GATE_SELECTION = RESULTS/"v2_p2c_selection.json"
+STAGES = ("data", "heads", "gate")
+GATES = {"T50": .5, "T75": .75, "T90": .9}  # P2c go thresholds, fixed before any P2c replay
 CANDIDATES = tuple(f"{model} D{k}" for model in ("D_route", "D_free") for k in SAMPLES)
+GATE_CANDIDATES = tuple(f"D_route {t}" for t in GATES)
 TIE = .01  # P2a: within this many metres of the lowest error, the simpler recipe goes
 MARGINS = dict(overlap=.005, off_map=.005, hold_departure_high=.015)  # P2 rule against R1, in both cities
 
@@ -83,21 +92,33 @@ def model_path(model, seed):
     return FOLDER/(f"p1_route_{seed}.pt" if model == "A0" else f"p2_{model}_{seed}.pt")
 
 
-def label(model, k=None):
-    return model if k is None else f"{model} D{k}"
+def label(model, mode=None):
+    return model if mode is None else f"{model} {mode}"
+
+
+def planning(mode):
+    """V2Planner settings for a way of planning: None for regression models, D1 and D16 for one
+    sample or the medoid of sixteen, T50, T75 and T90 for sixteen samples with a go threshold."""
+    if mode is None:
+        return dict()
+    if mode in GATES:
+        return dict(samples=16, gate=GATES[mode])
+    return dict(samples=int(mode[1:]))
 
 
 def jobs_for(stage):
-    """(model, seed, samples) per replay of a stage; samples is None for regression models."""
+    """(model, seed, mode) per replay of a stage."""
     if stage == "data":
         return [(m, s, None) for m in ("A1", "A2", "A3") for s in SEEDS]
-    return [(m, s, k) for m in ("D_route", "D_free") for s in SEEDS for k in SAMPLES]
+    if stage == "gate":
+        return [("D_route", s, t) for s in SEEDS for t in GATES]
+    return [(m, s, f"D{k}") for m in ("D_route", "D_free") for s in SEEDS for k in SAMPLES]
 
 
-def output(name, model, seed, k=None):
+def output(name, model, seed, mode=None):
     if model == "A0":
         return REPLAYS/f"p1_route_{seed}_H2_{name}.npz"
-    return REPLAYS/f"p2_{model}_{seed}_{'plan' if k is None else f'D{k}'}_H2_{name}.npz"
+    return REPLAYS/f"p2_{model}_{seed}_{mode or 'plan'}_H2_{name}.npz"
 
 
 def dev(map_path, name, stage, jobs=1):
@@ -138,23 +159,24 @@ def replay(map_path, name, todo, threads=None):
     area = mpc.Drivable(rings)
     lights = Lights.load(signals(name), d)
     routes = read_routes(name, d)
-    for model_name, seed, k in todo:
+    for model_name, seed, mode in todo:
         path = model_path(model_name, seed)
         model, saved = load_model(path)
         variant = MODELS[model_name][1]
         assert (saved["seed"], saved["variant"]) == (seed, variant)
-        planner = V2Planner(model, index, lights, routes if variant == "route" else None,
-                            samples=k or 1, seed=seed)
+        settings = planning(mode)
+        planner = V2Planner(model, index, lights, routes if variant == "route" else None, seed=seed, **settings)
         executor = mpc_hold.make("H2", area, mpc_hold.Traffic(d["boxes"], d["offsets"], d["times"]), CONFIG)
         start = time.time()
         trace = run_v2(planner, executor, d["poses"][:, :5], d["times"][:, :5], d["boxes"], d["offsets"])
         seconds = time.time() - start
         values = stats(trace, d, rings)
-        np.savez(output(name, model_name, seed, k), model=model_name, seed=seed, samples=k or 0, executor="H2",
+        np.savez(output(name, model_name, seed, mode), model=model_name, seed=seed, mode=mode or "plan",
+                 samples=settings.get("samples", 0), gate=settings.get("gate", -1.), executor="H2",
                  set=name, model_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), T=d["T"],
                  parent=d["parent"], seconds=seconds, seconds_tokens=planner.seconds_tokens,
                  seconds_model=planner.seconds_model, **{key: values[key] for key in METRICS})
-        print(f"{name} {label(model_name, k)} {seed} H2: mean error {values['mean_error'].mean():.4f}, "
+        print(f"{name} {label(model_name, mode)} {seed} H2: mean error {values['mean_error'].mean():.4f}, "
               f"overlap {values['overlap'].mean():.4f}, off map {values['off_map'].mean():.4f} ({seconds:.0f} s)",
               flush=True)
 
@@ -163,7 +185,7 @@ def replay(map_path, name, todo, threads=None):
 
 def open_loop(name):
     from experiments.v2_eval_open import FIELDS, scores
-    from src.models.v2_diffusion import choose, sample_rows
+    from src.models.v2_diffusion import choose, gated, sample_rows
     from src.models.v2_planner import predict, segment_table
     from src.simulation.v2_policy import load_model
     if name not in DEVELOPMENT:
@@ -192,7 +214,9 @@ def open_loop(name):
                 plans = {label(model_name): predict(model, samples, table, route)}
             else:
                 many = sample_rows(model, samples, table, route, keys_at(seed), max(SAMPLES))
-                plans = {label(model_name, k): choose(many[:, :k]) for k in SAMPLES}
+                plans = {label(model_name, f"D{k}"): choose(many[:, :k]) for k in SAMPLES}
+                if model_name == "D_route":
+                    plans.update({label(model_name, t): gated(many, samples["speed"], g) for t, g in GATES.items()})
             for key, plan in plans.items():
                 record["systems"][f"{key} {seed}"] = scores(plan, samples, held, start, covered)
                 print(name, key, seed, record["systems"][f"{key} {seed}"], flush=True)
@@ -203,11 +227,11 @@ def open_loop(name):
 
 # ---------------------------------------------------------------- choices and reports
 
-def mean_error(name, model, k=None):
+def mean_error(name, model, mode=None):
     """Mean replay error over clips, then over seeds."""
     values = []
     for seed in SEEDS:
-        path = output(name, model, seed, k)
+        path = output(name, model, seed, mode)
         if not path.exists():
             raise SystemExit(f"Missing {path.name}; run dev first")
         with np.load(path) as z:
@@ -247,12 +271,16 @@ def runs(name, d, stage):
             np.testing.assert_array_equal(z["T"], d["T"])
             return {k: z[k].astype(float) for k in METRICS}
     out = {}
-    models = [("A0", None), ("A1", None), ("A2", None), ("A3", None)] if stage == "data" else \
-        [(chosen_recipe(), None)] + [(m, k) for m in ("D_route", "D_free") for k in SAMPLES]
+    if stage == "data":
+        models = [("A0", None), ("A1", None), ("A2", None), ("A3", None)]
+    elif stage == "heads":
+        models = [(chosen_recipe(), None)] + [(m, f"D{k}") for m in ("D_route", "D_free") for k in SAMPLES]
+    else:
+        models = [(chosen_recipe(), None), ("D_route", "D16")] + [("D_route", t) for t in GATES]
     for seed in SEEDS:
         out["R1", seed] = read(round8(name, "H2", seed))
-        for model, k in models:
-            out[label(model, k), seed] = read(output(name, model, seed, k))
+        for model, mode in models:
+            out[label(model, mode), seed] = read(output(name, model, seed, mode))
     return out
 
 
@@ -260,13 +288,16 @@ def pairs(stage):
     if stage == "data":
         return [("R1", r) for r in RECIPES] + [("A0", r) for r in ("A1", "A2", "A3")]
     recipe = chosen_recipe()
+    if stage == "gate":
+        return ([("R1", c) for c in GATE_CANDIDATES] + [("D_route D16", c) for c in GATE_CANDIDATES] +
+                [(recipe, c) for c in GATE_CANDIDATES] + list(zip(GATE_CANDIDATES[:-1], GATE_CANDIDATES[1:])))
     return ([("R1", c) for c in CANDIDATES] + [(recipe, c) for c in CANDIDATES] +
             [(f"D_free D{k}", f"D_route D{k}") for k in SAMPLES] +
             [(f"{m} D1", f"{m} D16") for m in ("D_route", "D_free")])
 
 
 def report_path(name, stage):
-    return RESULTS/f"v2_p2{'a' if stage == 'data' else 'b'}_closed_{name}.csv"
+    return RESULTS/f"v2_p2{dict(data='a', heads='b', gate='c')[stage]}_closed_{name}.csv"
 
 
 def report(name, stage):
@@ -294,11 +325,11 @@ def report(name, stage):
     print("wrote", path.relative_to(REPO))
 
 
-def against_r1(name):
-    """{candidate: {(cohort, metric): row}} for the all-seed rows against R1 in one city's P2b report."""
-    path = report_path(name, "heads")
+def against_r1(name, stage="heads"):
+    """{candidate: {(cohort, metric): row}} for the all-seed rows against R1 in one city's report."""
+    path = report_path(name, stage)
     if not path.exists():
-        raise SystemExit(f"Missing {path.name}; run report {name} heads first")
+        raise SystemExit(f"Missing {path.name}; run report {name} {stage} first")
     out = {}
     with path.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
@@ -314,14 +345,20 @@ def qualifies(rows):
     return checks
 
 
-def choose():
-    """P2 rule for G: lowest two-city mean error among candidates within R1's margins in both cities."""
-    per_city = {name: against_r1(name) for name in DEVELOPMENT}
-    record = dict(rule="docs/v2_dev.md, P2b: against R1 with H2, pooled over seeds, in both cities: overlap "
+def choose(stage="heads"):
+    """P2 rule for G: lowest two-city mean error among candidates within R1's margins in both cities.
+
+    stage heads judges the P2b candidates, stage gate the P2c candidates, each with its own record."""
+    per_city = {name: against_r1(name, stage) for name in DEVELOPMENT}
+    phase, candidates, selection = (("P2b", CANDIDATES, SELECTION) if stage == "heads" else
+                                    ("P2c", GATE_CANDIDATES, GATE_SELECTION))
+    record = dict(rule=f"docs/v2_dev.md, {phase}: against R1 with H2, pooled over seeds, in both cities: overlap "
                        "estimate <= +0.5 pp, map departure estimate <= +0.5 pp, upper bound of 2 m crossings on "
                        "holds <= +1.5 pp; among those, the lowest mean error averaged over the two cities",
                   recipe=chosen_recipe(), candidates={}, qualifying=[], chosen=None)
-    for candidate in CANDIDATES:
+    if stage == "gate":
+        record["gates"] = GATES
+    for candidate in candidates:
         checks = {name: qualifies(per_city[name][candidate]) for name in DEVELOPMENT}
         errors = {name: float(per_city[name][candidate]["all", "mean_error"]["candidate_value"]) for name in DEVELOPMENT}
         record["candidates"][candidate] = dict(checks=checks, mean_error=errors, two_city_mean=float(np.mean(list(errors.values()))))
@@ -329,9 +366,9 @@ def choose():
             record["qualifying"].append(candidate)
     if record["qualifying"]:
         record["chosen"] = min(record["qualifying"], key=lambda c: record["candidates"][c]["two_city_mean"])
-    if SELECTION.exists() and json.loads(SELECTION.read_text())["chosen"] != record["chosen"]:
-        raise SystemExit(f"{SELECTION.name} exists with another choice")
-    SELECTION.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    if selection.exists() and json.loads(selection.read_text())["chosen"] != record["chosen"]:
+        raise SystemExit(f"{selection.name} exists with another choice")
+    selection.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(record, indent=2))
 
 
@@ -350,5 +387,7 @@ if __name__ == "__main__":
         choose_data()
     elif command == "choose":
         choose()
+    elif command == "choose-gate":
+        choose("gate")
     else:
         raise SystemExit(__doc__)

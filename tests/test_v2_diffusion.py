@@ -5,7 +5,7 @@ import torch
 
 from src.datasets.scene_context import MapIndex
 from src.datasets.v2_samples import build, logged_context
-from src.models.v2_diffusion import DiffusionPlanner, alpha_bar, choose, medoid, sample_rows, start_noise
+from src.models.v2_diffusion import DiffusionPlanner, alpha_bar, choose, gated, medoid, sample_rows, start_noise
 from src.models.v2_planner import batch
 from src.simulation.executor import Pursuit
 from src.simulation.runner_v2 import run_v2
@@ -66,6 +66,26 @@ class Sampling(unittest.TestCase):
         other = sample_rows(model, samples, table, True, [(37, i, 0) for i in range(48)], 3)
         self.assertGreater(np.abs(whole - other).max(), 1e-4)
 
+    def test_go_threshold_picks_the_group_then_its_medoid(self):
+        """Ten of sixteen samples go (3, 4, ..., 12 m); six wait (0, 0.2, ..., 1 m)."""
+        ends = np.r_[np.arange(3., 13.), np.arange(6)*.2]
+        plans = np.zeros((3, 16, 6, 2), np.float32)
+        plans[..., 0] = ends[None, :, None]*np.linspace(1/6, 1, 6)
+        speed = np.array([0., .5, 1.])
+        middle_go, middle_wait = 7., .4   # medoids of the going and of the waiting samples
+        for threshold, expected in ((.5, middle_go), (.625, middle_go), (.75, middle_wait), (.9, middle_wait)):
+            plan = gated(plans, speed, threshold, chunk=2)
+            np.testing.assert_allclose(plan[:2, -1, 0], expected, err_msg=str(threshold))
+            np.testing.assert_allclose(plan[2], choose(plans[2:])[0])  # moving: the medoid of all sixteen
+
+    def test_go_threshold_with_one_group_only(self):
+        plans = np.zeros((2, 16, 6, 2), np.float32)
+        plans[0, :, -1, 0] = np.linspace(3, 6, 16)    # all go
+        plans[1, :, -1, 0] = np.linspace(0, 1.5, 16)  # all wait
+        for threshold in (.5, .9):
+            plan = gated(plans, np.zeros(2), threshold)
+            np.testing.assert_allclose(plan, choose(plans))
+
     def test_medoid_picks_the_central_sample(self):
         offsets = torch.tensor([0., 10., 4., 5., 6.])
         plans = torch.zeros(2, 5, 6, 2)
@@ -89,6 +109,9 @@ class Replay(unittest.TestCase):
             samples = build(d, index, routes=routes, ticks=(10,))
             many = sample_rows(model, samples, index, True, [(37, i, 10) for i in range(5)], k)
             np.testing.assert_allclose(plan, choose(many), atol=1e-5)
+        planner = V2Planner(model, index, routes=routes, chunk=2, samples=16, seed=37, gate=.75)
+        plan = planner.plan(logged_context(d, 10))
+        np.testing.assert_allclose(plan, gated(many, samples["speed"], .75), atol=1e-5)
         trace = run_v2(V2Planner(model, index, routes=routes, samples=4, seed=17), Pursuit(),
                        d["poses"][:, :5], d["times"][:, :5], d["boxes"], d["offsets"])
         self.assertEqual(trace.shape, (5, 61, 6))

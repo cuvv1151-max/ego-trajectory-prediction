@@ -180,6 +180,32 @@ class Choices(unittest.TestCase):
         self.assertEqual(record["qualifying"], ["D_route D1", "D_free D16"])
         self.assertEqual(record["chosen"], "D_free D16")
 
+    def test_gate_rule_reads_its_own_report_and_record(self):
+        rows = lambda hold_high, error: [("all", "overlap", 0, 0), ("all", "off_map", 0, 0),
+                                         ("hold", "reaches_2m", 0, hold_high), ("all", "mean_error", 0, 0, error)]
+        cities = dict(boston={"D_route T50": rows(.02, 1.4), "D_route T75": rows(.012, 1.5), "D_route T90": rows(.01, 1.6)},
+                      singapore={"D_route T50": rows(.03, 1.6), "D_route T75": rows(.016, 1.6), "D_route T90": rows(.012, 1.7)})
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/"choice.json").write_text(json.dumps(dict(chosen="A3")))
+            with mock.patch.object(v2_p2_dev, "RESULTS", folder), mock.patch.object(v2_p2_dev, "SELECTION", folder/"s.json"), \
+                    mock.patch.object(v2_p2_dev, "GATE_SELECTION", folder/"g.json"), \
+                    mock.patch.object(v2_p2_dev, "CHOICE", folder/"choice.json"):
+                for name, table in cities.items():
+                    with v2_p2_dev.report_path(name, "gate").open("w", newline="") as f:
+                        w = csv.writer(f)
+                        w.writerow(["reference", "candidate", "seeds", "cohort", "metric", "difference", "high", "candidate_value"])
+                        for candidate, entries in table.items():
+                            for cohort, metric, difference, high, *value in entries:
+                                w.writerow(["R1", candidate, "all_seeds", cohort, metric, difference, high, value[0] if value else 0])
+                v2_p2_dev.choose("gate")
+                record = json.loads((folder/"g.json").read_text())
+                self.assertFalse((folder/"s.json").exists())
+        self.assertEqual(v2_p2_dev.report_path("boston", "gate").name, "v2_p2c_closed_boston.csv")
+        self.assertEqual(record["qualifying"], ["D_route T90"])
+        self.assertEqual(record["chosen"], "D_route T90")
+        self.assertEqual(record["gates"], dict(T50=.5, T75=.75, T90=.9))
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -203,6 +229,8 @@ class Replays(unittest.TestCase):
                             seed=37, config=dict(width=16, layers=1, heads=2, dropout=0.)), folder/"p2_A1_37.pt")
             torch.save(dict(state=DiffusionPlanner(16, 1, 2, 0., 1).state_dict(), head="diffusion", variant="free",
                             seed=17, config=SMALL), folder/"p2_D_free_17.pt")
+            torch.save(dict(state=DiffusionPlanner(16, 1, 2, 0., 1).state_dict(), head="diffusion", variant="route",
+                            seed=73, config=SMALL), folder/"p2_D_route_73.pt")
             patches = [mock.patch.object(v2_p2_dev, k, v) for k, v in dict(
                 load=lambda name: d, signals=lambda name: folder/"signals.npz",
                 read_routes=lambda name, d: [(10,), (), (30,), (10, -70)],
@@ -213,10 +241,11 @@ class Replays(unittest.TestCase):
                 p.start()
             try:
                 (folder/"replays").mkdir()
-                v2_p2_dev.replay(Path("map.gpkg"), "boston", [("A1", 37, None), ("D_free", 17, 16)])
+                jobs = [("A1", 37, None), ("D_free", 17, "D16"), ("D_route", 73, "T75")]
+                v2_p2_dev.replay(Path("map.gpkg"), "boston", jobs)
                 saved = {}
-                for model, seed, k in (("A1", 37, None), ("D_free", 17, 16)):
-                    with np.load(v2_p2_dev.output("boston", model, seed, k)) as z:
+                for model, seed, mode in jobs:
+                    with np.load(v2_p2_dev.output("boston", model, seed, mode)) as z:
                         saved[model] = {key: z[key] for key in z}
             finally:
                 for p in patches:
@@ -225,9 +254,14 @@ class Replays(unittest.TestCase):
             for metric in METRICS:
                 self.assertEqual(values[metric].shape, (4,), metric)
                 self.assertTrue(np.isfinite(values[metric]).all(), metric)
-        self.assertEqual((int(saved["D_free"]["samples"]), int(saved["A1"]["samples"])), (16, 0))
+        self.assertEqual([int(saved[m]["samples"]) for m in ("D_free", "A1", "D_route")], [16, 0, 16])
+        self.assertEqual([float(saved[m]["gate"]) for m in ("D_free", "A1", "D_route")], [-1., -1., .75])
+        self.assertEqual(str(saved["D_route"]["mode"]), "T75")
         self.assertEqual(v2_p2_dev.output("boston", "A0", 17).name, "p1_route_17_H2_boston.npz")
-        self.assertEqual(v2_p2_dev.output("singapore", "D_route", 73, 1).name, "p2_D_route_73_D1_H2_singapore.npz")
+        self.assertEqual(v2_p2_dev.output("singapore", "D_route", 73, "D1").name, "p2_D_route_73_D1_H2_singapore.npz")
+        self.assertEqual(v2_p2_dev.output("boston", "D_route", 17, "T90").name, "p2_D_route_17_T90_H2_boston.npz")
+        self.assertEqual(len(v2_p2_dev.jobs_for("gate")), 9)
+        self.assertEqual(v2_p2_dev.jobs_for("heads")[:2], [("D_route", 17, "D1"), ("D_route", 17, "D16")])
 
 
 class PittsburghData(unittest.TestCase):
