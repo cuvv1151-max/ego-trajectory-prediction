@@ -408,3 +408,36 @@ Development numbers: they steer P2b and decide nothing. Each recipe has three se
 4. **Starts and holds still trade against each other.** Every recipe that starts from rest more often also crosses 2 m on holds more often, A2 most. That is the averaging of "wait" and "go" that the diffusion head is meant to remove.
 5. **The regression head on A3 nearly meets the G margins.** In Singapore it meets all three. In Boston the upper bound of hold crossings is +1.58 pp, against the margin of +1.5. It is not a G candidate; in P2b it is the regression model each diffusion candidate is compared with.
 
+### P2b results
+
+Development numbers. Results: `results/v2_p2_train_D_{route,free}_{17,37,73}.json`, `results/v2_p2b_closed_{boston,singapore}.csv` and `results/v2_p2_selection.json`.
+
+**Training.** Six diffusion models (1.18 M parameters) trained on recipe A3 on an RTX 4090, about 15 minutes each. All ran the full 60 epochs and kept epochs 55 to 59. On the validation parts (train3 and pit3, open loop), D1 plans have an ADE of 0.53 to 0.56 m, D16 plans 0.45 to 0.47 m, and the closest of sixteen samples 0.19 to 0.20 m. The regression model on the same data reached 0.43 to 0.46 m.
+
+**Closed loop with H2.** Each cell gives the candidate's value and, in brackets, the difference from R1 (upper 95% bound for holds).
+
+| Candidate | Boston mean error | Boston 2 m on holds | Boston near-rest starts | Singapore mean error | Singapore 2 m on holds | Singapore near-rest starts |
+|---|---|---|---|---|---|---|
+| R1 | 1.789 m | 0.93% | 42.9% | 1.624 m | 1.53% | 11.1% |
+| A3 regression | 1.460 (−0.329) | 1.40% (≤ +1.58 pp) | 21.0% | 1.655 (+0.031) | 2.00% (≤ +1.31 pp) | 13.5% |
+| D_route D1 | 1.630 (−0.159) | 8.68% (≤ +10.22 pp) | 58.7% | 1.884 (+0.260) | 15.31% (≤ +15.77 pp) | 52.1% |
+| D_route D16 | 1.513 (−0.276) | 2.24% (≤ +3.16 pp) | 34.9% | 1.772 (+0.148) | 4.67% (≤ +4.16 pp) | 30.0% |
+| D_free D1 | 1.741 (−0.048) | 8.31% (≤ +9.68 pp) | 52.0% | 2.010 (+0.386) | 14.89% (≤ +15.37 pp) | 52.2% |
+| D_free D16 | 1.609 (−0.181) | 2.52% (≤ +2.84 pp) | 31.8% | 1.880 (+0.256) | 5.44% (≤ +5.64 pp) | 29.2% |
+
+| Candidate | Boston overlap | Boston off map | Singapore overlap | Singapore off map |
+|---|---|---|---|---|
+| D_route D1 | −0.22 pp | −1.84 pp | −0.14 pp | −1.63 pp |
+| D_route D16 | +0.08 pp | −1.94 pp | −0.09 pp | −1.58 pp |
+| D_free D1 | +0.14 pp | −1.84 pp | −0.01 pp | −0.62 pp |
+| D_free D16 | +0.28 pp | −2.04 pp | −0.09 pp | −0.66 pp |
+
+**Selection.** No candidate qualifies. All four meet the overlap and map departure margins in both cities, and all four fail the hold margin in both. Following the plan, P2 selects no G.
+
+**What this says.**
+1. **The diffusion head keeps "go" apart from "wait", and goes too often.** Near-rest starts reaching 2 m rise from the regression model's 21.0% to 34.9% in Boston and from 13.5% to 30.0% in Singapore (D16, route). With one sample they reach 58.7% and 52.1%, above R1's 42.9% in Boston. Holds depart in step: 2.24% and 4.67% with D16, 8.68% and 15.31% with D1, against R1's 0.93% and 1.53%.
+2. **How the plan is taken from the samples sets that balance.** D16 against D1 (route): hold crossings −6.4 pp in Boston and −10.6 pp in Singapore, near-rest starts −23.8 and −22.0 pp, mean error −0.12 and −0.11 m, jerk −0.50 and −0.55. A single sample drawn afresh every 0.5 s gives a held car many chances to go. The medoid follows the majority of samples, and holds still depart where most samples go.
+3. **Diffusion stays on the map.** Every candidate leaves the map less than R1: by 1.6 to 1.9 pp with the route model, by 0.6 to 2.0 pp without. Against the regression model on the same data, D16 with the route leaves the map 1.11 pp less in Boston and 1.47 pp less in Singapore. Overlap stays within 0.3 pp of R1.
+4. **It is less accurate and less smooth than regression on the same data.** D16 with the route against A3: mean error +0.053 m in Boston (+0.005 to +0.097) and +0.117 m in Singapore, jerk +0.30 and +0.36, progress −0.60 and −0.48 m.
+5. **Navigation helps the diffusion head as it helped regression.** Route against route-free with D16: mean error −0.096 m in Boston and −0.108 m in Singapore, Singapore map departures −0.92 pp, hold crossings within 0.8 pp.
+

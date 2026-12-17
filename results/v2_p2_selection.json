@@ -1,0 +1,84 @@
+{
+  "rule": "docs/v2_dev.md, P2b: against R1 with H2, pooled over seeds, in both cities: overlap estimate <= +0.5 pp, map departure estimate <= +0.5 pp, upper bound of 2 m crossings on holds <= +1.5 pp; among those, the lowest mean error averaged over the two cities",
+  "recipe": "A3",
+  "candidates": {
+    "D_route D1": {
+      "checks": {
+        "boston": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": false
+        },
+        "singapore": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": false
+        }
+      },
+      "mean_error": {
+        "boston": 1.63029,
+        "singapore": 1.884295
+      },
+      "two_city_mean": 1.7572925000000001
+    },
+    "D_route D16": {
+      "checks": {
+        "boston": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": false
+        },
+        "singapore": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": false
+        }
+      },
+      "mean_error": {
+        "boston": 1.512745,
+        "singapore": 1.771771
+      },
+      "two_city_mean": 1.642258
+    },
+    "D_free D1": {
+      "checks": {
+        "boston": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": false
+        },
+        "singapore": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": false
+        }
+      },
+      "mean_error": {
+        "boston": 1.741001,
+        "singapore": 2.010345
+      },
+      "two_city_mean": 1.875673
+    },
+    "D_free D16": {
+      "checks": {
+        "boston": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": false
+        },
+        "singapore": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": false
+        }
+      },
+      "mean_error": {
+        "boston": 1.608615,
+        "singapore": 1.879579
+      },
+      "two_city_mean": 1.744097
+    }
+  },
+  "qualifying": [],
+  "chosen": null
+}
