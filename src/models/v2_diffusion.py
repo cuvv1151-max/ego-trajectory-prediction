@@ -191,6 +191,27 @@ def gated(plans, speed, threshold, slow=2/3, reach=2., chunk=4096):
     return np.concatenate(out)
 
 
+def hybrid(start, plans, speed, mode, slow=2/3, reach=2.):
+    """One plan per scene from v1's plan start (n, 6, 2) and diffusion samples plans (n, k, 6, 2)
+    (docs/v2_dev.md, P2d).
+
+    At speed slow or faster: the medoid of all samples. Below it, mode "switch" takes v1's plan,
+    and mode "gate" the medoid of the samples that agree with v1's plan on going (an end point
+    reach metres away or more), or v1's plan if none agrees."""
+    assert mode in ("gate", "switch")
+    many = torch.from_numpy(np.asarray(plans, np.float32))
+    start = np.asarray(start, np.float32)
+    low = np.asarray(speed) < slow
+    go = torch.linalg.norm(many[:, :, -1], dim=-1) >= reach
+    v1_go = torch.from_numpy(np.linalg.norm(start[:, -1], axis=-1) >= reach)
+    agree = torch.where(v1_go[:, None], go, ~go)
+    use_v1 = low & ((mode == "switch") | ~agree.any(1).numpy())
+    members = torch.where(torch.from_numpy(low & ~use_v1)[:, None], agree, torch.ones_like(go))
+    out = medoid_within(many, members).numpy()
+    out[use_v1] = start[use_v1]
+    return out
+
+
 def sample_rows(model, samples, table, route, keys, count, size=512):
     """Every sample's plans (n, count, 6, 2) in metres; keys holds one tuple per sample row."""
     model.eval()

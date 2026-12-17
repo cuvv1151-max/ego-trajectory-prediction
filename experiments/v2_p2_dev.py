@@ -7,6 +7,7 @@
     python -m experiments.v2_p2_dev choose-data
     python -m experiments.v2_p2_dev choose
     python -m experiments.v2_p2_dev choose-gate
+    python -m experiments.v2_p2_dev choose-hybrid
 
 data: builds the Pittsburgh training parts pit0 to pit3 from ARCHIVE (experiments/v2_pittsburgh.py),
 their routes (experiments/v2_routes.py) and samples (experiments/v2_cache.py) with the Pittsburgh
@@ -18,17 +19,19 @@ development SET (boston or singapore). Diagnostic only; nothing is chosen from i
 dev: closed-loop replays with the hold-rule MPC H2 on a development SET. STAGE data replays the
 regression models A1 to A3 (A0's replays are P1's); STAGE heads replays D_route and D_free, each
 planning with one sample (D1) and with the medoid of sixteen (D16); STAGE gate (P2c) replays the
-D_route models with go thresholds of 0.5, 0.75 and 0.9 (T50, T75, T90). Replays are never
-overwritten.
+D_route models with go thresholds of 0.5, 0.75 and 0.9 (T50, T75, T90); STAGE hybrid (P2d)
+replays the D_route models with R0's planner deciding starts below 2/3 m/s (HG) or planning
+there (HS). Replays are never overwritten.
 
 report: the round 8 rows against R1, and against the recipe A0 (STAGE data), the regression model
-of the chosen recipe (STAGES heads and gate) or D_route D16 (STAGE gate). STAGE heads adds route
-against route-free and D16 against D1; STAGE gate adds the thresholds against one another. All
-with the paired drive bootstrap.
+of the chosen recipe (STAGES heads, gate and hybrid) or D_route D16 (STAGES gate and hybrid).
+STAGE heads adds route against route-free and D16 against D1; STAGE gate adds the thresholds
+against one another, and STAGE hybrid HS against HG. All with the paired drive bootstrap.
 
 choose-data: the P2a rule; writes results/v2_p2a_choice.json. choose: the P2 rule for G on the
 P2b candidates; writes results/v2_p2_selection.json. choose-gate: the same rule on the P2c
-candidates; writes results/v2_p2c_selection.json. Every rule is written in docs/v2_dev.md before
+candidates; writes results/v2_p2c_selection.json. choose-hybrid: the same rule on the P2d
+candidates; writes results/v2_p2d_selection.json. Every rule is written in docs/v2_dev.md before
 the replays it judges.
 """
 import csv
@@ -51,10 +54,13 @@ REPLAYS = FOLDER/"replays"
 RESULTS = REPO/"results"
 SELECTION = RESULTS/"v2_p2_selection.json"
 GATE_SELECTION = RESULTS/"v2_p2c_selection.json"
-STAGES = ("data", "heads", "gate")
+HYBRID_SELECTION = RESULTS/"v2_p2d_selection.json"
+STAGES = ("data", "heads", "gate", "hybrid")
 GATES = {"T50": .5, "T75": .75, "T90": .9}  # P2c go thresholds, fixed before any P2c replay
+HYBRIDS = {"HG": "gate", "HS": "switch"}  # P2d: R0's planner decides starts (HG) or plans (HS) below 2/3 m/s
 CANDIDATES = tuple(f"{model} D{k}" for model in ("D_route", "D_free") for k in SAMPLES)
 GATE_CANDIDATES = tuple(f"D_route {t}" for t in GATES)
+HYBRID_CANDIDATES = tuple(f"D_route {h}" for h in HYBRIDS)
 TIE = .01  # P2a: within this many metres of the lowest error, the simpler recipe goes
 MARGINS = dict(overlap=.005, off_map=.005, hold_departure_high=.015)  # P2 rule against R1, in both cities
 
@@ -98,9 +104,12 @@ def label(model, mode=None):
 
 def planning(mode):
     """V2Planner settings for a way of planning: None for regression models, D1 and D16 for one
-    sample or the medoid of sixteen, T50, T75 and T90 for sixteen samples with a go threshold."""
+    sample or the medoid of sixteen, T50, T75 and T90 for sixteen samples with a go threshold, HG
+    and HS for sixteen samples with R0's planner (the hybrid itself is built in replay)."""
     if mode is None:
         return dict()
+    if mode in HYBRIDS:
+        return dict(samples=16)
     if mode in GATES:
         return dict(samples=16, gate=GATES[mode])
     return dict(samples=int(mode[1:]))
@@ -112,6 +121,8 @@ def jobs_for(stage):
         return [(m, s, None) for m in ("A1", "A2", "A3") for s in SEEDS]
     if stage == "gate":
         return [("D_route", s, t) for s in SEEDS for t in GATES]
+    if stage == "hybrid":
+        return [("D_route", s, h) for s in SEEDS for h in HYBRIDS]
     return [(m, s, f"D{k}") for m in ("D_route", "D_free") for s in SEEDS for k in SAMPLES]
 
 
@@ -142,6 +153,15 @@ def dev(map_path, name, stage, jobs=1):
             future.result()
 
 
+def r0_planner(seed, map_path, d):
+    """R0's planner, v1's calibrated fixed switch, exactly as R1 replays it (experiments/round8_mpc.py)."""
+    from experiments.round65_calibrate import policy
+    p = policy(seed, map_path, "calibrated")
+    assert set(p.gate["drives"]).isdisjoint(d["parent"])
+    p.variant, p.active, p.world, p.weights = "switch", [], [], []
+    return p
+
+
 def replay(map_path, name, todo, threads=None):
     from experiments.round8_mpc import CONFIG
     from experiments.round7_mpc import METRICS
@@ -150,7 +170,8 @@ def replay(map_path, name, todo, threads=None):
     from src.evaluation.replay import stats
     from src.models import mpc, mpc_hold
     from src.simulation.runner_v2 import run_v2
-    from src.simulation.v2_policy import V2Planner, load_model
+    from src.simulation.runner_v2 import V1Policy
+    from src.simulation.v2_policy import HybridPlanner, V2Planner, load_model
     if threads:
         torch.set_num_threads(threads)
     d = load(name)
@@ -166,6 +187,8 @@ def replay(map_path, name, todo, threads=None):
         assert (saved["seed"], saved["variant"]) == (seed, variant)
         settings = planning(mode)
         planner = V2Planner(model, index, lights, routes if variant == "route" else None, seed=seed, **settings)
+        if mode in HYBRIDS:
+            planner = HybridPlanner(V1Policy(r0_planner(seed, map_path, d)), planner, HYBRIDS[mode])
         executor = mpc_hold.make("H2", area, mpc_hold.Traffic(d["boxes"], d["offsets"], d["times"]), CONFIG)
         start = time.time()
         trace = run_v2(planner, executor, d["poses"][:, :5], d["times"][:, :5], d["boxes"], d["offsets"])
@@ -175,7 +198,8 @@ def replay(map_path, name, todo, threads=None):
                  samples=settings.get("samples", 0), gate=settings.get("gate", -1.), executor="H2",
                  set=name, model_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), T=d["T"],
                  parent=d["parent"], seconds=seconds, seconds_tokens=planner.seconds_tokens,
-                 seconds_model=planner.seconds_model, **{key: values[key] for key in METRICS})
+                 seconds_model=planner.seconds_model, seconds_v1=getattr(planner, "seconds_v1", 0.),
+                 **{key: values[key] for key in METRICS})
         print(f"{name} {label(model_name, mode)} {seed} H2: mean error {values['mean_error'].mean():.4f}, "
               f"overlap {values['overlap'].mean():.4f}, off map {values['off_map'].mean():.4f} ({seconds:.0f} s)",
               flush=True)
@@ -275,8 +299,10 @@ def runs(name, d, stage):
         models = [("A0", None), ("A1", None), ("A2", None), ("A3", None)]
     elif stage == "heads":
         models = [(chosen_recipe(), None)] + [(m, f"D{k}") for m in ("D_route", "D_free") for k in SAMPLES]
-    else:
+    elif stage == "gate":
         models = [(chosen_recipe(), None), ("D_route", "D16")] + [("D_route", t) for t in GATES]
+    else:
+        models = [(chosen_recipe(), None), ("D_route", "D16")] + [("D_route", h) for h in HYBRIDS]
     for seed in SEEDS:
         out["R1", seed] = read(round8(name, "H2", seed))
         for model, mode in models:
@@ -288,16 +314,18 @@ def pairs(stage):
     if stage == "data":
         return [("R1", r) for r in RECIPES] + [("A0", r) for r in ("A1", "A2", "A3")]
     recipe = chosen_recipe()
-    if stage == "gate":
-        return ([("R1", c) for c in GATE_CANDIDATES] + [("D_route D16", c) for c in GATE_CANDIDATES] +
-                [(recipe, c) for c in GATE_CANDIDATES] + list(zip(GATE_CANDIDATES[:-1], GATE_CANDIDATES[1:])))
+    if stage in ("gate", "hybrid"):
+        chosen = GATE_CANDIDATES if stage == "gate" else HYBRID_CANDIDATES
+        last = list(zip(chosen[:-1], chosen[1:])) if stage == "gate" else [(chosen[1], chosen[0])]
+        return ([("R1", c) for c in chosen] + [("D_route D16", c) for c in chosen] +
+                [(recipe, c) for c in chosen] + last)
     return ([("R1", c) for c in CANDIDATES] + [(recipe, c) for c in CANDIDATES] +
             [(f"D_free D{k}", f"D_route D{k}") for k in SAMPLES] +
             [(f"{m} D1", f"{m} D16") for m in ("D_route", "D_free")])
 
 
 def report_path(name, stage):
-    return RESULTS/f"v2_p2{dict(data='a', heads='b', gate='c')[stage]}_closed_{name}.csv"
+    return RESULTS/f"v2_p2{dict(data='a', heads='b', gate='c', hybrid='d')[stage]}_closed_{name}.csv"
 
 
 def report(name, stage):
@@ -348,16 +376,20 @@ def qualifies(rows):
 def choose(stage="heads"):
     """P2 rule for G: lowest two-city mean error among candidates within R1's margins in both cities.
 
-    stage heads judges the P2b candidates, stage gate the P2c candidates, each with its own record."""
+    stage heads judges the P2b candidates, gate the P2c and hybrid the P2d candidates, each with
+    its own record."""
     per_city = {name: against_r1(name, stage) for name in DEVELOPMENT}
-    phase, candidates, selection = (("P2b", CANDIDATES, SELECTION) if stage == "heads" else
-                                    ("P2c", GATE_CANDIDATES, GATE_SELECTION))
+    phase, candidates, selection = dict(heads=("P2b", CANDIDATES, SELECTION),
+                                        gate=("P2c", GATE_CANDIDATES, GATE_SELECTION),
+                                        hybrid=("P2d", HYBRID_CANDIDATES, HYBRID_SELECTION))[stage]
     record = dict(rule=f"docs/v2_dev.md, {phase}: against R1 with H2, pooled over seeds, in both cities: overlap "
                        "estimate <= +0.5 pp, map departure estimate <= +0.5 pp, upper bound of 2 m crossings on "
                        "holds <= +1.5 pp; among those, the lowest mean error averaged over the two cities",
                   recipe=chosen_recipe(), candidates={}, qualifying=[], chosen=None)
     if stage == "gate":
         record["gates"] = GATES
+    if stage == "hybrid":
+        record["hybrids"] = HYBRIDS
     for candidate in candidates:
         checks = {name: qualifies(per_city[name][candidate]) for name in DEVELOPMENT}
         errors = {name: float(per_city[name][candidate]["all", "mean_error"]["candidate_value"]) for name in DEVELOPMENT}
@@ -389,5 +421,7 @@ if __name__ == "__main__":
         choose()
     elif command == "choose-gate":
         choose("gate")
+    elif command == "choose-hybrid":
+        choose("hybrid")
     else:
         raise SystemExit(__doc__)

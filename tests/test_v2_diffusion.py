@@ -5,11 +5,11 @@ import torch
 
 from src.datasets.scene_context import MapIndex
 from src.datasets.v2_samples import build, logged_context
-from src.models.v2_diffusion import DiffusionPlanner, alpha_bar, choose, gated, medoid, sample_rows, start_noise
+from src.models.v2_diffusion import DiffusionPlanner, alpha_bar, choose, gated, hybrid, medoid, sample_rows, start_noise
 from src.models.v2_planner import batch
 from src.simulation.executor import Pursuit
 from src.simulation.runner_v2 import run_v2
-from src.simulation.v2_policy import V2Planner
+from src.simulation.v2_policy import HybridPlanner, V2Planner
 from tests.test_scene_context import LINES
 from tests.test_v2_planner import synthetic
 from tests.test_v2_policy import GROUPS
@@ -86,6 +86,32 @@ class Sampling(unittest.TestCase):
             plan = gated(plans, np.zeros(2), threshold)
             np.testing.assert_allclose(plan, choose(plans))
 
+    def test_hybrid_lets_v1_decide_below_two_thirds_of_a_metre_per_second(self):
+        """Ten samples go (3 to 12 m), six wait (0 to 1 m). v1 either goes (5 m) or waits (0.5 m)."""
+        ends = np.r_[np.arange(3., 13.), np.arange(6)*.2]
+        plans = np.zeros((4, 16, 6, 2), np.float32)
+        plans[..., 0] = ends[None, :, None]*np.linspace(1/6, 1, 6)
+        start = np.zeros((4, 6, 2), np.float32)
+        start[[0, 2], :, 0] = np.linspace(5/6, 5, 6)
+        start[[1, 3], :, 0] = np.linspace(.5/6, .5, 6)
+        speed = np.array([0., .5, 1., 2.])
+        plan = hybrid(start, plans, speed, "gate")
+        np.testing.assert_allclose(plan[:2, -1, 0], [7., .4])  # medoid of the going, then of the waiting
+        np.testing.assert_allclose(plan[2:], choose(plans[2:]))  # moving: the medoid of all sixteen
+        plan = hybrid(start, plans, speed, "switch")
+        np.testing.assert_allclose(plan[:2], start[:2])
+        np.testing.assert_allclose(plan[2:], choose(plans[2:]))
+
+    def test_hybrid_falls_back_to_v1_when_no_sample_agrees(self):
+        plans = np.zeros((2, 16, 6, 2), np.float32)
+        plans[0, :, -1, 0] = np.linspace(3, 6, 16)    # all go, v1 waits
+        plans[1, :, -1, 0] = np.linspace(0, 1.5, 16)  # all wait, v1 goes
+        start = np.zeros((2, 6, 2), np.float32)
+        start[1, -1, 0] = 4.
+        np.testing.assert_allclose(hybrid(start, plans, np.zeros(2), "gate"), start)
+        with self.assertRaises(AssertionError):
+            hybrid(start, plans, np.zeros(2), "both")
+
     def test_medoid_picks_the_central_sample(self):
         offsets = torch.tensor([0., 10., 4., 5., 6.])
         plans = torch.zeros(2, 5, 6, 2)
@@ -112,6 +138,24 @@ class Replay(unittest.TestCase):
         planner = V2Planner(model, index, routes=routes, chunk=2, samples=16, seed=37, gate=.75)
         plan = planner.plan(logged_context(d, 10))
         np.testing.assert_allclose(plan, gated(many, samples["speed"], .75), atol=1e-5)
+        class Fixed:
+            """A stand-in for v1's planner: goes in clips 0 and 2, waits in the others."""
+            calls = 0
+
+            def plan(self, context):
+                Fixed.calls += 1
+                out = np.zeros((len(context.state), 6, 2))
+                out[[0, 2], :, 0] = np.linspace(1, 6, 6)
+                return out
+        for mode in ("gate", "switch"):
+            planner = HybridPlanner(Fixed(), V2Planner(model, index, routes=routes, chunk=2, samples=16, seed=37), mode)
+            plan = planner.plan(logged_context(d, 10))
+            np.testing.assert_allclose(plan, hybrid(Fixed().plan(logged_context(d, 10)), many, samples["speed"], mode),
+                                       atol=1e-5)
+        trace = run_v2(HybridPlanner(Fixed(), V2Planner(model, index, routes=routes, samples=4, seed=17), "gate"),
+                       Pursuit(), d["poses"][:, :5], d["times"][:, :5], d["boxes"], d["offsets"])
+        self.assertTrue(np.isfinite(trace).all())
+        self.assertGreater(Fixed.calls, 12)
         trace = run_v2(V2Planner(model, index, routes=routes, samples=4, seed=17), Pursuit(),
                        d["poses"][:, :5], d["times"][:, :5], d["boxes"], d["offsets"])
         self.assertEqual(trace.shape, (5, 61, 6))

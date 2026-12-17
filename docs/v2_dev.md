@@ -485,3 +485,28 @@ In Singapore the overlap of all three thresholds is within 0.1 pp of R1's. Map d
 2. **Waiting longer costs overlap.** T90 against D16 in Boston: overlap +0.50 pp (+0.29 to +0.72), hold crossings −1.12 pp, near-rest starts −15.9 pp. In a nonreactive replay, logged traffic behind the ego does not stop when the ego waits longer than the logged driver did. The extra overlaps are probably of that kind, but the replays do not record which vehicle ran into which.
 3. **Above 2/3 m/s nothing changed, as designed.** Mean error on moving clips differs from D16 by at most 0.006 m in either city.
 
+### P2d plan: v1's start switch with the diffusion planner
+
+Written after the P2c results and before any P2d replay. P2a to P2c showed two things. The learned planners keep "go" and "wait" apart, but tell which one a moment calls for less well than R0's planner, v1's calibrated start switch: at the hold rates the learned planners reach, they start far less often than R1 in Boston. They also leave the map about 2 pp less often than R1 in both cities. P2d lets each part do what it does better. It trains nothing: it uses the three D_route models and R0's planner of the same seed, the planner that R1 replays with H2.
+
+**Rule.** At every planning tick both plan from the same context. R0's planner gives one plan, and the diffusion model draws the sixteen samples of D16 from the same noise keys.
+- **At 2/3 m/s or faster:** the medoid of all sixteen samples, as in D16 and P2c.
+- **Below 2/3 m/s**, two candidates:
+  - **HG, v1 decides and diffusion drives.** R0's plan *goes* if its 3 s end point lies at least 2 m from the ego. The planner takes the medoid of the samples that agree with it: the going samples if R0's plan goes, the others if not. If no sample agrees, it takes R0's plan.
+  - **HS, v1 at low speed.** R0's plan itself.
+- R0's planner is called at every tick in both candidates, so its internal state follows the replay as it does in R1.
+
+**Candidates.** D_route HG and D_route HS with seeds 17, 37 and 73, each pairing the diffusion model and R0's planner of the same seed, replayed with H2 on both development sets. The report compares each candidate with R1, with D_route D16 and with the regression model on A3, and the two candidates with each other.
+
+**Selection.** The P2 rule, unchanged. A candidate qualifies if, against R1 with H2 and pooled over seeds, in both cities, the overlap estimate is at most +0.5 pp, the map departure estimate at most +0.5 pp, and the upper 95% bound of 2 m crossings on holds at most +1.5 pp. Among qualifying candidates, the lowest mean error averaged over the two cities is G. `experiments/v2_p2_dev.py choose-hybrid` applies the rule and writes `results/v2_p2d_selection.json`. If no candidate qualifies, P2 selects no G.
+
+**What a G from P2d would be.** Not a learned planner alone: its start decisions would come from v1. Round 9 would then test the diffusion planner with v1's start switch against R1, and every report would name it that way.
+
+**What P2d cannot show.** The development drives have been reused since round 7, and two more candidates are chosen on them.
+
+~~~bash
+python -m experiments.v2_p2_dev dev "$BOS" boston hybrid 4 && python -m experiments.v2_p2_dev dev "$SGP" singapore hybrid 4
+python -m experiments.v2_p2_dev report boston hybrid && python -m experiments.v2_p2_dev report singapore hybrid
+python -m experiments.v2_p2_dev choose-hybrid
+~~~
+

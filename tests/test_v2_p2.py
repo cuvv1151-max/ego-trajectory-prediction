@@ -206,6 +206,31 @@ class Choices(unittest.TestCase):
         self.assertEqual(record["chosen"], "D_route T90")
         self.assertEqual(record["gates"], dict(T50=.5, T75=.75, T90=.9))
 
+    def test_hybrid_rule_reads_its_own_report_and_record(self):
+        rows = lambda overlap, error: [("all", "overlap", overlap, 0), ("all", "off_map", 0, 0),
+                                       ("hold", "reaches_2m", 0, .01), ("all", "mean_error", 0, 0, error)]
+        cities = dict(boston={"D_route HG": rows(.004, 1.5), "D_route HS": rows(.003, 1.6)},
+                      singapore={"D_route HG": rows(.006, 1.6), "D_route HS": rows(.001, 1.7)})
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/"choice.json").write_text(json.dumps(dict(chosen="A3")))
+            with mock.patch.object(v2_p2_dev, "RESULTS", folder), \
+                    mock.patch.object(v2_p2_dev, "HYBRID_SELECTION", folder/"h.json"), \
+                    mock.patch.object(v2_p2_dev, "CHOICE", folder/"choice.json"):
+                for name, table in cities.items():
+                    with v2_p2_dev.report_path(name, "hybrid").open("w", newline="") as f:
+                        w = csv.writer(f)
+                        w.writerow(["reference", "candidate", "seeds", "cohort", "metric", "difference", "high", "candidate_value"])
+                        for candidate, entries in table.items():
+                            for cohort, metric, difference, high, *value in entries:
+                                w.writerow(["R1", candidate, "all_seeds", cohort, metric, difference, high, value[0] if value else 0])
+                v2_p2_dev.choose("hybrid")
+                record = json.loads((folder/"h.json").read_text())
+        self.assertEqual((record["qualifying"], record["chosen"]), (["D_route HS"], "D_route HS"))
+        self.assertEqual(record["hybrids"], dict(HG="gate", HS="switch"))
+        self.assertIn("P2d", record["rule"])
+        self.assertEqual(v2_p2_dev.pairs("hybrid")[-1], ("D_route HS", "D_route HG"))
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -237,16 +262,22 @@ class Replays(unittest.TestCase):
                 FOLDER=folder, REPLAYS=folder/"replays").items()]
             patches.append(mock.patch.object(p1, "index_for", lambda path, name: (
                 (LINES, {1: SQUARE}, [], {}), MapIndex.build(LINES, GROUPS))))
+
+            class Waits:
+                """A stand-in for R0's planner, through V1Policy: always plans to stay."""
+                def plan(self, mode, pose, raw, actors):
+                    return np.zeros((len(pose), 6, 2))
+            patches.append(mock.patch.object(v2_p2_dev, "r0_planner", lambda seed, path, d: Waits()))
             for p in patches:
                 p.start()
             try:
                 (folder/"replays").mkdir()
-                jobs = [("A1", 37, None), ("D_free", 17, "D16"), ("D_route", 73, "T75")]
+                jobs = [("A1", 37, None), ("D_free", 17, "D16"), ("D_route", 73, "T75"), ("D_route", 73, "HG")]
                 v2_p2_dev.replay(Path("map.gpkg"), "boston", jobs)
                 saved = {}
                 for model, seed, mode in jobs:
                     with np.load(v2_p2_dev.output("boston", model, seed, mode)) as z:
-                        saved[model] = {key: z[key] for key in z}
+                        saved[model if mode != "HG" else "hybrid"] = {key: z[key] for key in z}
             finally:
                 for p in patches:
                     p.stop()
@@ -257,6 +288,11 @@ class Replays(unittest.TestCase):
         self.assertEqual([int(saved[m]["samples"]) for m in ("D_free", "A1", "D_route")], [16, 0, 16])
         self.assertEqual([float(saved[m]["gate"]) for m in ("D_free", "A1", "D_route")], [-1., -1., .75])
         self.assertEqual(str(saved["D_route"]["mode"]), "T75")
+        self.assertEqual((str(saved["hybrid"]["mode"]), int(saved["hybrid"]["samples"])), ("HG", 16))
+        self.assertGreater(float(saved["hybrid"]["seconds_v1"]), 0)
+        self.assertTrue(np.isfinite(saved["hybrid"]["mean_error"]).all())
+        self.assertEqual(len(v2_p2_dev.jobs_for("hybrid")), 6)
+        self.assertEqual(v2_p2_dev.report_path("singapore", "hybrid").name, "v2_p2d_closed_singapore.csv")
         self.assertEqual(v2_p2_dev.output("boston", "A0", 17).name, "p1_route_17_H2_boston.npz")
         self.assertEqual(v2_p2_dev.output("singapore", "D_route", 73, "D1").name, "p2_D_route_73_D1_H2_singapore.npz")
         self.assertEqual(v2_p2_dev.output("boston", "D_route", 17, "T90").name, "p2_D_route_17_T90_H2_boston.npz")
