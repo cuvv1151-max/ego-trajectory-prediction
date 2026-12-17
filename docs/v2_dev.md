@@ -563,3 +563,45 @@ python -m experiments.v2_freeze freeze
 python -m experiments.v2_latency "$BOS" boston
 ~~~
 
+### G frozen: done
+
+`results/v2_g_freeze.json` holds 94 source fingerprints, the three model hashes and the seven records that chose G. Every round 8 file matched its lock.
+
+### P5 results: the budget
+
+Measured once with `experiments/v2_latency.py` on 100 Boston development clips: 1,200 planning calls per system, two threads, on an Intel Core Ultra 7 255H (16 logical CPUs) with PyTorch 2.15.0 (CPU). Result: `results/v2_latency_boston.json`.
+
+| Planning time per call | Median | 90th percentile | 99th percentile |
+|---|---:|---:|---:|
+| R1 (R0's planner) | **51.07 ms** | 56.25 ms | 61.60 ms |
+| G | 72.13 ms | 75.95 ms | 80.99 ms |
+| G: R0's planner inside it | 53.88 ms | 57.11 ms | 60.72 ms |
+| G: tokens | 0.94 ms | 1.31 ms | 1.76 ms |
+| G: diffusion model | 16.54 ms | 18.71 ms | 20.50 ms |
+
+**The budget is 51.07 ms**, R1's median. G's median is 1.41 times the budget, so G as frozen does not meet P5.
+
+Most of G's time is R0's planner, which G calls at every tick for every clip. One clip at a time, the diffusion model costs about a third of R0's planner. This corrects the remark in the P2d results that P5's gate was far away: that ratio came from replays that plan every clip of a set in one batch, which favours R0's planner.
+
+### P5b plan: G computed lazily
+
+Written after the P5 results and before any P5b timing or replay. G keeps R0's plan only below 2/3 m/s and the medoid of the diffusion samples only above, yet computes both for every clip. R0's planner keeps no state between calls that changes its plans: its start gate is chosen from the current observation alone (`experiments/history55.py`, Dynamic), and its lists only record. The samples depend only on the scene and their key. So computing, for each clip, only the plan G keeps gives G's plans, up to floating-point effects of batching different clips together. `src/simulation/v2_lazy.py` does this in a new module; G's frozen code is untouched.
+
+**Measurements.**
+- **Timing.** The P5 harness on the same 100 clips, timing R1, G and lazy G in one run (`experiments/v2_p5.py time`).
+- **Replays.** Lazy G with H2 and seeds 17, 37 and 73 on both development sets, compared with R1 and with G's P2d replays. The report also counts the clips whose every metric equals G's.
+
+**Rule.** Lazy G becomes G's implementation, with G's definition and models unchanged, if all three hold:
+- its median planning time is at most the P5 budget, 51.07 ms;
+- it meets the P2 margins against R1 in both cities;
+- its mean error averaged over the two cities is within 0.005 m of G's 1.635 m.
+
+`experiments/v2_p5.py decide` applies the rule and writes `results/v2_p5_decision.json`. Otherwise G keeps its frozen implementation and goes to round 9 with its measured cost reported, as the plan says.
+
+~~~bash
+python -m experiments.v2_p5 time "$BOS"
+python -m experiments.v2_p5 dev "$BOS" boston 3 && python -m experiments.v2_p5 dev "$SGP" singapore 3
+python -m experiments.v2_p5 report boston && python -m experiments.v2_p5 report singapore
+python -m experiments.v2_p5 decide
+~~~
+
