@@ -1,0 +1,91 @@
+reference,candidate,seeds,cohort,metric,clips,drives,reference_value,candidate_value,difference,low,high,drives_lower,drives_tied,drives_higher
+R1,D_route HL,all_seeds,all,overlap,1683,30,0.035849,0.036443,0.000594,-0.004450,0.005549,11,8,11
+R1,D_route HL,all_seeds,all,off_map,1683,30,0.033670,0.013468,-0.020202,-0.027424,-0.013519,23,4,3
+R1,D_route HL,all_seeds,all,mean_error,1683,30,1.789067,1.512100,-0.276967,-0.366075,-0.192633,24,0,6
+R1,D_route HL,all_seeds,hold,reaches_2m,357,30,0.009337,0.009337,0.000000,0.000000,0.000000,0,30,0
+R1,D_route HL,all_seeds,near,reaches_2m,84,28,0.428571,0.424603,-0.003968,-0.011768,0.000000,1,27,0
+R1,D_route HL,all_seeds,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+R1,D_route HL,all_seeds,moving,mean_error,1193,30,2.234629,1.863452,-0.371177,-0.492962,-0.257054,24,0,6
+R1,D_route HL,all_seeds,all,progress,1683,30,25.957583,26.491235,0.533652,0.316778,0.760304,4,0,26
+R1,D_route HL,all_seeds,all,jerk_rms,1683,30,0.844528,1.079523,0.234996,0.208693,0.261722,0,0,30
+R1,D_route HL,seeds_37_and_73,all,overlap,1683,30,0.030303,0.035651,0.005348,0.000313,0.010596,6,12,12
+R1,D_route HL,seeds_37_and_73,all,off_map,1683,30,0.033571,0.013369,-0.020202,-0.028349,-0.012784,20,8,2
+R1,D_route HL,seeds_37_and_73,all,mean_error,1683,30,1.772910,1.528759,-0.244152,-0.334627,-0.159984,26,0,4
+R1,D_route HL,seeds_37_and_73,hold,reaches_2m,357,30,0.009804,0.009804,0.000000,0.000000,0.000000,0,30,0
+R1,D_route HL,seeds_37_and_73,near,reaches_2m,84,28,0.422619,0.416667,-0.005952,-0.017652,0.000000,1,27,0
+R1,D_route HL,seeds_37_and_73,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+R1,D_route HL,seeds_37_and_73,moving,mean_error,1193,30,2.215546,1.889842,-0.325705,-0.444341,-0.213363,26,0,4
+R1,D_route HL,seeds_37_and_73,all,progress,1683,30,26.174332,26.386961,0.212630,0.007379,0.435714,11,0,19
+R1,D_route HL,seeds_37_and_73,all,jerk_rms,1683,30,0.812798,1.084134,0.271336,0.243593,0.300466,0,0,30
+R1,D_route HL,seed_17,all,overlap,1683,30,0.046940,0.038027,-0.008913,-0.017175,-0.001193,13,11,6
+R1,D_route HL,seed_17,all,off_map,1683,30,0.033868,0.013666,-0.020202,-0.027433,-0.013125,21,7,2
+R1,D_route HL,seed_17,all,mean_error,1683,30,1.821381,1.478782,-0.342599,-0.440228,-0.246369,27,0,3
+R1,D_route HL,seed_17,hold,reaches_2m,357,30,0.008403,0.008403,0.000000,0.000000,0.000000,0,30,0
+R1,D_route HL,seed_17,near,reaches_2m,84,28,0.440476,0.440476,0.000000,0.000000,0.000000,0,28,0
+R1,D_route HL,seed_17,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+R1,D_route HL,seed_17,moving,mean_error,1193,30,2.272793,1.810672,-0.462122,-0.594621,-0.329900,26,0,4
+R1,D_route HL,seed_17,all,progress,1683,30,25.524086,26.699782,1.175697,0.907115,1.442413,1,0,29
+R1,D_route HL,seed_17,all,jerk_rms,1683,30,0.907988,1.070302,0.162314,0.132154,0.191145,2,0,28
+R1,D_route HL,seed_37,all,overlap,1683,30,0.029115,0.034462,0.005348,-0.001227,0.012639,7,12,11
+R1,D_route HL,seed_37,all,off_map,1683,30,0.030897,0.013666,-0.017231,-0.025498,-0.009448,17,11,2
+R1,D_route HL,seed_37,all,mean_error,1683,30,1.785943,1.485442,-0.300500,-0.387931,-0.217650,26,0,4
+R1,D_route HL,seed_37,hold,reaches_2m,357,30,0.008403,0.008403,0.000000,0.000000,0.000000,0,30,0
+R1,D_route HL,seed_37,near,reaches_2m,84,28,0.428571,0.428571,0.000000,0.000000,0.000000,0,28,0
+R1,D_route HL,seed_37,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+R1,D_route HL,seed_37,moving,mean_error,1193,30,2.237762,1.831817,-0.405945,-0.518976,-0.293386,26,0,4
+R1,D_route HL,seed_37,all,progress,1683,30,26.144934,26.750226,0.605292,0.403674,0.818156,2,0,28
+R1,D_route HL,seed_37,all,jerk_rms,1683,30,0.806097,1.084223,0.278126,0.248692,0.309579,0,0,30
+R1,D_route HL,seed_73,all,overlap,1683,30,0.031491,0.036839,0.005348,-0.004087,0.013746,5,13,12
+R1,D_route HL,seed_73,all,off_map,1683,30,0.036245,0.013072,-0.023173,-0.032317,-0.014277,20,7,3
+R1,D_route HL,seed_73,all,mean_error,1683,30,1.759878,1.572075,-0.187803,-0.290755,-0.093668,23,0,7
+R1,D_route HL,seed_73,hold,reaches_2m,357,30,0.011204,0.011204,0.000000,0.000000,0.000000,0,30,0
+R1,D_route HL,seed_73,near,reaches_2m,84,28,0.416667,0.404762,-0.011905,-0.035305,0.000000,1,27,0
+R1,D_route HL,seed_73,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+R1,D_route HL,seed_73,moving,mean_error,1193,30,2.193331,1.947867,-0.245464,-0.380072,-0.118744,25,0,5
+R1,D_route HL,seed_73,all,progress,1683,30,26.203730,26.023697,-0.180033,-0.424391,0.069198,19,0,11
+R1,D_route HL,seed_73,all,jerk_rms,1683,30,0.819498,1.084045,0.264547,0.235231,0.293973,0,0,30
+D_route HS,D_route HL,all_seeds,all,overlap,1683,30,0.036443,0.036443,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,all_seeds,all,off_map,1683,30,0.013468,0.013468,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,all_seeds,all,mean_error,1683,30,1.512100,1.512100,-0.000000,-0.000000,0.000000,1,29,0
+D_route HS,D_route HL,all_seeds,hold,reaches_2m,357,30,0.009337,0.009337,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,all_seeds,near,reaches_2m,84,28,0.424603,0.424603,0.000000,0.000000,0.000000,0,28,0
+D_route HS,D_route HL,all_seeds,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+D_route HS,D_route HL,all_seeds,moving,mean_error,1193,30,1.863452,1.863452,-0.000000,-0.000000,0.000000,1,29,0
+D_route HS,D_route HL,all_seeds,all,progress,1683,30,26.491235,26.491235,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,all_seeds,all,jerk_rms,1683,30,1.079523,1.079523,-0.000000,-0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seeds_37_and_73,all,overlap,1683,30,0.035651,0.035651,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seeds_37_and_73,all,off_map,1683,30,0.013369,0.013369,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seeds_37_and_73,all,mean_error,1683,30,1.528759,1.528759,-0.000000,-0.000000,-0.000000,1,29,0
+D_route HS,D_route HL,seeds_37_and_73,hold,reaches_2m,357,30,0.009804,0.009804,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seeds_37_and_73,near,reaches_2m,84,28,0.416667,0.416667,0.000000,0.000000,0.000000,0,28,0
+D_route HS,D_route HL,seeds_37_and_73,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+D_route HS,D_route HL,seeds_37_and_73,moving,mean_error,1193,30,1.889842,1.889842,-0.000000,-0.000000,-0.000000,1,29,0
+D_route HS,D_route HL,seeds_37_and_73,all,progress,1683,30,26.386961,26.386961,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seeds_37_and_73,all,jerk_rms,1683,30,1.084134,1.084134,-0.000000,-0.000000,-0.000000,0,30,0
+D_route HS,D_route HL,seed_17,all,overlap,1683,30,0.038027,0.038027,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_17,all,off_map,1683,30,0.013666,0.013666,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_17,all,mean_error,1683,30,1.478782,1.478782,0.000000,-0.000000,0.000000,0,29,1
+D_route HS,D_route HL,seed_17,hold,reaches_2m,357,30,0.008403,0.008403,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_17,near,reaches_2m,84,28,0.440476,0.440476,0.000000,0.000000,0.000000,0,28,0
+D_route HS,D_route HL,seed_17,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+D_route HS,D_route HL,seed_17,moving,mean_error,1193,30,1.810672,1.810672,0.000000,-0.000000,0.000000,1,27,2
+D_route HS,D_route HL,seed_17,all,progress,1683,30,26.699782,26.699782,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_17,all,jerk_rms,1683,30,1.070302,1.070302,-0.000000,-0.000000,0.000000,1,29,0
+D_route HS,D_route HL,seed_37,all,overlap,1683,30,0.034462,0.034462,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_37,all,off_map,1683,30,0.013666,0.013666,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_37,all,mean_error,1683,30,1.485442,1.485442,-0.000000,-0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_37,hold,reaches_2m,357,30,0.008403,0.008403,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_37,near,reaches_2m,84,28,0.428571,0.428571,0.000000,0.000000,0.000000,0,28,0
+D_route HS,D_route HL,seed_37,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+D_route HS,D_route HL,seed_37,moving,mean_error,1193,30,1.831817,1.831817,-0.000000,-0.000000,-0.000000,0,30,0
+D_route HS,D_route HL,seed_37,all,progress,1683,30,26.750226,26.750226,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_37,all,jerk_rms,1683,30,1.084223,1.084223,-0.000000,-0.000000,0.000000,1,29,0
+D_route HS,D_route HL,seed_73,all,overlap,1683,30,0.036839,0.036839,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_73,all,off_map,1683,30,0.013072,0.013072,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_73,all,mean_error,1683,30,1.572075,1.572075,-0.000000,-0.000000,0.000000,1,29,0
+D_route HS,D_route HL,seed_73,hold,reaches_2m,357,30,0.011204,0.011204,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_73,near,reaches_2m,84,28,0.404762,0.404762,0.000000,0.000000,0.000000,0,28,0
+D_route HS,D_route HL,seed_73,rolling,reaches_2m,21,13,0.666667,0.666667,0.000000,0.000000,0.000000,0,13,0
+D_route HS,D_route HL,seed_73,moving,mean_error,1193,30,1.947867,1.947867,-0.000000,-0.000001,0.000000,4,26,0
+D_route HS,D_route HL,seed_73,all,progress,1683,30,26.023697,26.023697,0.000000,0.000000,0.000000,0,30,0
+D_route HS,D_route HL,seed_73,all,jerk_rms,1683,30,1.084045,1.084045,-0.000000,-0.000000,-0.000000,1,29,0

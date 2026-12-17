@@ -605,3 +605,21 @@ python -m experiments.v2_p5 report boston && python -m experiments.v2_p5 report 
 python -m experiments.v2_p5 decide
 ~~~
 
+### P5b results
+
+Results: `results/v2_p5_latency_boston.json`, `results/v2_p5_closed_{boston,singapore}.csv`, `results/v2_p5_agreement_{boston,singapore}.json` and `results/v2_p5_decision.json`.
+
+**Timing.** In one run of the P5 harness, on the same 100 Boston clips:
+
+| Planning time per call | Median | 90th percentile | 99th percentile |
+|---|---:|---:|---:|
+| R1 | 53.84 ms | 64.76 ms | 88.82 ms |
+| G | 71.09 ms | 74.97 ms | 79.97 ms |
+| Lazy G | **19.95 ms** | 55.79 ms | 60.34 ms |
+
+Lazy G runs R0's planner only on slow ticks: its median call uses the diffusion model alone (15.89 ms) and its 90th percentile is R0's planner. R1 ran a little slower than in the P5 measurement (53.84 ms against 51.07 ms); the budget stays at 51.07 ms.
+
+**Replays.** Lazy G gives G's numbers. Pooled over seeds, every round 8 row against G differs by less than 0.00005 in both cities, and every interval is zero to four decimals. Clip by clip, 20 to 25% of clips give exactly G's values and 99.7 to 99.9% are within 1e-4 on every metric. The rest diverge after a floating-point difference grows in closed loop. Mean error averaged over the two cities: 1.6349985 m, against G's 1.6350015 m.
+
+**Decision.** All three conditions hold: a median of 19.95 ms within the 51.07 ms budget, the P2 margins against R1 in both cities, and a two-city mean error 0.000003 m from G's. **Lazy G is G's implementation.** G's definition and models are unchanged, and round 9 replays G through `src/simulation/v2_lazy.py`.
+

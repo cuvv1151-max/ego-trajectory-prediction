@@ -1,0 +1,30 @@
+{
+  "rule": "docs/v2_dev.md, P5b: lazy G's median planning time at most the P5 budget, the P2 margins against R1 in both cities ({'overlap': 0.005, 'off_map': 0.005, 'hold_departure_high': 0.015}), and its two-city mean error within 0.005 m of G's",
+  "budget_ms": 51.07,
+  "lazy_median_ms": 19.95,
+  "lazy_p99_ms": 60.34,
+  "mean_error": {
+    "boston": 1.5121,
+    "singapore": 1.757897
+  },
+  "two_city_mean": 1.6349985,
+  "G_two_city_mean": 1.6350015,
+  "recipe": "A3",
+  "checks": {
+    "budget": true,
+    "margins": {
+      "boston": {
+        "overlap": true,
+        "off_map": true,
+        "hold_departure": true
+      },
+      "singapore": {
+        "overlap": true,
+        "off_map": true,
+        "hold_departure": true
+      }
+    },
+    "close_to_G": true
+  },
+  "decision": "lazy G is G's implementation"
+}
