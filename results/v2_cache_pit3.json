@@ -1,0 +1,25 @@
+{
+  "set": "pit3",
+  "clips": 2385,
+  "drives": 28,
+  "ticks": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "samples": 16695,
+  "megabytes": 26.2,
+  "mean_vehicles": 11.66,
+  "mean_lane_segments": 51.51,
+  "share_with_route_segment": 1.0,
+  "share_with_red_or_green": 0.42282120395327943,
+  "share_final_under_half_metre": 0.23402216232404913,
+  "final_displacement_m": {
+    "mean": 14.667,
+    "p90": 31.84
+  }
+}

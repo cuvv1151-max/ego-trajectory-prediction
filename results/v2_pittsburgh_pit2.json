@@ -1,0 +1,18 @@
+{
+  "part": "pit2",
+  "drives": 28,
+  "databases": 198,
+  "scenes": 2780,
+  "clips": 2635,
+  "clips_per_drive": {
+    "min": 28,
+    "median": 94.5,
+    "max": 155
+  },
+  "boxes": 2521774,
+  "signal_rows": 106650,
+  "signal_status": {
+    "green": 24692,
+    "red": 81958
+  }
+}
