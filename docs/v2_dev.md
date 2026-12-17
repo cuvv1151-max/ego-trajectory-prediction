@@ -462,3 +462,26 @@ python -m experiments.v2_p2_dev report boston gate && python -m experiments.v2_p
 python -m experiments.v2_p2_dev choose-gate
 ~~~
 
+### P2c results
+
+Development numbers. Results: `results/v2_p2c_closed_{boston,singapore}.csv` and `results/v2_p2c_selection.json`.
+
+**Closed loop with H2.** Each cell gives the candidate's value and, in brackets, the difference from R1 (upper 95% bound for holds).
+
+| Candidate | Boston mean error | Boston overlap | Boston 2 m on holds | Boston near-rest starts | Singapore mean error | Singapore 2 m on holds | Singapore near-rest starts |
+|---|---|---|---|---|---|---|---|
+| R1 | 1.789 m | 3.58% | 0.93% | 42.9% | 1.624 m | 1.53% | 11.1% |
+| D_route D16 (P2b) | 1.513 | +0.08 pp | 2.24% (≤ +3.16 pp) | 34.9% | 1.772 | 4.67% (≤ +4.16 pp) | 30.0% |
+| D_route T50 | 1.518 | +0.14 pp | 2.15% (≤ +2.89 pp) | 32.9% | 1.775 | 4.11% (≤ +3.49 pp) | 28.1% |
+| D_route T75 | 1.514 | +0.28 pp | 1.40% (≤ +1.63 pp) | 23.4% | 1.761 | 2.67% (≤ +1.93 pp) | 19.4% |
+| D_route T90 | 1.526 | **+0.57 pp** | 1.12% (≤ +1.36 pp) | 19.0% | 1.757 | 2.11% (≤ +1.39 pp) | 14.5% |
+
+In Singapore the overlap of all three thresholds is within 0.1 pp of R1's. Map departures are 1.9 to 2.0 pp below R1's in Boston and 1.6 to 1.7 pp below in Singapore, as in P2b.
+
+**Selection.** No candidate qualifies. T50 and T75 fail the hold margin in both cities. T90 meets the hold margin in both cities (upper bounds +1.36 and +1.39 pp) and every other margin except Boston overlap: +0.57 pp against +0.5 (−0.16 to +1.28). P2 selects no G.
+
+**What this says.**
+1. **The threshold moves the planner along a trade-off without improving it.** Raising τ from 0.5 to 0.9 cuts hold crossings (Boston 2.15% to 1.12%, Singapore 4.11% to 2.11%) and near-rest starts with them (32.9% to 19.0%, 28.1% to 14.5%). At T90 the diffusion planner starts and holds about as often as the regression model on A3: in Boston 19.0% of starts and 1.12% of holds against 21.0% and 1.40%, in Singapore 14.5% and 2.11% against 13.5% and 2.00%. In Boston R1 does better on both at once: 42.9% of starts and 0.93% of holds. The learned planners keep "go" and "wait" apart, but tell which one a moment calls for less well than v1's start switch.
+2. **Waiting longer costs overlap.** T90 against D16 in Boston: overlap +0.50 pp (+0.29 to +0.72), hold crossings −1.12 pp, near-rest starts −15.9 pp. In a nonreactive replay, logged traffic behind the ego does not stop when the ego waits longer than the logged driver did. The extra overlaps are probably of that kind, but the replays do not record which vehicle ran into which.
+3. **Above 2/3 m/s nothing changed, as designed.** Mean error on moving clips differs from D16 by at most 0.006 m in either city.
+
