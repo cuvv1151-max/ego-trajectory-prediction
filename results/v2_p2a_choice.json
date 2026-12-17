@@ -1,0 +1,46 @@
+{
+  "rule": "docs/v2_dev.md, P2a: lowest H2 replay mean error averaged over Boston and Singapore development; the first recipe in the order A0, A1, A2, A3 within 0.01 m of the lowest goes",
+  "recipes": {
+    "A0": {
+      "pittsburgh": false,
+      "mirror": false
+    },
+    "A1": {
+      "pittsburgh": false,
+      "mirror": true
+    },
+    "A2": {
+      "pittsburgh": true,
+      "mirror": false
+    },
+    "A3": {
+      "pittsburgh": true,
+      "mirror": true
+    }
+  },
+  "mean_error": {
+    "A0": {
+      "boston": 1.51904731766101,
+      "singapore": 1.8725151942417597
+    },
+    "A1": {
+      "boston": 1.5076783869100734,
+      "singapore": 1.7964227353466204
+    },
+    "A2": {
+      "boston": 1.4076699524406153,
+      "singapore": 1.7580350370569267
+    },
+    "A3": {
+      "boston": 1.460222422049591,
+      "singapore": 1.6550200930250583
+    }
+  },
+  "two_city_mean": {
+    "A0": 1.6957812559513847,
+    "A1": 1.652050561128347,
+    "A2": 1.582852494748771,
+    "A3": 1.5576212575373245
+  },
+  "chosen": "A3"
+}

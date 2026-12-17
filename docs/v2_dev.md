@@ -376,3 +376,35 @@ Built by `experiments/v2_p2_dev.py data`, two parts at a time. Records: `results
 - **Size.** Pittsburgh drives give about 95 clips each, against about 62 for Boston's, so recipes A2 and A3 train on 96,383 samples, 2.5 times P1's 38,472. They choose the epoch on 30,135 samples (train3 and pit3).
 - **Scenes.** Pittsburgh scenes have fewer vehicles than Boston's (about 12 against 19), and about as many held samples. Every clip has a route. Most traffic light rows are red (77%).
 
+### P2a results
+
+Development numbers: they steer P2b and decide nothing. Each recipe has three seeds, replayed with H2 on both development sets; intervals are paired drive bootstraps pooled over seeds. Results: `results/v2_p2_train_{A1,A2,A3}_{17,37,73}.json`, `results/v2_p2a_closed_{boston,singapore}.csv` and `results/v2_p2a_choice.json`.
+
+**Training.** Every run trained on an RTX 4090 in 2 to 5 minutes. All ran the full 30 epochs except A3 with seed 37, which stopped at epoch 21 under P1's patience of 5 and kept epoch 16. Its validation ADE is 0.462 m against 0.434 and 0.427 m for the other A3 seeds. The rule stands.
+
+**Closed loop with H2.** Each cell gives the recipe's value and, in brackets, the difference from R1 (upper 95% bound for holds).
+
+| Recipe | Boston mean error | Boston 2 m on holds | Boston near-rest starts | Singapore mean error | Singapore 2 m on holds | Singapore near-rest starts |
+|---|---|---|---|---|---|---|
+| R1 | 1.789 m | 0.93% | 42.9% | 1.624 m | 1.53% | 11.1% |
+| A0 (P1 route) | 1.519 (−0.270) | 0.84% (≤ +1.07 pp) | 4.8% | 1.873 (+0.248) | 2.83% (≤ +2.37 pp) | 9.1% |
+| A1 mirrored | 1.508 (−0.281) | 0.65% (≤ +0.52 pp) | 1.6% | 1.796 (+0.172) | 1.78% (≤ +1.42 pp) | 6.6% |
+| A2 Pittsburgh | **1.408 (−0.381)** | 2.24% (≤ +2.92 pp) | **25.4%** | 1.758 (+0.134) | 4.11% (≤ +3.65 pp) | **22.9%** |
+| A3 both | 1.460 (−0.329) | 1.40% (≤ +1.58 pp) | 21.0% | **1.655 (+0.031)** | 2.00% (≤ +1.31 pp) | 13.5% |
+
+| Recipe | Boston overlap | Boston off map | Singapore overlap | Singapore off map |
+|---|---|---|---|---|
+| A0 | +0.24 pp | −0.28 pp | +0.29 pp | +2.25 pp |
+| A1 | +0.63 pp | −0.65 pp | +0.17 pp | +2.67 pp |
+| A2 | −0.32 pp | −1.23 pp | +0.17 pp | −0.11 pp |
+| A3 | −0.30 pp | −0.83 pp | +0.07 pp | −0.11 pp |
+
+**Choice.** Two-city mean errors: A0 1.696, A1 1.652, A2 1.583, A3 1.558 m. A3 is lowest, and no simpler recipe is within 0.01 m of it, so **P2b trains on A3**.
+
+**What this says.**
+1. **Pittsburgh is the larger lever.** Against A0, A2 lowers mean error by 0.11 m in both cities (Boston −0.111, −0.154 to −0.068; Singapore −0.114, −0.139 to −0.089). It cuts Singapore map departures by 2.4 pp. It also brings back starts from rest: near-rest starts reaching 2 m rise from 4.8% to 25.4% in Boston and from 9.1% to 22.9% in Singapore. The cost is more 2 m crossings on holds: +1.40 pp in Boston and +1.28 pp in Singapore against A0.
+2. **Mirroring helps Singapore only.** Alone (A1 against A0) it lowers Singapore error by 0.076 m and Singapore hold crossings by 1.05 pp, leaves Boston error unchanged (−0.011, −0.029 to +0.006), and adds 0.42 pp of Singapore map departures. On top of Pittsburgh (A3 against A2, not paired in the report) Singapore error falls from 1.758 to 1.655 m and Singapore hold crossings from 4.11% to 2.00%, while Boston error rises from 1.408 to 1.460 m.
+3. **Part of A3's Boston cost is one seed.** A3 with seed 37, the run that stopped at epoch 21, has a Boston replay error of 1.588 m, against 1.404 and 1.388 m for the other two seeds. The choice does not depend on it: A3 is lowest with it included.
+4. **Starts and holds still trade against each other.** Every recipe that starts from rest more often also crosses 2 m on holds more often, A2 most. That is the averaging of "wait" and "go" that the diffusion head is meant to remove.
+5. **The regression head on A3 nearly meets the G margins.** In Singapore it meets all three. In Boston the upper bound of hold crossings is +1.58 pp, against the margin of +1.5. It is not a G candidate; in P2b it is the regression model each diffusion candidate is compared with.
+
