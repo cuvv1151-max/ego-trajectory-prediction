@@ -623,3 +623,52 @@ Lazy G runs R0's planner only on slow ticks: its median call uses the diffusion 
 
 **Decision.** All three conditions hold: a median of 19.95 ms within the 51.07 ms budget, the P2 margins against R1 in both cities, and a two-city mean error 0.000003 m from G's. **Lazy G is G's implementation.** G's definition and models are unchanged, and round 9 replays G through `src/simulation/v2_lazy.py`.
 
+
+### P3 plan: the rule baseline PDM-Closed
+
+Written before any P3 replay on a development set. P3 answers the v2 plan's third question: how does PDM-Closed, a rule baseline from the literature, compare with R1 and G? It is replayed and reported. Nothing is selected, and nothing here changes G, its freeze or its implementation.
+
+**The planner.** `src/models/pdm_closed.py`, written for these replays from the paper and its technical report (Dauner et al., 2023), with the report's parameters. Every 0.5 s, for every clip:
+- **Centerline.** The ego's lane and its successors up to 120 m ahead.
+- **Proposals.** 15 IDM rollouts of 4 s at 0.1 s: lateral offsets of −1, 0 and +1 m, times target speeds of 20, 40, 60, 80 and 100% of the speed limit. The limit comes from the map, or is 15 m/s where the map has none. The IDM uses a minimum gap of 1 m, a 1.5 s headway, 1.5 m/s² acceleration, 3 m/s² comfortable deceleration and an exponent of 10. The leader is the nearest vehicle overlapping the shifted lane ahead. A red light is a standing object at the start of its lane connector.
+- **Forecasts.** Every vehicle within 80 m at constant velocity.
+- **Score.** An at-fault collision or leaving the drivable area sets a proposal's score to zero. Otherwise the score is the weighted mean of progress (5), time to collision (5) and comfort (2). These are nuPlan's weights; following the report, speed limit compliance and nuPlan's making-progress multiplier are left out.
+- **Plan.** The best proposal, unless it collides within 2 s; then an emergency brake. The plan is its positions at 0.5 to 3 s, which the executor tracks like any other system's plan.
+
+**Simplifications and our own choices.**
+- **Centerline.** At each fork, the successor in a route roadblock, else the straightest. There is no Dijkstra search over the route. Without a lane within 10 m, the planner brakes straight ahead at 3 m/s².
+- **Rollouts.** Proposals follow the shifted centerline exactly; there is no LQR tracker or bicycle propagation. The offset blends linearly from the ego's own offset over 2 s. The IDM's braking is clipped at 6 m/s².
+- **Forecasts.** The replays carry vehicle boxes only, so there are no pedestrians, cyclists or static objects. Velocities come from the last two observed frames, 0.5 s apart.
+- **At fault.** A new overlap counts while the ego moves faster than 0.05 m/s, unless the other vehicle's centre is behind the ego's rear bumper. Overlaps already present at the start are ignored.
+- **Drivable area.** A box corner that was inside at the start goes outside. The area is the lane, connector and intersection polygons, the same area the off-map metric uses.
+- **Scoring left out.** There is no driving-direction multiplier.
+- **Comfort.** Longitudinal acceleration within −4.05 to 2.4 m/s² and longitudinal jerk at most 4.13 m/s³, nuPlan's thresholds. There are no lateral or yaw terms.
+- **Progress.** Progress is normalised by the best valid proposal's progress only when that exceeds 5 m; below that, every proposal gets 1.
+- **Red lights.** A red light counts while the ego's rear bumper has not passed the connector's start, so a car stopped with its front over the line stays. The original ignores a red connector the ego is wholly within.
+- **Ties.** Ties go to the first proposal: no offset, full target speed. When every proposal scores zero, that proposal is driven unless the emergency brake applies.
+- **Emergency brake.** Any new overlap within 2 s while moving brakes the ego at 4.05 m/s² along the centerline.
+- **Speed limits.** Boston has speed limits on 88 of 1,230 lanes and 139 of 1,789 connectors, and Singapore has none. So the 15 m/s default applies to most of both development cities.
+
+**Checked on training data only.** Before this plan was written, the planner was run on Pittsburgh training part `pit0`: open loop on 60 clips, closed loop on 40, to find bugs. That led to four changes:
+- the IDM exponent, from 4 to the report's 10;
+- the score, which dropped speed limit compliance and a making-progress multiplier, following the report;
+- the fallback, where braking whenever every proposal scored zero gave way to the report's emergency brake;
+- the red-light rule, which had released a car stopped with its front over the line.
+
+No development clip has been replayed with PDM-Closed.
+
+**Las Vegas, for the record.** While writing the planner, a check of the speed-limit columns ran over all four maps, the Las Vegas map included: it counted how many of its lanes and connectors have a limit (all of them). No Las Vegas log was opened.
+
+**Replays.** PDM-Closed with the pursuit tracker, as the round 9 draft names for P, and with H2, as R1 and G use, on both development sets (`experiments/v2_p3.py dev`). The planner is deterministic, so there is one replay per executor and set, and it stands for each seed in the pooled tables.
+
+**Report.** `experiments/v2_p3.py report` prints the round 8 rows with the paired drive bootstrap for five pairs:
+- P with pursuit against R0 and against R1;
+- P with H2 against R1 and against G (lazy G's P5b replays);
+- P with H2 against P with pursuit.
+
+It writes `results/v2_p3_closed_{boston,singapore}.csv` and `results/v2_p3_fallbacks_{boston,singapore}.json`, which hold the shares of plans without a lane, with every proposal at zero and with the emergency brake. P's numbers are reported whatever they are. The planner is not tuned on them; a bug fix, if one is needed, is recorded here with the rerun. The round 9 plan settles, after these results, which executor P uses and whether C3 is confirmatory.
+
+~~~bash
+python -m experiments.v2_p3 dev "$BOS" boston 2 && python -m experiments.v2_p3 dev "$SGP" singapore 2
+python -m experiments.v2_p3 report boston && python -m experiments.v2_p3 report singapore
+~~~
