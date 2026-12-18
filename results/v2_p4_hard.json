@@ -1,0 +1,191 @@
+{
+  "rule": "docs/v2_dev.md, P4 plan",
+  "parts": [
+    "train0",
+    "train1",
+    "train2",
+    "pit0",
+    "pit1",
+    "pit2"
+  ],
+  "large_quantile": 0.9,
+  "seeds": {
+    "17": {
+      "large_error_threshold": 3.438,
+      "clips": 13769,
+      "hard": 1536,
+      "share": 0.1116,
+      "contact": 355,
+      "departure": 38,
+      "large": 1377,
+      "parts": {
+        "train0": {
+          "clips": 1820,
+          "hard": 203,
+          "T_sha256": "1a8bd63de8d4843569a7086d6083c5285bdced075cf5d44d0e40ee7822f0e6c2",
+          "contact": 58,
+          "departure": 6,
+          "large": 175
+        },
+        "train1": {
+          "clips": 1822,
+          "hard": 209,
+          "T_sha256": "807b9e148bf3445ea5cfa88061a90c3cb352aa31990881ad0006c4c9943b62e5",
+          "contact": 54,
+          "departure": 4,
+          "large": 189
+        },
+        "train2": {
+          "clips": 1854,
+          "hard": 206,
+          "T_sha256": "1769e769d5366f8619dbc3d5a3da3875873a747365c29c70a1615daf5e114d5e",
+          "contact": 55,
+          "departure": 5,
+          "large": 184
+        },
+        "pit0": {
+          "clips": 2817,
+          "hard": 329,
+          "T_sha256": "f3ea0f6ff2d05669abf96df3f547488903dab3060ba3151fbd134a0f2f3ca9c6",
+          "contact": 63,
+          "departure": 11,
+          "large": 301
+        },
+        "pit1": {
+          "clips": 2821,
+          "hard": 315,
+          "T_sha256": "edc273e0ccb07e6d979a2e67d0b351fb4eb0c0b987112a1e4e84306f0f629569",
+          "contact": 65,
+          "departure": 8,
+          "large": 280
+        },
+        "pit2": {
+          "clips": 2635,
+          "hard": 274,
+          "T_sha256": "2878fcc1c76169c17ce75e552ce893b3a2777ef9b8a0b3a19b0ae274d38a5f04",
+          "contact": 60,
+          "departure": 4,
+          "large": 248
+        }
+      }
+    },
+    "37": {
+      "large_error_threshold": 3.413,
+      "clips": 13769,
+      "hard": 1558,
+      "share": 0.1132,
+      "contact": 369,
+      "departure": 37,
+      "large": 1377,
+      "parts": {
+        "train0": {
+          "clips": 1820,
+          "hard": 225,
+          "T_sha256": "1a8bd63de8d4843569a7086d6083c5285bdced075cf5d44d0e40ee7822f0e6c2",
+          "contact": 64,
+          "departure": 4,
+          "large": 192
+        },
+        "train1": {
+          "clips": 1822,
+          "hard": 217,
+          "T_sha256": "807b9e148bf3445ea5cfa88061a90c3cb352aa31990881ad0006c4c9943b62e5",
+          "contact": 50,
+          "departure": 5,
+          "large": 196
+        },
+        "train2": {
+          "clips": 1854,
+          "hard": 195,
+          "T_sha256": "1769e769d5366f8619dbc3d5a3da3875873a747365c29c70a1615daf5e114d5e",
+          "contact": 52,
+          "departure": 5,
+          "large": 172
+        },
+        "pit0": {
+          "clips": 2817,
+          "hard": 315,
+          "T_sha256": "f3ea0f6ff2d05669abf96df3f547488903dab3060ba3151fbd134a0f2f3ca9c6",
+          "contact": 70,
+          "departure": 12,
+          "large": 279
+        },
+        "pit1": {
+          "clips": 2821,
+          "hard": 323,
+          "T_sha256": "edc273e0ccb07e6d979a2e67d0b351fb4eb0c0b987112a1e4e84306f0f629569",
+          "contact": 70,
+          "departure": 8,
+          "large": 291
+        },
+        "pit2": {
+          "clips": 2635,
+          "hard": 283,
+          "T_sha256": "2878fcc1c76169c17ce75e552ce893b3a2777ef9b8a0b3a19b0ae274d38a5f04",
+          "contact": 63,
+          "departure": 3,
+          "large": 247
+        }
+      }
+    },
+    "73": {
+      "large_error_threshold": 3.6156,
+      "clips": 13769,
+      "hard": 1563,
+      "share": 0.1135,
+      "contact": 379,
+      "departure": 36,
+      "large": 1377,
+      "parts": {
+        "train0": {
+          "clips": 1820,
+          "hard": 220,
+          "T_sha256": "1a8bd63de8d4843569a7086d6083c5285bdced075cf5d44d0e40ee7822f0e6c2",
+          "contact": 73,
+          "departure": 4,
+          "large": 183
+        },
+        "train1": {
+          "clips": 1822,
+          "hard": 222,
+          "T_sha256": "807b9e148bf3445ea5cfa88061a90c3cb352aa31990881ad0006c4c9943b62e5",
+          "contact": 52,
+          "departure": 5,
+          "large": 199
+        },
+        "train2": {
+          "clips": 1854,
+          "hard": 213,
+          "T_sha256": "1769e769d5366f8619dbc3d5a3da3875873a747365c29c70a1615daf5e114d5e",
+          "contact": 52,
+          "departure": 5,
+          "large": 189
+        },
+        "pit0": {
+          "clips": 2817,
+          "hard": 319,
+          "T_sha256": "f3ea0f6ff2d05669abf96df3f547488903dab3060ba3151fbd134a0f2f3ca9c6",
+          "contact": 69,
+          "departure": 11,
+          "large": 283
+        },
+        "pit1": {
+          "clips": 2821,
+          "hard": 319,
+          "T_sha256": "edc273e0ccb07e6d979a2e67d0b351fb4eb0c0b987112a1e4e84306f0f629569",
+          "contact": 73,
+          "departure": 7,
+          "large": 283
+        },
+        "pit2": {
+          "clips": 2635,
+          "hard": 270,
+          "T_sha256": "2878fcc1c76169c17ce75e552ce893b3a2777ef9b8a0b3a19b0ae274d38a5f04",
+          "contact": 60,
+          "departure": 4,
+          "large": 240
+        }
+      }
+    }
+  }
+}

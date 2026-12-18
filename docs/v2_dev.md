@@ -772,3 +772,15 @@ Local CMD, after bringing the six models and their JSON files back:
 python -m experiments.v2_p4 dev "$BOS" boston 3 && python -m experiments.v2_p4 dev "$SGP" singapore 3
 python -m experiments.v2_p4 report boston && python -m experiments.v2_p4 report singapore && python -m experiments.v2_p4 choose
 ~~~
+
+### P4 mining: done
+
+`results/v2_p4_hard.json`. Each seed's G was replayed on the 13,769 clips of the six training parts.
+
+| Seed | Hard clips | Contacts | False departures | Large errors (threshold) |
+|---|---:|---:|---:|---:|
+| 17 | 1,536 (11.2%) | 355 | 38 | 1,377 (≥ 3.44 m) |
+| 37 | 1,558 (11.3%) | 369 | 37 | 1,377 (≥ 3.41 m) |
+| 73 | 1,563 (11.4%) | 379 | 36 | 1,377 (≥ 3.62 m) |
+
+Large errors make up most of the hard clips. Contacts touch 2.6 to 2.8% of the clips, and part of them are also large errors. False departures are rare, as expected with R0's planner below 2/3 m/s. The share of hard clips is similar in every part, Boston and Pittsburgh alike: 10.2 to 12.4%. Training on the GPU server comes next (P4 plan, step 3).
