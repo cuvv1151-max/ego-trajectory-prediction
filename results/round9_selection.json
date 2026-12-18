@@ -1,0 +1,43 @@
+{
+  "G": {
+    "above": "medoid of the sixteen samples",
+    "below": "R0's planner, as replayed for R1 in round 8",
+    "executor": "H2",
+    "head": "diffusion",
+    "mode": "switch",
+    "models": [
+      "artifacts/v2/p2_D_route_17.pt",
+      "artifacts/v2/p2_D_route_37.pt",
+      "artifacts/v2/p2_D_route_73.pt"
+    ],
+    "name": "D_route HS",
+    "noise_key": "(seed, clip, tick)",
+    "reach": 2.0,
+    "recipe": "A3",
+    "samples": 16,
+    "seeds": [
+      17,
+      37,
+      73
+    ],
+    "slow": 0.6666666666666666,
+    "steps": 10,
+    "variant": "route"
+  },
+  "P": "PDM-Closed + pursuit",
+  "R0": "calibrated switch + pursuit",
+  "R1": "calibrated switch + H2",
+  "evidence": {
+    "docs/v2_dev.md": "406df166650d1f9ab47ed1a17184429cfd20787a1afec0f99a6bac2884eef73a",
+    "results/round8_selection.json": "a19142ad53459f22c0d509945a8e710d441f923158b0502d1ce5fe4713cd0a17",
+    "results/v2_g_freeze.json": "e1cebb38851d636f815cfcb872c59e743c64820ba7540b655cedfab7d7244dcf",
+    "results/v2_p4_closed_boston.csv": "ef4f9c8357ad58d69224384b68726111fef07dbf7ce7821528a3ef66b5fd56ca",
+    "results/v2_p4_closed_singapore.csv": "abe71ff4c3943e207a3bc31885b96f4ed1382f59837d723ca847ac1b1ec08c20",
+    "results/v2_p4_selection.json": "95e1b5d4a880bb9dad0da4a25692fa46ce6afcdff6536c874a98480b670c8077",
+    "results/v2_p5_decision.json": "f2a9657f218f4d222610594b5a1d44c8f43dc3ba16ca1ee2612e8551b22d8f03",
+    "results/v2_runner_check_boston_17.json": "a5e033101f264ac717c4276a591f1d7de8d61b9ec9ec4dc8d4aee9364c489e4d",
+    "results/v2_runner_check_singapore_17.json": "fcb3f275921948304a9f4bec41ffa9cff6ab4c5776fae5b632153ea03658277a"
+  },
+  "implementation": "lazy",
+  "plan": "ed1a7eee88d09097a6fbbb71cf166929235c3026d0d3e91230becb24520cb34a"
+}
