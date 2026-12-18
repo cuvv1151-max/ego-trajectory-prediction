@@ -719,3 +719,56 @@ So the planner almost always plans from its own scored proposals.
 **For the round 9 plan** (settled there, not here):
 - **Executor.** Keep pursuit for P, as the draft says. H2 lowers P's error but more than doubles its map departure in Singapore.
 - **C3.** Make it descriptive only. P is 3 to 5 m behind R1 on replay error in both development cities, so a confirmatory test of P against R1 on error would only confirm a known gap.
+
+### P4 plan: hard samples
+
+Written before any P4 replay or training run. The P3 results ended with a proposal to skip P4. P4 runs anyway, because G's Singapore error is 0.134 m above R1's (+0.095 to +0.172). It follows the v2 plan: replay G on the training pool, collect contacts, false departures and large errors, then reweight and retrain. G stays frozen (`results/v2_g_freeze.json`) unless the rule below picks a retrained model.
+
+1. **Mine.**
+   - **Replays.** G is replayed as lazy G (R0's planner below 2/3 m/s, the medoid of sixteen diffusion samples above, H2), for each seed. The sets are the six parts its models trained on: Boston `train0` to `train2` and Pittsburgh `pit0` to `pit2`. The parts `train3` and `pit3` choose the epoch and are not mined. Command: `experiments/v2_p4.py mine`.
+   - **In-sample.** Both the diffusion models and R0's planner have trained on these drives, so the failures found here understate those on new drives. That is the price of mining only in the training pool.
+   - **No gate check.** R0's check that its gate's drives differ from the set's is skipped in these replays. The check guards development results; it has no role here.
+2. **Hard clips.** Each seed's hard clips come from that seed's replays only. A clip is hard if any of these holds, and it may hold several:
+   - **contact:** an overlap with another vehicle;
+   - **false departure:** a hold clip (logged ego slower than 0.5 m/s at the start and moving at most 0.5 m) in which the replayed ego moves 2 m or more;
+   - **large error:** a mean error at or above the 90th percentile of that seed's six parts.
+   
+   `experiments/v2_p4.py hard` writes `artifacts/v2/p4_hard_{seed}.npz` and `results/v2_p4_hard.json`. The JSON holds the threshold and the counts by seed, part and kind. Below 2/3 m/s G plans with R0's planner, so false departures start in R0's plans, and retraining the diffusion model can change them only once the ego is moving. They are mined as the v2 plan says.
+3. **Retrain.** D_route is retrained on recipe A3 from scratch. Seed, configuration, epochs, early stopping and validation parts are those of G's models, so only the training draws change: every training sample of a hard clip, at all seven ticks, appears k times. There are two candidates:
+   - **W2:** k = 2;
+   - **W4:** k = 4.
+   
+   Training runs on the GPU server with `experiments/v2_p4.py train W2|W4 SEED`. It writes `artifacts/v2/p4_{W2,W4}_{seed}.pt` and `results/v2_p4_train_{W2,W4}_{seed}.json`.
+4. **Development replays.** Each candidate is planned exactly as G is, as lazy G with H2, with the new diffusion weights. It runs on both development sets for the three seeds, with `experiments/v2_p4.py dev`.
+5. **Report.** `experiments/v2_p4.py report` gives the round 8 rows of each candidate against R1 and against G, using lazy G's P5b replays. It writes `results/v2_p4_closed_{boston,singapore}.csv`.
+6. **Rule.** This is P2's rule, with G kept unless beaten by a margin:
+   - **Qualify.** A candidate qualifies if, in both cities, against R1 and pooled over seeds:
+     - the overlap estimate is at most +0.5 pp;
+     - the map departure estimate is at most +0.5 pp;
+     - the upper bound of hold departures is at most +1.5 pp.
+   - **Replace.** The qualifying candidate with the lowest two-city mean error replaces G only if that mean is more than 0.005 m below G's (lazy G: 1.6350 m). Otherwise G stays.
+   - **Record.** `experiments/v2_p4.py choose` writes `results/v2_p4_selection.json`. The record also holds each candidate's mean-error difference from G in each city, with its interval. So whether hard samples help in Singapore, where G is weakest, is visible whatever the decision.
+7. **If a candidate replaces G.**
+   - **Freeze.** It is frozen in a new file, `results/v2_g4_freeze.json`, before the round 9 plan is registered. G's freeze stays as P2's record.
+   - **Latency.** It is not re-measured: the network, the sampler and the code are G's, and only the weights differ.
+
+**A caveat stated in advance.** The training pool has no Singapore drives. Singapore development never trains anything, so every hard clip comes from Boston or Pittsburgh. Whether such samples close the Singapore gap is the open question P4 answers.
+
+Local CMD (the maps as in earlier phases; `PIT` is the Pittsburgh map):
+
+~~~bash
+python -m experiments.v2_p4 mine "$BOS" "$PIT" 4 && python -m experiments.v2_p4 hard
+~~~
+
+GPU server, after copying `artifacts/v2/p4_hard_{17,37,73}.npz` there:
+
+~~~bash
+for s in 17 37 73; do python -m experiments.v2_p4 train W2 $s && python -m experiments.v2_p4 train W4 $s; done
+~~~
+
+Local CMD, after bringing the six models and their JSON files back:
+
+~~~bash
+python -m experiments.v2_p4 dev "$BOS" boston 3 && python -m experiments.v2_p4 dev "$SGP" singapore 3
+python -m experiments.v2_p4 report boston && python -m experiments.v2_p4 report singapore && python -m experiments.v2_p4 choose
+~~~
