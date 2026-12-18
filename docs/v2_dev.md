@@ -672,3 +672,50 @@ It writes `results/v2_p3_closed_{boston,singapore}.csv` and `results/v2_p3_fallb
 python -m experiments.v2_p3 dev "$BOS" boston 2 && python -m experiments.v2_p3 dev "$SGP" singapore 2
 python -m experiments.v2_p3 report boston && python -m experiments.v2_p3 report singapore
 ~~~
+
+### P3 results
+
+Results: `results/v2_p3_closed_{boston,singapore}.csv` and `results/v2_p3_fallbacks_{boston,singapore}.json`. Values are pooled over seeds; P's single replay stands for each seed.
+
+| Boston | Overlap | Off map | Mean error | Hold departure | Progress | Jerk RMS |
+|---|---:|---:|---:|---:|---:|---:|
+| R0 | 7.84% | 4.02% | 1.770 m | 1.68% | 26.13 m | 0.85 |
+| R1 | 3.58% | 3.37% | 1.789 m | 0.93% | 25.96 m | 0.84 |
+| G | 3.64% | 1.35% | 1.512 m | 0.93% | 26.49 m | 1.08 |
+| P, pursuit | 7.72% | 4.52% | 5.335 m | 50.70% | 26.64 m | 2.16 |
+| P, H2 | 6.48% | 7.72% | 4.868 m | 30.25% | 26.44 m | 2.51 |
+
+| Singapore | Overlap | Off map | Mean error | Hold departure | Progress | Jerk RMS |
+|---|---:|---:|---:|---:|---:|---:|
+| R0 | 3.32% | 7.53% | 1.615 m | 1.81% | 23.62 m | 0.83 |
+| R1 | 1.64% | 4.56% | 1.624 m | 1.53% | 23.52 m | 0.76 |
+| G | 1.50% | 2.87% | 1.758 m | 1.50% | 24.09 m | 1.12 |
+| P, pursuit | 2.67% | 6.43% | 6.599 m | 66.00% | 25.38 m | 2.02 |
+| P, H2 | 2.46% | 14.19% | 6.110 m | 50.50% | 25.39 m | 2.47 |
+
+Hold departure is the share of hold clips in which the ego moves 2 m or more.
+
+**Replay error.** PDM-Closed is 3 to 5 m further from the logged drives than R0, R1 and G, in both cities and with both executors. Against R0, P with pursuit adds 3.57 m in Boston (3.24 to 3.89) and 4.98 m in Singapore (4.86 to 5.11). Against G, P with H2 adds 3.36 m and 4.35 m.
+
+**Why.** PDM-Closed drives faster and farther than the logged drivers. Over the six seconds, P with pursuit travels 38.6 m in Boston against R0's 27.5 m (seed 17), and 42.7 m in Singapore against 23.6 m. Clips where P drives more than 20% farther than R0 carry 76% of its extra error in Boston and 93% in Singapore. Its IDM aims for the speed limit, or 15 m/s where the map has none, which is most of Boston and all of Singapore. It also departs from holds: the logged driver stays put, but nothing P sees tells it to wait in 51% (Boston) and 66% (Singapore) of those clips with pursuit. Progress is capped at the logged path's length, so driving faster hardly shows there (+0.5 to +1.9 m).
+
+**Safety proxies.**
+- **P with pursuit against R0**, its executor twin:
+  - Boston: overlap −0.12 pp (−1.83 to +1.63) and off map +0.50 pp (−0.81 to +1.69), so no clear difference.
+  - Singapore: lower on both, overlap −0.65 pp (−1.16 to −0.14) and off map −1.11 pp (−1.87 to −0.35).
+- **P with pursuit against R1**: higher overlap in both cities, +4.14 pp (+2.53 to +5.71) in Boston and +1.04 pp (+0.61 to +1.45) in Singapore. Its off map is higher in Singapore, +1.87 pp (+1.16 to +2.57), and +1.15 pp (−0.04 to +2.23) in Boston.
+- **P with H2 against R1 and G**: worse on overlap and off map in both cities. The largest gap is off map in Singapore: +9.63 pp against R1 and +11.32 pp against G.
+- **H2 with P's plans.** H2 lowers P's error by 0.47 to 0.49 m, its hold departures by 15 to 20 pp, and its overlap by 1.25 pp in Boston. But it raises P's off map by 3.2 pp in Boston and 7.8 pp in Singapore. For R0's plans, H2 lowered off map. Why H2 drives P's faster plans off the map more often was not investigated.
+
+**Fallbacks.**
+- No lane: 0.2 to 0.35% of plans.
+- Every proposal at zero: 2.4 to 3.3%.
+- Emergency brake: 0.6 to 1.5%.
+
+So the planner almost always plans from its own scored proposals.
+
+**Reading.** On these replays, PDM-Closed is no rival on replay error. Its design, progress toward the speed limit and no notion of why a logged driver waits, is far from the logged behaviour that replay error measures. With pursuit, its overlap and map departure are close to R0's or lower, but its overlap is above R1's. This says nothing against PDM-Closed's closed-loop driving in nuPlan's own simulator, which scores progress and rules, not closeness to the log. As planned, P was not tuned on these results. A lower default speed or a hold rule might well narrow the error gap, but that would be tuning a baseline on development data.
+
+**For the round 9 plan** (settled there, not here):
+- **Executor.** Keep pursuit for P, as the draft says. H2 lowers P's error but more than doubles its map departure in Singapore.
+- **C3.** Make it descriptive only. P is 3 to 5 m behind R1 on replay error in both development cities, so a confirmatory test of P against R1 on error would only confirm a known gap.
