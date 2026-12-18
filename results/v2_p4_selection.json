@@ -1,0 +1,83 @@
+{
+  "rule": "docs/v2_dev.md, P4 plan: within R1's P2 margins ({'overlap': 0.005, 'off_map': 0.005, 'hold_departure_high': 0.015}) in both cities; the lowest two-city mean error replaces G only if more than 0.005 m below G's",
+  "G": {
+    "mean_error": {
+      "boston": 1.5121,
+      "singapore": 1.757897
+    },
+    "two_city_mean": 1.6349985
+  },
+  "candidates": {
+    "W2": {
+      "k": 2,
+      "checks": {
+        "boston": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": true
+        },
+        "singapore": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": true
+        }
+      },
+      "mean_error": {
+        "boston": 1.539258,
+        "singapore": 1.725409
+      },
+      "two_city_mean": 1.6323335,
+      "mean_error_against_G": {
+        "boston": {
+          "difference": 0.027158,
+          "low": 0.003736,
+          "high": 0.051326
+        },
+        "singapore": {
+          "difference": -0.032489,
+          "low": -0.047953,
+          "high": -0.016882
+        }
+      }
+    },
+    "W4": {
+      "k": 4,
+      "checks": {
+        "boston": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": true
+        },
+        "singapore": {
+          "overlap": true,
+          "off_map": true,
+          "hold_departure": true
+        }
+      },
+      "mean_error": {
+        "boston": 1.521758,
+        "singapore": 1.825482
+      },
+      "two_city_mean": 1.67362,
+      "mean_error_against_G": {
+        "boston": {
+          "difference": 0.009658,
+          "low": -0.027108,
+          "high": 0.046955
+        },
+        "singapore": {
+          "difference": 0.067585,
+          "low": 0.048922,
+          "high": 0.087172
+        }
+      }
+    }
+  },
+  "qualifying": [
+    "W2",
+    "W4"
+  ],
+  "best": "W2",
+  "chosen": "G",
+  "decision": "G stays"
+}

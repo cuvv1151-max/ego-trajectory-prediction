@@ -783,4 +783,25 @@ python -m experiments.v2_p4 report boston && python -m experiments.v2_p4 report 
 | 37 | 1,558 (11.3%) | 369 | 37 | 1,377 (≥ 3.41 m) |
 | 73 | 1,563 (11.4%) | 379 | 36 | 1,377 (≥ 3.62 m) |
 
-Large errors make up most of the hard clips. Contacts touch 2.6 to 2.8% of the clips, and part of them are also large errors. False departures are rare, as expected with R0's planner below 2/3 m/s. The share of hard clips is similar in every part, Boston and Pittsburgh alike: 10.2 to 12.4%. Training on the GPU server comes next (P4 plan, step 3).
+Large errors make up most of the hard clips. Contacts touch 2.6 to 2.8% of the clips, and part of them are also large errors. False departures are rare, as expected with R0's planner below 2/3 m/s. The share of hard clips is similar in every part, Boston and Pittsburgh alike: 10.2 to 12.4%. The six training runs are recorded in `results/v2_p4_train_W{2,4}_{17,37,73}.json`.
+
+### P4 decision: retain frozen G
+
+Both candidates passed the three R1 checks in both cities. W2 reduced the equal-city mean by 0.002665 m, below the required improvement of more than 0.005 m. W4 increased it by 0.038622 m. The P2 freeze remains in effect for round 9.
+
+| Planner | Boston (m) | Singapore (m) | Equal-city mean (m) |
+|---|---:|---:|---:|
+| G | 1.512100 | 1.757897 | 1.634999 |
+| W2 | 1.539258 | 1.725409 | 1.632334 |
+| W4 | 1.521758 | 1.825482 | 1.673620 |
+
+Six-second non-reactive development replays used H2 and seeds 17, 37 and 73. Boston contributed 1,683 clips from 30 drives and Singapore 8,075 from 100. Each city counts equally. Differences below use the paired report before display rounding. Negative values favor the candidate.
+
+| Candidate minus G | Boston difference [interval], m | Singapore difference [interval], m |
+|---|---:|---:|
+| W2 | +0.027158 [+0.003736, +0.051326] | -0.032489 [-0.047953, -0.016882] |
+| W4 | +0.009658 [-0.027108, +0.046955] | +0.067585 [+0.048922, +0.087172] |
+
+W2's Singapore gain was partly offset by its Boston loss. W4 had lower open-loop D16 ADE than W2 on train3/pit3 (0.4377 vs 0.4531 m), yet higher closed-loop error in Singapore. Both the evaluation mode and data changed, so this comparison cannot isolate the cause. The replay overlap metric measures simulated box overlap only.
+
+See [Boston](../results/v2_p4_closed_boston.csv), [Singapore](../results/v2_p4_closed_singapore.csv) and the [selection record](../results/v2_p4_selection.json). Las Vegas was excluded from selection.
