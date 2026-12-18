@@ -1,0 +1,138 @@
+{
+  "databases": 7577,
+  "eligible": 569,
+  "excluded": [
+    "2021.05.12.22.00.38_veh-35",
+    "2021.05.12.22.28.35_veh-35",
+    "2021.05.12.23.36.44_veh-35",
+    "2021.06.09.11.54.15_veh-12",
+    "2021.06.09.12.39.51_veh-26",
+    "2021.06.09.14.03.17_veh-12",
+    "2021.06.09.14.58.55_veh-35",
+    "2021.06.09.17.23.18_veh-38",
+    "2021.06.09.17.37.09_veh-12",
+    "2021.06.14.16.32.09_veh-35",
+    "2021.06.14.16.48.02_veh-12",
+    "2021.06.14.17.26.26_veh-38",
+    "2021.06.14.18.33.41_veh-35",
+    "2021.06.14.18.42.45_veh-12",
+    "2021.06.14.19.22.11_veh-38",
+    "2021.06.23.15.56.12_veh-16",
+    "2021.06.23.16.54.19_veh-35",
+    "2021.06.23.17.31.36_veh-16",
+    "2021.06.23.20.43.31_veh-16",
+    "2021.07.09.17.06.37_veh-35",
+    "2021.07.09.20.59.12_veh-38",
+    "2021.07.16.00.51.05_veh-17",
+    "2021.07.16.18.06.21_veh-38",
+    "2021.07.16.18.19.22_veh-35",
+    "2021.07.16.20.45.29_veh-35"
+  ],
+  "integration": {
+    "databases": 164,
+    "largest": 1287213056,
+    "packed": 15607058498,
+    "parents": 10,
+    "unpacked": 25949372416
+  },
+  "names_sha256": "d6413e68f9f2c8ec5ccb69478589b80f2c93e837d3ecaedded349828ed12c890",
+  "objects": [
+    {
+      "directory_bytes": 258584,
+      "directory_sha256": "da6a143a4eec2361f5863483a7fdd97d8c1e54e70565d122f44983af4ab74380",
+      "entries": 1752,
+      "etag": "\"f0485f4985986d34a4bcf5b017722fb5-9204\"",
+      "footer_sha256": "a67dd3df648002efc6e1358541ac18ef7948246dc3ce2f775eb68741f1421459",
+      "modified": "Wed, 31 Jan 2024 03:21:35 GMT",
+      "part": "nuplan-v1.1_train_vegas_1.zip",
+      "size": 154406370335
+    },
+    {
+      "directory_bytes": 284392,
+      "directory_sha256": "912e7491097f637a8c012d6ca77ee6b800002b6a890ec71f0d02e0e328306341",
+      "entries": 1928,
+      "etag": "\"196c5c485ab948d47e7decc4f7bf6ffc-9062\"",
+      "footer_sha256": "aba90863cb7d37a76c82089e74008b5c580512ea40d491bc639e96ae260b3d04",
+      "modified": "Wed, 31 Jan 2024 03:21:22 GMT",
+      "part": "nuplan-v1.1_train_vegas_2.zip",
+      "size": 152025130331
+    },
+    {
+      "directory_bytes": 267616,
+      "directory_sha256": "27cc70a5166fa01abf7268197ccf06589998e5bb7cc08f64ce08fb5f7ae94c3a",
+      "entries": 1814,
+      "etag": "\"923d58e73c9a7c2cc5cafb79ff40a685-9036\"",
+      "footer_sha256": "f2d00cce1201c3096c8f60b889fbe0cca2168c885539ee93eb1fd6aef1287a71",
+      "modified": "Wed, 31 Jan 2024 03:21:19 GMT",
+      "part": "nuplan-v1.1_train_vegas_3.zip",
+      "size": 151596886608
+    },
+    {
+      "directory_bytes": 139472,
+      "directory_sha256": "9ff254e04be4e5c85d541ac09d0dd7b54a438b0236011a3b0fa19bfa5448631e",
+      "entries": 948,
+      "etag": "\"40c4a05c8e65bb7608a2436591432eb7-8559\"",
+      "footer_sha256": "ea67db08bdb4d4a8944e890e062add530b5b40b3fda576f6968eda9f3743149f",
+      "modified": "Wed, 31 Jan 2024 03:19:03 GMT",
+      "part": "nuplan-v1.1_train_vegas_4.zip",
+      "size": 143595811311
+    },
+    {
+      "directory_bytes": 83120,
+      "directory_sha256": "dd7faad52af321f65db7387b9af4d450cf6bd9ed067d921d963d1861a4b989df",
+      "entries": 564,
+      "etag": "\"da4faad649eda4cf0314ff3ea5448e1b-8129\"",
+      "footer_sha256": "8fc326a21ae13fff25ebfbda1802766b4e17ccb623aa57f72c295f3532da96e7",
+      "modified": "Wed, 31 Jan 2024 03:16:34 GMT",
+      "part": "nuplan-v1.1_train_vegas_5.zip",
+      "size": 136371675016
+    },
+    {
+      "directory_bytes": 86004,
+      "directory_sha256": "346765943f9eb974210e5a5719ce6bbbd3b2dbb878ffee3e552145dc1893e452",
+      "entries": 583,
+      "etag": "\"9d562e3f0d2fec70a47a5e54dc6f9544-5232\"",
+      "footer_sha256": "89d7d0d221eaf626a59a941f29e10c11bf6bc4d77364180255da5e7698d35f58",
+      "modified": "Tue, 30 Jan 2024 23:53:33 GMT",
+      "part": "nuplan-v1.1_train_vegas_6.zip",
+      "size": 175541219902
+    }
+  ],
+  "overlaps": {
+    "boston": {
+      "databases": 1647,
+      "matches": 0,
+      "names_sha256": "2cec101a1b174c2a6e219f76b1ac6970306313caab38bb8ad2a5acc298c3eda0",
+      "parent_matches": 0
+    },
+    "mini": {
+      "databases": 64,
+      "matches": 34,
+      "names_sha256": "500d35c90cab70da7eed2af480897a0ff615b57e6a7c588fa8bd8624e879e51a",
+      "parent_matches": 25
+    },
+    "pittsburgh": {
+      "databases": 1560,
+      "matches": 0,
+      "names_sha256": "8ce292962637b2a5bb26fb4e1e29279f7b9c3d4d899729d512316a064ece6fe6",
+      "parent_matches": 0
+    },
+    "singapore": {
+      "databases": 2396,
+      "matches": 0,
+      "names_sha256": "1f8c527663603ca0ad81a67f7058ece725aff740082494ded0d1331ec39c3270",
+      "parent_matches": 0
+    }
+  },
+  "parents": 594,
+  "reserve": 459,
+  "status": "metadata preview only",
+  "test": {
+    "databases": 1283,
+    "largest": 2698858496,
+    "packed": 153681343958,
+    "parents": 100,
+    "unpacked": 256025128960
+  },
+  "test_access": false
+}
