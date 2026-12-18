@@ -1,0 +1,13 @@
+{
+  "sha256": "f1509eeed9c1c96e1cddf1c5f6d71f7ab9eed8f895de59ab36132308708e8937",
+  "projection": "epsg:32611",
+  "version": "9.15.1915",
+  "lanes": 2039,
+  "connectors": 2544,
+  "polygons": 4583,
+  "intersections": 522,
+  "edges": 5088,
+  "groups": 1883,
+  "signal_lanes": 300,
+  "multi_id_lanes": 113
+}

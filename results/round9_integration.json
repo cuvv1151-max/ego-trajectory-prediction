@@ -1,0 +1,3344 @@
+{
+  "drives": [
+    {
+      "anchors": 252,
+      "databases": [
+        {
+          "anchors": 14,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "2d702511",
+          "frames": 5540,
+          "header": 63104872102,
+          "method": 8,
+          "packed": 60035243,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_00734_01011.db",
+          "scenes": 15,
+          "sha256": "7798d0edc948cc376136e64bf9cd531427087ae2c64b4f7f9f0b1693398a67ac",
+          "signals": {
+            "green": 21328,
+            "red": 50957
+          },
+          "size": 106053632,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 11,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "cf17c6fb",
+          "frames": 4320,
+          "header": 64762137379,
+          "method": 8,
+          "packed": 44253940,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_03927_04143.db",
+          "scenes": 12,
+          "sha256": "c02316600f6807b636318717fecb4a57ece75567a7236d561700a7c5c622c5d6",
+          "signals": {},
+          "size": 75423744,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 16,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "9ebd8dbc",
+          "frames": 6060,
+          "header": 66081304283,
+          "method": 8,
+          "packed": 76901061,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_02205_02508.db",
+          "scenes": 16,
+          "sha256": "edd17a616ad3eac168890ca4a471a0032012dc42a03e1b7ccbee868ef5ea01b7",
+          "signals": {
+            "green": 14392,
+            "red": 25688
+          },
+          "size": 131375104,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "15ce84c0",
+          "frames": 2620,
+          "header": 71407855267,
+          "method": 8,
+          "packed": 22622821,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_04229_04360.db",
+          "scenes": 8,
+          "sha256": "89fcf964a85586b9a13b319782758535345879867bf42abda99c564021fa0f19",
+          "signals": {
+            "green": 7040,
+            "red": 13092
+          },
+          "size": 40005632,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 8,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "b7939a1b",
+          "frames": 3220,
+          "header": 74845013104,
+          "method": 8,
+          "packed": 32853181,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_03755_03916.db",
+          "scenes": 9,
+          "sha256": "527ea6bb101ebb5bd23cfb6763b09cdc03cbd870ddba292d1f02567f1eab9d84",
+          "signals": {},
+          "size": 55836672,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 25,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "022b4368",
+          "frames": 9820,
+          "header": 75463470904,
+          "method": 8,
+          "packed": 196213922,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_02567_03058.db",
+          "scenes": 25,
+          "sha256": "02c298e262033bf289753d599640005649b01e6b78ca12ecfcd634b1c5cd41a7",
+          "signals": {
+            "green": 35495,
+            "red": 80638
+          },
+          "size": 336498688,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "0fd797f7",
+          "frames": 2620,
+          "header": 76360115743,
+          "method": 8,
+          "packed": 23506115,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_03444_03575.db",
+          "scenes": 7,
+          "sha256": "2716f7895050b735e54b81ca514952bde5d8227ea6aeba2c2765e6e5f0548478",
+          "signals": {
+            "green": 4505,
+            "red": 4423
+          },
+          "size": 41238528,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "ddba3c22",
+          "frames": 2060,
+          "header": 76442401972,
+          "method": 8,
+          "packed": 38731896,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_00429_00532.db",
+          "scenes": 6,
+          "sha256": "1ac2aac68373600d766ab5056beab1df18a839171e4b299e94d8799aa02dc267",
+          "signals": {
+            "green": 10204,
+            "red": 15845
+          },
+          "size": 64942080,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "715c4414",
+          "frames": 1460,
+          "header": 76530013652,
+          "method": 8,
+          "packed": 9777409,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_00650_00723.db",
+          "scenes": 5,
+          "sha256": "e7cbbf15d47a7ccfc3e3a9ddc35952a587f7e1ba6386a4b17b31d3fc528f46a7",
+          "signals": {
+            "green": 268,
+            "red": 17608
+          },
+          "size": 17936384,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 17,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "b8038b67",
+          "frames": 6660,
+          "header": 76906279314,
+          "method": 8,
+          "packed": 131388393,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_00016_00349.db",
+          "scenes": 18,
+          "sha256": "00b314fc8d3252d91fee809c181f05f75ce8774fb1bc7ec85efea28b3ec7e1ea",
+          "signals": {
+            "green": 14502,
+            "red": 35307
+          },
+          "size": 221859840,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "2b4754e6",
+          "frames": 1360,
+          "header": 77726181272,
+          "method": 8,
+          "packed": 20189890,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_03348_03416.db",
+          "scenes": 4,
+          "sha256": "d7126cb3e86471c2f06105821a23a4b41d5848b61a69f302a0fe8f86ebca48ba",
+          "signals": {
+            "green": 8568,
+            "red": 21422
+          },
+          "size": 34373632,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 8,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "7fa3a355",
+          "frames": 3260,
+          "header": 78067020201,
+          "method": 8,
+          "packed": 42739779,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_04861_05024.db",
+          "scenes": 9,
+          "sha256": "c99c5b86795b41b9aa7bc5b9698a3ce04e7faddaf84a17a24aa5e22e96c37b25",
+          "signals": {
+            "green": 9264,
+            "red": 17522
+          },
+          "size": 75612160,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "5f3dc5b3",
+          "frames": 2400,
+          "header": 78307001351,
+          "method": 8,
+          "packed": 20174676,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_04677_04797.db",
+          "scenes": 7,
+          "sha256": "012483f3a5b546ba7d8094b655ac420f0a379b6c23575843acdb0ee53db21398",
+          "signals": {
+            "green": 2103,
+            "red": 13058
+          },
+          "size": 35782656,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "5408e3f6",
+          "frames": 1780,
+          "header": 78400750681,
+          "method": 8,
+          "packed": 19552755,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_01166_01255.db",
+          "scenes": 5,
+          "sha256": "da8a81b40e09801edcc3a775980b905bc9bbbb9e11af5f62e00c72a520d6ef24",
+          "signals": {
+            "green": 6876,
+            "red": 10951
+          },
+          "size": 34766848,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "cf15135b",
+          "frames": 1220,
+          "header": 80529517941,
+          "method": 8,
+          "packed": 13380692,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_03683_03744.db",
+          "scenes": 4,
+          "sha256": "fff3d0672b1657e56423557f94f9584cb2f884432ee1f7b88cfd27435217b7fd",
+          "signals": {},
+          "size": 22581248,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "a61f194e",
+          "frames": 1480,
+          "header": 80542898757,
+          "method": 8,
+          "packed": 27494077,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_01266_01340.db",
+          "scenes": 5,
+          "sha256": "eba66aa1450f03d2c2b4a8ea3f7e4fde6971940d9d6bc86af752b82dbea66b27",
+          "signals": {
+            "green": 3044,
+            "red": 4720
+          },
+          "size": 47484928,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "d0dd4fb2",
+          "frames": 1720,
+          "header": 80677839357,
+          "method": 8,
+          "packed": 18267345,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_03586_03672.db",
+          "scenes": 5,
+          "sha256": "d1b3dfc46a9046d62d3b40ecaf1d1b2c926cdafebb3aecbb143436f66fdda9c5",
+          "signals": {},
+          "size": 30781440,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "2a6c78f3",
+          "frames": 1280,
+          "header": 81003522176,
+          "method": 8,
+          "packed": 14506102,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_04154_04218.db",
+          "scenes": 4,
+          "sha256": "adea262dccdbbce26f82bfd76a61e68045db164b76eb9225ce7179916fb5df6f",
+          "signals": {},
+          "size": 24633344,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 8,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "2f9f9807",
+          "frames": 3020,
+          "header": 81932261484,
+          "method": 8,
+          "packed": 74514448,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_05070_05221.db",
+          "scenes": 9,
+          "sha256": "c059502f305a989f8a63a9e46af06120fcb00ea0ccabb7d4d0df4f313c9a7c48",
+          "signals": {
+            "green": 6989,
+            "red": 17209
+          },
+          "size": 121139200,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 14,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "04e37bde",
+          "frames": 5360,
+          "header": 83143894640,
+          "method": 8,
+          "packed": 109744457,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_03069_03337.db",
+          "scenes": 14,
+          "sha256": "735cbd9384602b4b8c4174ad25b61489c5678d5fb202f1f6981c51b4891217c7",
+          "signals": {
+            "green": 12103,
+            "red": 32796
+          },
+          "size": 181006336,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 21,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "afeaa8cd",
+          "frames": 8680,
+          "header": 83784405650,
+          "method": 8,
+          "packed": 103705862,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_05232_05666.db",
+          "scenes": 23,
+          "sha256": "d7e4619a6dd62901c638493fe61f908fb19564dd02830de7c55285bbf448c3c3",
+          "signals": {
+            "green": 40001,
+            "red": 64396
+          },
+          "size": 177606656,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 13,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "9cf5f010",
+          "frames": 4860,
+          "header": 84784885885,
+          "method": 8,
+          "packed": 80753885,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_04371_04614.db",
+          "scenes": 13,
+          "sha256": "8946e4d1a8a2042b2b5a6f32447588abd78ae54e1933b331b7a6d12fd691af9f",
+          "signals": {
+            "green": 26356,
+            "red": 46550
+          },
+          "size": 138137600,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 43,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "c70ba405",
+          "frames": 16860,
+          "header": 98925603972,
+          "method": 8,
+          "packed": 330734228,
+          "parent": "2021.06.02.12.54.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.12.54.34_veh-35_01351_02194.db",
+          "scenes": 43,
+          "sha256": "535d198b411d68d4b7a0f2411ed8fc7f0b6edb07b52f3fbc33e04fc43d0b0ce8",
+          "signals": {
+            "green": 60232,
+            "red": 117239
+          },
+          "size": 565157888,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 252,
+      "parent": "2021.06.02.12.54.34_veh-35",
+      "routes": 252
+    },
+    {
+      "anchors": 142,
+      "databases": [
+        {
+          "anchors": 11,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "18d0ab74",
+          "frames": 4580,
+          "header": 93630359757,
+          "method": 8,
+          "packed": 81730979,
+          "parent": "2021.07.22.16.46.00_veh-17",
+          "path": "data/cache/train_vegas_6/2021.07.22.16.46.00_veh-17_02677_02906.db",
+          "scenes": 13,
+          "sha256": "2e38b65c1470b98c52a4e79bfc0be9b8c76c487a9a246e178dadb61a143b440f",
+          "signals": {
+            "green": 15149,
+            "red": 40506
+          },
+          "size": 142065664,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 28,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "5cdba434",
+          "frames": 11200,
+          "header": 98008819056,
+          "method": 8,
+          "packed": 222096242,
+          "parent": "2021.07.22.16.46.00_veh-17",
+          "path": "data/cache/train_vegas_6/2021.07.22.16.46.00_veh-17_00024_00584.db",
+          "scenes": 29,
+          "sha256": "b5256158c2332e5d112af9805249a1a2572bae95604f3e7340ae2fa2771b3382",
+          "signals": {
+            "green": 40044,
+            "red": 73332
+          },
+          "size": 371257344,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 103,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "1ed2648b",
+          "frames": 41200,
+          "header": 141349039265,
+          "method": 8,
+          "packed": 757235675,
+          "parent": "2021.07.22.16.46.00_veh-17",
+          "path": "data/cache/train_vegas_6/2021.07.22.16.46.00_veh-17_00606_02666.db",
+          "scenes": 104,
+          "sha256": "100d60fdf52490fd1d692edad16e29ace3ff9ad2a2c0b8dd59a0f4242f324a85",
+          "signals": {
+            "green": 149992,
+            "red": 291637
+          },
+          "size": 1287213056,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 142,
+      "parent": "2021.07.22.16.46.00_veh-17",
+      "routes": 142
+    },
+    {
+      "anchors": 218,
+      "databases": [
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "8ae3895b",
+          "frames": 1400,
+          "header": 24039264660,
+          "method": 8,
+          "packed": 33183124,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_02391_02461.db",
+          "scenes": 5,
+          "sha256": "84cd9db91aded6205309bce1b60e6e4675a87cf1848b792458a8daf152190453",
+          "signals": {
+            "green": 8250,
+            "red": 13936
+          },
+          "size": 53239808,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "f333866a",
+          "frames": 1440,
+          "header": 25725214528,
+          "method": 8,
+          "packed": 32428660,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_01394_01466.db",
+          "scenes": 5,
+          "sha256": "2d791a8cae6054f93a49cdb322c4fa8eb45955f9e99d4865a6baf030765faaf7",
+          "signals": {
+            "green": 11278,
+            "red": 13652
+          },
+          "size": 51855360,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 24,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "6880cfea",
+          "frames": 9580,
+          "header": 26864812776,
+          "method": 8,
+          "packed": 159809039,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_00600_01079.db",
+          "scenes": 24,
+          "sha256": "7eb9aed751db5dcef436af80187a88a6efc98c98db9c2dd9ad7a54c1eca2842a",
+          "signals": {
+            "green": 19859,
+            "red": 43649
+          },
+          "size": 270942208,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "10556806",
+          "frames": 2320,
+          "header": 27024621939,
+          "method": 8,
+          "packed": 39687034,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_01090_01206.db",
+          "scenes": 7,
+          "sha256": "46af74ca915e0ec61a281a1d1d33fd3467868577210aaa2ab23175a7008f7ceb",
+          "signals": {
+            "green": 2835,
+            "red": 12362
+          },
+          "size": 65716224,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "908f140d",
+          "frames": 1840,
+          "header": 27535980922,
+          "method": 8,
+          "packed": 36835137,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_00141_00233.db",
+          "scenes": 5,
+          "sha256": "1b48fbfba29db4bda4babc5904919addf59999033f0177e267d3140438396077",
+          "signals": {
+            "green": 4244,
+            "red": 11651
+          },
+          "size": 60043264,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "e9593520",
+          "frames": 2300,
+          "header": 28800018506,
+          "method": 8,
+          "packed": 23542234,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_00015_00130.db",
+          "scenes": 7,
+          "sha256": "03de71ff9ed363750392b1679c1cdd67373f259ad14213636ca9846cff4967fe",
+          "signals": {},
+          "size": 41275392,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 18,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "c8abb00a",
+          "frames": 7260,
+          "header": 33169095314,
+          "method": 8,
+          "packed": 103508638,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_02017_02380.db",
+          "scenes": 20,
+          "sha256": "354f10cdfa30c839e045058a2d6707d9fb9fc820295b35bee3cd67a92412a85f",
+          "signals": {
+            "green": 21102,
+            "red": 42056
+          },
+          "size": 177430528,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "a4da33c1",
+          "frames": 1460,
+          "header": 36463909250,
+          "method": 8,
+          "packed": 20562932,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_00353_00426.db",
+          "scenes": 5,
+          "sha256": "7f0d2224172656e22f40a384b59e6ab2be113357eabba24a2fd8eb44b29672b0",
+          "signals": {
+            "green": 5782,
+            "red": 14481
+          },
+          "size": 35586048,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 12,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "e274f36c",
+          "frames": 4520,
+          "header": 42951085637,
+          "method": 8,
+          "packed": 151824016,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_04629_04855.db",
+          "scenes": 12,
+          "sha256": "f55e66134d82cf11450a326733a9f99282208f6aa872e62edd16700daaa26c57",
+          "signals": {
+            "green": 24280,
+            "red": 39140
+          },
+          "size": 234217472,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "2a357b00",
+          "frames": 1280,
+          "header": 49155292492,
+          "method": 8,
+          "packed": 29285584,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_04011_04075.db",
+          "scenes": 4,
+          "sha256": "ecd3508614a29e7759229f7c3606c40484d4c9678b8faafd9755e4f43f11c1c4",
+          "signals": {
+            "green": 4723,
+            "red": 7537
+          },
+          "size": 47644672,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "3a49e13b",
+          "frames": 2560,
+          "header": 49554299243,
+          "method": 8,
+          "packed": 87040774,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_02472_02600.db",
+          "scenes": 8,
+          "sha256": "5543365153b899b72ca667a79c1bc8d67c3a19b6ffea9cc14c89c167aa114ee7",
+          "signals": {
+            "green": 16539,
+            "red": 8465
+          },
+          "size": 133038080,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "12f20cdf",
+          "frames": 2260,
+          "header": 49861020166,
+          "method": 8,
+          "packed": 38382010,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_01831_01944.db",
+          "scenes": 7,
+          "sha256": "3d71c1e52301de10aaeddafee56645898e5f8ad55a449e148072bd2c0b2bfaa4",
+          "signals": {
+            "green": 5016,
+            "red": 9280
+          },
+          "size": 63721472,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 8,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "ee92dda4",
+          "frames": 3320,
+          "header": 50031800992,
+          "method": 8,
+          "packed": 42657317,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_01217_01383.db",
+          "scenes": 10,
+          "sha256": "0af4105f897fd55cab5c66367e3443dc1941421893f7a9b8f84676f39d53eaef",
+          "signals": {
+            "green": 11483,
+            "red": 17574
+          },
+          "size": 73945088,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "2de04ffa",
+          "frames": 2620,
+          "header": 50263340451,
+          "method": 8,
+          "packed": 32926092,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_04086_04217.db",
+          "scenes": 7,
+          "sha256": "5b778891ee842fd1314e10b5702289eac08b084fc6d3275428833151d6a73c54",
+          "signals": {
+            "red": 5
+          },
+          "size": 57802752,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "bec68f50",
+          "frames": 1920,
+          "header": 50296266667,
+          "method": 8,
+          "packed": 32599125,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_04498_04594.db",
+          "scenes": 6,
+          "sha256": "f178652b09238f3039ad93457d68518c27e26f41da2d257be23839d8b68e2385",
+          "signals": {
+            "green": 11781,
+            "red": 11968
+          },
+          "size": 54157312,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "d4846f95",
+          "frames": 1620,
+          "header": 50500309324,
+          "method": 8,
+          "packed": 34963602,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_04228_04309.db",
+          "scenes": 5,
+          "sha256": "181496868244ceec446f097a3077c716124ab7bb995e886b06e483006294687e",
+          "signals": {
+            "green": 5663,
+            "red": 11045
+          },
+          "size": 57090048,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "fd0e8766",
+          "frames": 2820,
+          "header": 50817739451,
+          "method": 8,
+          "packed": 37636831,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_03161_03302.db",
+          "scenes": 8,
+          "sha256": "ee5b5c9ce8b60554583d9c99908a660003d0fb4d6f2fc6500dd22f7b509bc119",
+          "signals": {
+            "green": 13228,
+            "red": 13153
+          },
+          "size": 65187840,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "b6892872",
+          "frames": 2140,
+          "header": 50931412533,
+          "method": 8,
+          "packed": 34980768,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_04984_05091.db",
+          "scenes": 6,
+          "sha256": "953a4877d78e0f87750d11fe2fdbacf79782798edb092192cebefa8885d2d23b",
+          "signals": {
+            "green": 3914,
+            "red": 6440
+          },
+          "size": 57835520,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "5c9145ec",
+          "frames": 2100,
+          "header": 51023575692,
+          "method": 8,
+          "packed": 36951751,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_04320_04425.db",
+          "scenes": 6,
+          "sha256": "cdf3237fd6cc96917c1feb8e048fbf03bac1a546cd2c849505e40c7f547c3085",
+          "signals": {
+            "green": 6901,
+            "red": 10947
+          },
+          "size": 62996480,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 8,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "3099e36e",
+          "frames": 2980,
+          "header": 51538029644,
+          "method": 8,
+          "packed": 39336161,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_05102_05251.db",
+          "scenes": 8,
+          "sha256": "5efff2356b67a811c5b5730910dc5917693af600527e6f0eded9274f3bf686ef",
+          "signals": {
+            "green": 4504,
+            "red": 9193
+          },
+          "size": 68182016,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 9,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "00384ef3",
+          "frames": 3460,
+          "header": 51687878827,
+          "method": 8,
+          "packed": 51736729,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_02963_03136.db",
+          "scenes": 9,
+          "sha256": "f6e9246d6a45c32ba6321195563eae2946a36ce5afbd66570962a98bd4bc0f2d",
+          "signals": {
+            "green": 2863,
+            "red": 8679
+          },
+          "size": 87093248,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 17,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "52d2c58f",
+          "frames": 6500,
+          "header": 51961561412,
+          "method": 8,
+          "packed": 105060501,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_02611_02936.db",
+          "scenes": 17,
+          "sha256": "6ca999021d77b039cef1051c7a44d761056efbee6060e114cb218deafc222f47",
+          "signals": {
+            "green": 18289,
+            "red": 41209
+          },
+          "size": 177307648,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "8d5a858a",
+          "frames": 3060,
+          "header": 52066622037,
+          "method": 8,
+          "packed": 49611560,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_03812_03965.db",
+          "scenes": 9,
+          "sha256": "6d72a01116a07f1aeee3e11637f70a572251a6049236b81566ae422baa378c7f",
+          "signals": {
+            "green": 13931,
+            "red": 31486
+          },
+          "size": 88436736,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 8,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "59d05ac4",
+          "frames": 3220,
+          "header": 53687752286,
+          "method": 8,
+          "packed": 72594955,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_03640_03801.db",
+          "scenes": 9,
+          "sha256": "e4ae3815f065cfeff61095b4ae2f86996a9199a3fc8df11d9ae3a568b95f55ef",
+          "signals": {
+            "green": 12449,
+            "red": 29729
+          },
+          "size": 120844288,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 13,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "63024287",
+          "frames": 5100,
+          "header": 53810902651,
+          "method": 8,
+          "packed": 120361313,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_01477_01732.db",
+          "scenes": 14,
+          "sha256": "3d81c8474ad24b46e8eee41c6f80f9356a3a2dcbda067a2808a6af8302c7e7aa",
+          "signals": {
+            "green": 24279,
+            "red": 40006
+          },
+          "size": 194826240,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 16,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "f4989b12",
+          "frames": 6320,
+          "header": 58890536564,
+          "method": 8,
+          "packed": 146141269,
+          "parent": "2021.06.01.12.25.35_veh-38",
+          "path": "data/cache/train_vegas_2/2021.06.01.12.25.35_veh-38_03313_03629.db",
+          "scenes": 17,
+          "sha256": "717b4bea4244163e33881d9482f58e2a395490c0cfaad13840a60e186fb9dd12",
+          "signals": {
+            "green": 33658,
+            "red": 54209
+          },
+          "size": 238497792,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 218,
+      "parent": "2021.06.01.12.25.35_veh-38",
+      "routes": 218
+    },
+    {
+      "anchors": 242,
+      "databases": [
+        {
+          "anchors": 17,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "e6b540a7",
+          "frames": 6560,
+          "header": 33551534225,
+          "method": 8,
+          "packed": 178207456,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_01602_01930.db",
+          "scenes": 17,
+          "sha256": "c8b776eaae3353cac5efa91c4774d5aacafa3876805d3a50f91f4e88f28b9ab5",
+          "signals": {
+            "green": 42510,
+            "red": 46077
+          },
+          "size": 283254784,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 10,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "e01a3343",
+          "frames": 3960,
+          "header": 70007817726,
+          "method": 8,
+          "packed": 64125715,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_04243_04441.db",
+          "scenes": 11,
+          "sha256": "ed90b8811b1854e66110da04ab1e4e17e2cb26bf7bee20fd8ceca4267bb33f99",
+          "signals": {
+            "green": 3996,
+            "red": 7530
+          },
+          "size": 109187072,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 16,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "2f6fafc9",
+          "frames": 6260,
+          "header": 73284164532,
+          "method": 8,
+          "packed": 102155033,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_03162_03475.db",
+          "scenes": 16,
+          "sha256": "79e5ec2a1cc944c6a9c470616867dfa8fe0f94bc8877c75264611b0c1dd283cb",
+          "signals": {
+            "green": 7404,
+            "red": 18948
+          },
+          "size": 175640576,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "a8abb738",
+          "frames": 1260,
+          "header": 81573882017,
+          "method": 8,
+          "packed": 20925773,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_00036_00099.db",
+          "scenes": 4,
+          "sha256": "b3392f50d49bf8fa0a622e9c34c3956cc30ed9339eae92be8a089cfb12eebc62",
+          "signals": {
+            "green": 3139,
+            "red": 11164
+          },
+          "size": 35831808,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 17,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "292bc732",
+          "frames": 6700,
+          "header": 82625505520,
+          "method": 8,
+          "packed": 189529334,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_05082_05417.db",
+          "scenes": 17,
+          "sha256": "538845663d6fcdc5f8d3743df1e549a55337e828bfeeb1f77110a6317b6496a6",
+          "signals": {
+            "green": 31526,
+            "red": 57434
+          },
+          "size": 302596096,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "70060dfd",
+          "frames": 2040,
+          "header": 82883530530,
+          "method": 8,
+          "packed": 24756109,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_00463_00565.db",
+          "scenes": 6,
+          "sha256": "6c83553626d1b490eca00d19952a6f077e0d8549ed9d01caf527e530ac71590f",
+          "signals": {
+            "green": 1060,
+            "red": 4752
+          },
+          "size": 44154880,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "c64fc842",
+          "frames": 1820,
+          "header": 83036391013,
+          "method": 8,
+          "packed": 22205074,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_02054_02145.db",
+          "scenes": 6,
+          "sha256": "2d6749899ecb5afb797ff6226d4e94807c0c1909e16f8899177314d24cecfbfb",
+          "signals": {},
+          "size": 39428096,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "0481d3c7",
+          "frames": 2180,
+          "header": 83687373999,
+          "method": 8,
+          "packed": 35356650,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_00866_00975.db",
+          "scenes": 6,
+          "sha256": "60ebddcb5b759d2afc1b84e4533872c4dfae1f776866752af18cb83db4165c84",
+          "signals": {
+            "green": 5609,
+            "red": 9483
+          },
+          "size": 59437056,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "95ce9a8d",
+          "frames": 1620,
+          "header": 83750065904,
+          "method": 8,
+          "packed": 30400589,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_01962_02043.db",
+          "scenes": 5,
+          "sha256": "17fa3ee4b53c36c67ab8352e82a039488b1f1c70fff82820e939f603183e1cf3",
+          "signals": {
+            "green": 6527,
+            "red": 9410
+          },
+          "size": 50679808,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "ba9d900c",
+          "frames": 1820,
+          "header": 83816671618,
+          "method": 8,
+          "packed": 42996848,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_00361_00452.db",
+          "scenes": 5,
+          "sha256": "6a51fceac5e9bc9ff235fd526b6820e2a0834065a05f48da507e8c77d26a587c",
+          "signals": {
+            "green": 11966,
+            "red": 11525
+          },
+          "size": 68767744,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "55110d28",
+          "frames": 2260,
+          "header": 84046964167,
+          "method": 8,
+          "packed": 33514229,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_02177_02290.db",
+          "scenes": 7,
+          "sha256": "9240423d48e89bd0619654b3cb5143a01b770d64453159f0db77e2ccd285a8fd",
+          "signals": {
+            "green": 2575,
+            "red": 13977
+          },
+          "size": 58556416,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 9,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "da562908",
+          "frames": 3340,
+          "header": 84080478520,
+          "method": 8,
+          "packed": 40844146,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_00986_01153.db",
+          "scenes": 9,
+          "sha256": "6238cd9b92103436ca00bc5f26ebee025e77472f0ddb740ceb9a8d6a0dc20693",
+          "signals": {
+            "green": 442,
+            "red": 3573
+          },
+          "size": 71766016,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "ca9cb2db",
+          "frames": 2360,
+          "header": 84223377829,
+          "method": 8,
+          "packed": 27115465,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_05428_05546.db",
+          "scenes": 7,
+          "sha256": "d42a80cb6018ed9c6e9186c5d1083e10f3b481fe17bd42cce5c5028a7f222e5f",
+          "signals": {
+            "green": 34,
+            "red": 1440
+          },
+          "size": 48152576,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "e3b338d5",
+          "frames": 1460,
+          "header": 84301596297,
+          "method": 8,
+          "packed": 63918914,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_01492_01565.db",
+          "scenes": 5,
+          "sha256": "81d9c9ce5df24e5e939bdc3d0581d1fa97b7e55a165625772a0d8a19efe5a4ef",
+          "signals": {
+            "green": 19103,
+            "red": 23681
+          },
+          "size": 96866304,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "e2db58e7",
+          "frames": 2640,
+          "header": 84365515335,
+          "method": 8,
+          "packed": 47426985,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_00151_00283.db",
+          "scenes": 8,
+          "sha256": "7c262989466237d923495383bf86f9f2d3e6a8d57a391f5f076677e66e687128",
+          "signals": {
+            "green": 6534,
+            "red": 11008
+          },
+          "size": 80134144,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "9dc64821",
+          "frames": 2580,
+          "header": 85145057566,
+          "method": 8,
+          "packed": 46337928,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_01201_01330.db",
+          "scenes": 7,
+          "sha256": "d8c2250ca75c764f74d8dbd5f4b4b34561d104230a9f54c357259d2e0afb2e16",
+          "signals": {
+            "green": 1014,
+            "red": 3635
+          },
+          "size": 79302656,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "a9afc7c0",
+          "frames": 2300,
+          "header": 85837380745,
+          "method": 8,
+          "packed": 51647605,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_01342_01457.db",
+          "scenes": 6,
+          "sha256": "9e1003754acc49906fde41bdf666a27d55f1b2bd1481196a03ee90230af773b8",
+          "signals": {
+            "green": 11272,
+            "red": 15148
+          },
+          "size": 83410944,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 12,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "023048c7",
+          "frames": 4580,
+          "header": 86379112320,
+          "method": 8,
+          "packed": 91344843,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_00608_00837.db",
+          "scenes": 12,
+          "sha256": "7a1fd21cfe27279c74e6bac42aa473002096fe3fcb44831cdea52b17756a48da",
+          "signals": {
+            "green": 17714,
+            "red": 42232
+          },
+          "size": 151379968,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 18,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "7ce1e9fa",
+          "frames": 7300,
+          "header": 86549572476,
+          "method": 8,
+          "packed": 192681340,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_03853_04218.db",
+          "scenes": 19,
+          "sha256": "0f5c5f39d8ad2a783ced5131fd4cdfa95777f817c570fc4201a8181bfa7b36b7",
+          "signals": {
+            "green": 30704,
+            "red": 56886
+          },
+          "size": 308736000,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 16,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "8159ade7",
+          "frames": 6400,
+          "header": 89883356853,
+          "method": 8,
+          "packed": 130400736,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_04452_04772.db",
+          "scenes": 17,
+          "sha256": "edab891b0879a349695fe5bfa7f334e239e221cb4759ee24e2fa15730fa1fb77",
+          "signals": {
+            "green": 22999,
+            "red": 55743
+          },
+          "size": 220512256,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 15,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "b1cdeaf0",
+          "frames": 5880,
+          "header": 91463184772,
+          "method": 8,
+          "packed": 167772358,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_03507_03801.db",
+          "scenes": 16,
+          "sha256": "8712c8b0f3c1bd0b55c4c56ca236b13ce09d7da44fcc4b612208b474b401768b",
+          "signals": {
+            "green": 39067,
+            "red": 47055
+          },
+          "size": 263815168,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 14,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "f376a906",
+          "frames": 5360,
+          "header": 93691783202,
+          "method": 8,
+          "packed": 215854844,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_04803_05071.db",
+          "scenes": 14,
+          "sha256": "7862a5f285e404e0673aa89e0d42121b93aca84a2374a8b39fa2ee864f1b2c07",
+          "signals": {
+            "green": 37094,
+            "red": 56413
+          },
+          "size": 326291456,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 36,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "708e3daa",
+          "frames": 14300,
+          "header": 103576177004,
+          "method": 8,
+          "packed": 400934763,
+          "parent": "2021.06.12.13.22.09_veh-47",
+          "path": "data/cache/train_vegas_3/2021.06.12.13.22.09_veh-47_02436_03151.db",
+          "scenes": 37,
+          "sha256": "1a20e59980a59e5d36e40ecd545dfe0fd3783d76552a73d801161af8c0d261ef",
+          "signals": {
+            "green": 80944,
+            "red": 116500
+          },
+          "size": 639811584,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 242,
+      "parent": "2021.06.12.13.22.09_veh-47",
+      "routes": 242
+    },
+    {
+      "anchors": 208,
+      "databases": [
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "87d1f90e",
+          "frames": 1480,
+          "header": 82371681458,
+          "method": 8,
+          "packed": 28136014,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_04745_04819.db",
+          "scenes": 4,
+          "sha256": "34f0c2c7ccfbb9da2b1e87f1bcf471ead673433535ebd44370d1c4552c1deabb",
+          "signals": {
+            "green": 5433,
+            "red": 12170
+          },
+          "size": 48816128,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "9c8dd46e",
+          "frames": 2660,
+          "header": 84569991940,
+          "method": 8,
+          "packed": 23324668,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_03923_04056.db",
+          "scenes": 7,
+          "sha256": "48e70d2071054a29dcbdfca240855bb184aa60f7cb8ae615a92359a0c43c7a51",
+          "signals": {
+            "green": 10435,
+            "red": 28472
+          },
+          "size": 42516480,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 9,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "9fca80fd",
+          "frames": 3340,
+          "header": 84593316732,
+          "method": 8,
+          "packed": 42523276,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_01069_01236.db",
+          "scenes": 9,
+          "sha256": "e2b8974f826e7a346fb918641c16f5cb53045b189e2d013e370bd51c3544e6b7",
+          "signals": {
+            "green": 6975,
+            "red": 21324
+          },
+          "size": 75141120,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "7e07fa07",
+          "frames": 1380,
+          "header": 84939298416,
+          "method": 8,
+          "packed": 36857616,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_02024_02093.db",
+          "scenes": 4,
+          "sha256": "4b057b46cdf12e7fd209aadae0621003b2db21ca723e8a7f8f343bb273dfb5d8",
+          "signals": {
+            "green": 4924,
+            "red": 3217
+          },
+          "size": 59666432,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 9,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "00f0a9b1",
+          "frames": 3700,
+          "header": 88184216337,
+          "method": 8,
+          "packed": 32236374,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_01619_01804.db",
+          "scenes": 11,
+          "sha256": "21fc70c6d32b72c6b835cb726145cc207fd1d920d542ad0d6d703c0dc9097b80",
+          "signals": {
+            "green": 8402,
+            "red": 17214
+          },
+          "size": 57864192,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "32c0b0b7",
+          "frames": 1660,
+          "header": 88653803861,
+          "method": 8,
+          "packed": 27522816,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_03758_03841.db",
+          "scenes": 6,
+          "sha256": "4fbf80fe01566f7b56f6af2ee0010d0529b371e7b8352ab7bf3e1d991a2c3d0f",
+          "signals": {
+            "green": 4577,
+            "red": 7915
+          },
+          "size": 46997504,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "ce971bb8",
+          "frames": 1640,
+          "header": 91198121284,
+          "method": 8,
+          "packed": 40185652,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_01247_01329.db",
+          "scenes": 5,
+          "sha256": "960cb51edf34b46d3f40f8bc4ab8770c9734b2b9fc0b02e71fc2225a97f40824",
+          "signals": {
+            "green": 8897,
+            "red": 4112
+          },
+          "size": 65839104,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "4ec57086",
+          "frames": 1200,
+          "header": 92384975347,
+          "method": 8,
+          "packed": 10072496,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_03852_03912.db",
+          "scenes": 4,
+          "sha256": "d62a59212d5c7273cf1bf9adac2efff1b98aefb990ce6e64dcbd795d734fdea4",
+          "signals": {
+            "green": 1678,
+            "red": 14088
+          },
+          "size": 18128896,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "2f1c553e",
+          "frames": 2620,
+          "header": 94970623336,
+          "method": 8,
+          "packed": 17869201,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_00586_00717.db",
+          "scenes": 7,
+          "sha256": "aa89f15673e6c9b84b5bad26de50c70d9979e2842c0e88f071911c284ebcef35",
+          "signals": {
+            "green": 7480,
+            "red": 20462
+          },
+          "size": 32092160,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 14,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "040a03f4",
+          "frames": 5480,
+          "header": 96427086435,
+          "method": 8,
+          "packed": 107371469,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_02502_02776.db",
+          "scenes": 14,
+          "sha256": "17088805de7a1cb63408ee25001cd064844187794611b9f8d82de870b89ebaf8",
+          "signals": {
+            "green": 24364,
+            "red": 26839
+          },
+          "size": 178077696,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "d1012cf9",
+          "frames": 2600,
+          "header": 97163851324,
+          "method": 8,
+          "packed": 53332873,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_01883_02013.db",
+          "scenes": 7,
+          "sha256": "37a7fee38b0b95caf6fd4120fa06ed6b75763867657902548c634ac1c85d4a1a",
+          "signals": {
+            "green": 15478,
+            "red": 18083
+          },
+          "size": 87900160,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 9,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "4bb3370b",
+          "frames": 3620,
+          "header": 98864944625,
+          "method": 8,
+          "packed": 60659223,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_03566_03747.db",
+          "scenes": 10,
+          "sha256": "e211f8cfba683c9e63ca63acb668b3b25d9fc066996416cd3cf3a066975350c1",
+          "signals": {
+            "green": 9924,
+            "red": 15796
+          },
+          "size": 104235008,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 14,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "3f0854f4",
+          "frames": 5360,
+          "header": 99256338324,
+          "method": 8,
+          "packed": 109922533,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_01340_01608.db",
+          "scenes": 14,
+          "sha256": "102286e4b94b1562cae262ce29a9611eed1f2815e70a9c025f7ef6d0a955c977",
+          "signals": {
+            "green": 19097,
+            "red": 28794
+          },
+          "size": 182644736,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 27,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "ae1e5ebf",
+          "frames": 10840,
+          "header": 99716834276,
+          "method": 8,
+          "packed": 180842902,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_00020_00562.db",
+          "scenes": 28,
+          "sha256": "9087c186fc3bcfb765fc4e450aec04862cdbbde1fee5967354a036240346d5c3",
+          "signals": {
+            "green": 47359,
+            "red": 87384
+          },
+          "size": 310411264,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 12,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "18982756",
+          "frames": 4540,
+          "header": 99949409369,
+          "method": 8,
+          "packed": 89821663,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_00728_00955.db",
+          "scenes": 12,
+          "sha256": "709bc690b6f1b9e77961df79b3c10a898fb59648339ab69d6688b0a1c9f07af8",
+          "signals": {
+            "green": 23476,
+            "red": 29238
+          },
+          "size": 149536768,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 14,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "33aa8f9d",
+          "frames": 5340,
+          "header": 101184992281,
+          "method": 8,
+          "packed": 92497532,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_02224_02491.db",
+          "scenes": 14,
+          "sha256": "58342a2ca3b661291c5d4077718a5e17f4fec42e8134226069d45a116e79d7af",
+          "signals": {
+            "green": 21149,
+            "red": 53960
+          },
+          "size": 160018432,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 30,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "3d84ff2e",
+          "frames": 11920,
+          "header": 104400031021,
+          "method": 8,
+          "packed": 171466782,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_04135_04731.db",
+          "scenes": 31,
+          "sha256": "400475976a28724089d7f8542f4fecd65e3e31a974f019d22e1863a5bd01f7ae",
+          "signals": {
+            "green": 52040,
+            "red": 67958
+          },
+          "size": 292106240,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 29,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "33dce28e",
+          "frames": 11660,
+          "header": 105488667925,
+          "method": 8,
+          "packed": 179897095,
+          "parent": "2021.06.02.17.58.34_veh-35",
+          "path": "data/cache/train_vegas_2/2021.06.02.17.58.34_veh-35_02794_03377.db",
+          "scenes": 30,
+          "sha256": "ea9840027bcf365e63193134fe499f4ee99702b063b85f6f837059901fd66923",
+          "signals": {
+            "green": 41225,
+            "red": 63120
+          },
+          "size": 309665792,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 208,
+      "parent": "2021.06.02.17.58.34_veh-35",
+      "routes": 208
+    },
+    {
+      "anchors": 195,
+      "databases": [
+        {
+          "anchors": 10,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "8a8363a8",
+          "frames": 3724,
+          "header": 59404952160,
+          "method": 8,
+          "packed": 97646460,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_03789_03975.db",
+          "scenes": 10,
+          "sha256": "b6019424536a4ad65b476027825e7acdff46ecef99c97b5e0d311213fa437356",
+          "signals": {
+            "green": 16766,
+            "red": 37444
+          },
+          "size": 157327360,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 14,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "5425940d",
+          "frames": 5346,
+          "header": 75559099085,
+          "method": 8,
+          "packed": 77871986,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_03043_03310.db",
+          "scenes": 14,
+          "sha256": "c2c692e1907b27d2f416fa4ac7c73e7cbba3de7a3967acbf0386c165d1f0072e",
+          "signals": {
+            "green": 5113,
+            "red": 8893
+          },
+          "size": 134733824,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 12,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "55a28f0f",
+          "frames": 4905,
+          "header": 81622589397,
+          "method": 8,
+          "packed": 72887152,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_00016_00261.db",
+          "scenes": 14,
+          "sha256": "2272efd1909c41978c9c279d48d93c1d6fd7f14ca69d84f7224081a8bf192fb3",
+          "signals": {
+            "green": 13900,
+            "red": 49918
+          },
+          "size": 124727296,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 13,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "2f5536d4",
+          "frames": 5286,
+          "header": 82361492292,
+          "method": 8,
+          "packed": 87118722,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_01063_01327.db",
+          "scenes": 14,
+          "sha256": "94d8ee5a086946ff0c0168b06a31a101e5a9f36e7d120680530f19ef1a123ade",
+          "signals": {
+            "green": 8073,
+            "red": 30121
+          },
+          "size": 148754432,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 10,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "e50f8fac",
+          "frames": 4025,
+          "header": 85191395618,
+          "method": 8,
+          "packed": 81102588,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_00272_00473.db",
+          "scenes": 11,
+          "sha256": "d29d09963a5fb0b3d7f0015c3a84d6f2e31f05bf4f02c3664da740b35dbee3df",
+          "signals": {
+            "green": 14206,
+            "red": 32533
+          },
+          "size": 137908224,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "384f2468",
+          "frames": 1281,
+          "header": 88337505991,
+          "method": 8,
+          "packed": 34910034,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_00939_01003.db",
+          "scenes": 5,
+          "sha256": "5b61c9842efac951047d36924ed49b53b6ca964ed9fc2a4a015d373dbf7eda38",
+          "signals": {
+            "green": 2526,
+            "red": 5072
+          },
+          "size": 54222848,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "004aac1f",
+          "frames": 2203,
+          "header": 88764117538,
+          "method": 8,
+          "packed": 26541945,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_02279_02389.db",
+          "scenes": 7,
+          "sha256": "4f66b235f91e5f5d1ce440afb40c0d137d0af3f41cb95624f8762f4de91a62aa",
+          "signals": {
+            "green": 10514,
+            "red": 15391
+          },
+          "size": 46792704,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "60a851dd",
+          "frames": 1341,
+          "header": 88835029939,
+          "method": 8,
+          "packed": 27362525,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_02400_02467.db",
+          "scenes": 4,
+          "sha256": "231aa96ee6b081123700e6aa4e2cc35b530e52dc7a2f0d27f7eca8653d0c7c90",
+          "signals": {
+            "green": 9119,
+            "red": 7443
+          },
+          "size": 46252032,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "1b75e8f3",
+          "frames": 1942,
+          "header": 89529306648,
+          "method": 8,
+          "packed": 35028177,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_01742_01839.db",
+          "scenes": 5,
+          "sha256": "6b36d38abd9327335c3bb9cfe9bafd6bdbed74920cf089884fe919d4e738f107",
+          "signals": {
+            "green": 9531,
+            "red": 15698
+          },
+          "size": 60317696,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 10,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "31c17a5f",
+          "frames": 3885,
+          "header": 89577005626,
+          "method": 8,
+          "packed": 91366312,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_02838_03032.db",
+          "scenes": 11,
+          "sha256": "afecf11d060cebe0a494413b532fd6caa91e8fa2fa7540ac18557b44d24fb5de",
+          "signals": {
+            "green": 21150,
+            "red": 37057
+          },
+          "size": 149319680,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 17,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "b1360bd2",
+          "frames": 6788,
+          "header": 92178168553,
+          "method": 8,
+          "packed": 154045075,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_01338_01677.db",
+          "scenes": 18,
+          "sha256": "9d02b5487fbf0fbb68697033fb602e44e09ecffb71b0bcb5687d46c43d27f97d",
+          "signals": {
+            "green": 32500,
+            "red": 43437
+          },
+          "size": 253202432,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 17,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "7e60d777",
+          "frames": 6969,
+          "header": 92632921150,
+          "method": 8,
+          "packed": 106981754,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_01919_02267.db",
+          "scenes": 19,
+          "sha256": "c04bf213000fc5bd971aff7fa3c73a1d01aec11a3ab07cb1b3ea4140140e9428",
+          "signals": {
+            "green": 8372,
+            "red": 19367
+          },
+          "size": 184168448,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 19,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "48c6cfa1",
+          "frames": 7228,
+          "header": 95832685406,
+          "method": 8,
+          "packed": 110787406,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_04011_04372.db",
+          "scenes": 19,
+          "sha256": "30e61e29e85f93cfeaa8862635ec095475b07d7555b98854cd3567eb7c5f83c1",
+          "signals": {
+            "green": 18542,
+            "red": 42693
+          },
+          "size": 189751296,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 19,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "48f2ed97",
+          "frames": 7490,
+          "header": 98071533863,
+          "method": 8,
+          "packed": 215746012,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_03404_03778.db",
+          "scenes": 19,
+          "sha256": "13f68c5c98ae2f47368d3a2911555a2c0919fff03bfb7ee92b6ed6d74595851a",
+          "signals": {
+            "green": 50357,
+            "red": 45986
+          },
+          "size": 339304448,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 17,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "bb1645d5",
+          "frames": 6989,
+          "header": 100844187652,
+          "method": 8,
+          "packed": 253170149,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_02478_02827.db",
+          "scenes": 19,
+          "sha256": "ca494a77a2a33dad97417994f015a3e7be49ea7fc141f1cba710a1a05a4a9138",
+          "signals": {
+            "green": 62412,
+            "red": 58865
+          },
+          "size": 390156288,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 20,
+          "archive": "nuplan-v1.1_train_vegas_3.zip",
+          "crc32": "82b911f1",
+          "frames": 7870,
+          "header": 101946977982,
+          "method": 8,
+          "packed": 251388902,
+          "parent": "2021.06.12.14.07.16_veh-26",
+          "path": "data/cache/train_vegas_3/2021.06.12.14.07.16_veh-26_00509_00902.db",
+          "scenes": 21,
+          "sha256": "9a3b77f47ee07b0fa47d70180b5aa2b8bf0b619cd763d07c8412f161d2c931a6",
+          "signals": {
+            "green": 53325,
+            "red": 83929
+          },
+          "size": 394846208,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 195,
+      "parent": "2021.06.12.14.07.16_veh-26",
+      "routes": 195
+    },
+    {
+      "anchors": 199,
+      "databases": [
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "ef6c559f",
+          "frames": 2860,
+          "header": 6954870865,
+          "method": 8,
+          "packed": 31029085,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_00378_00521.db",
+          "scenes": 9,
+          "sha256": "c7c75e623149d8a495f4917c4a8e248d565df76333a725f7f23b0b1028f3f7a0",
+          "signals": {
+            "green": 14333,
+            "red": 26890
+          },
+          "size": 54501376,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 11,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "b6ea44b7",
+          "frames": 4280,
+          "header": 7083477794,
+          "method": 8,
+          "packed": 91433160,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_01928_02142.db",
+          "scenes": 12,
+          "sha256": "a7846bc52c4cb3c8fe478d5dd9bec375ae0087410c189b8b9fdc28aefc108354",
+          "signals": {
+            "green": 14845,
+            "red": 20011
+          },
+          "size": 153255936,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "e49da302",
+          "frames": 2320,
+          "header": 7517461255,
+          "method": 8,
+          "packed": 48098767,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_00147_00263.db",
+          "scenes": 7,
+          "sha256": "3436ef0d2b45798a89e7b110fb770fc243825bf74478b9eb2e5d0effc963b431",
+          "signals": {
+            "green": 13286,
+            "red": 18051
+          },
+          "size": 78819328,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 9,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "a5c7d8a5",
+          "frames": 3880,
+          "header": 7668831613,
+          "method": 8,
+          "packed": 91143701,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_00532_00726.db",
+          "scenes": 11,
+          "sha256": "b7ef816d7811986a89d73aca67addfe2ffafa022bd9273b311dc58c94129520f",
+          "signals": {
+            "green": 17920,
+            "red": 28885
+          },
+          "size": 150888448,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "a8f45b74",
+          "frames": 1300,
+          "header": 7906490555,
+          "method": 8,
+          "packed": 15600559,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_01014_01079.db",
+          "scenes": 4,
+          "sha256": "94422ba54e84ef970abc946b350c943d10beaf0ea3ea10bf3aafa2a8134306d4",
+          "signals": {
+            "green": 1712,
+            "red": 3526
+          },
+          "size": 25874432,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 15,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "f2beb04c",
+          "frames": 5900,
+          "header": 8119046130,
+          "method": 8,
+          "packed": 120293718,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_02706_03001.db",
+          "scenes": 16,
+          "sha256": "3d257c9fc9579a770d11b545244cba7cf6a4c120738dcd38d80fa82090284a78",
+          "signals": {
+            "green": 28538,
+            "red": 38816
+          },
+          "size": 204460032,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "ab2f791d",
+          "frames": 1320,
+          "header": 8305783038,
+          "method": 8,
+          "packed": 18547008,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_01090_01156.db",
+          "scenes": 4,
+          "sha256": "69ece2d54b84c493aa3684c222403330f807a439122562115634330fcd72c680",
+          "signals": {
+            "green": 1587,
+            "red": 16558
+          },
+          "size": 32751616,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "c95a150b",
+          "frames": 2480,
+          "header": 8490405469,
+          "method": 8,
+          "packed": 50610641,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_04153_04277.db",
+          "scenes": 7,
+          "sha256": "d2f46913668ee5d2da9526d8be011997859882da2d04efcc919f8ea93dd014ff",
+          "signals": {
+            "green": 15117,
+            "red": 18024
+          },
+          "size": 82706432,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 16,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "6f719d7d",
+          "frames": 6360,
+          "header": 8578232606,
+          "method": 8,
+          "packed": 98937944,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_01547_01865.db",
+          "scenes": 17,
+          "sha256": "e66b1cfe5d01a1faae530b021c755037b01441e8363f22fdee38344bd4f24fca",
+          "signals": {
+            "green": 24301,
+            "red": 38254
+          },
+          "size": 165851136,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "4e3d4004",
+          "frames": 1520,
+          "header": 9121196467,
+          "method": 8,
+          "packed": 25607081,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_02184_02260.db",
+          "scenes": 5,
+          "sha256": "7ee3b315efeb3d0cf65207f8bd393a03d8fb98813580e9091cabd5558d85b009",
+          "signals": {
+            "green": 2046,
+            "red": 2001
+          },
+          "size": 43184128,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 15,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "da4399e0",
+          "frames": 6040,
+          "header": 9372252421,
+          "method": 8,
+          "packed": 107959119,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_01234_01536.db",
+          "scenes": 16,
+          "sha256": "8c771d58d0b0b41cbf91d139de70e96e43aa5f3d2b5df6d2f2bc088afe944c28",
+          "signals": {
+            "green": 27511,
+            "red": 38753
+          },
+          "size": 186810368,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 11,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "18a6ff85",
+          "frames": 4280,
+          "header": 9598461339,
+          "method": 8,
+          "packed": 87010366,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_00737_00951.db",
+          "scenes": 12,
+          "sha256": "ae56ebdbf0e835ac66ef662da014931faf3ce793031a33b81e3eb7ca65e33354",
+          "signals": {
+            "green": 16241,
+            "red": 22701
+          },
+          "size": 145952768,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "f75f21a2",
+          "frames": 1540,
+          "header": 9717218466,
+          "method": 8,
+          "packed": 22845215,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_02561_02638.db",
+          "scenes": 4,
+          "sha256": "a1a19508a551b929a6a0c26569b1fe4218d378a7a9a3fd55405583ac45ccd999",
+          "signals": {
+            "green": 4353,
+            "red": 11943
+          },
+          "size": 39448576,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 15,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "02876ee5",
+          "frames": 5580,
+          "header": 10612704522,
+          "method": 8,
+          "packed": 111232002,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_02271_02550.db",
+          "scenes": 15,
+          "sha256": "19cd153e5e7315139e0938e6b312399e1b89daa0c54488e53000e09cfca8e525",
+          "signals": {
+            "green": 21214,
+            "red": 29012
+          },
+          "size": 186548224,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "a47fc45b",
+          "frames": 1380,
+          "header": 10883716356,
+          "method": 8,
+          "packed": 23162855,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_03663_03732.db",
+          "scenes": 4,
+          "sha256": "2ca45d56ec29ee34cd2c890743422c05c28439e84e15a2ccf8aeb58e749ca7cb",
+          "signals": {
+            "green": 2241,
+            "red": 12619
+          },
+          "size": 40501248,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "b6ffc6ce",
+          "frames": 2440,
+          "header": 10924195892,
+          "method": 8,
+          "packed": 64917313,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_03018_03140.db",
+          "scenes": 8,
+          "sha256": "0c239a647a46bcc725a688c0808c6a9918d08a768c81a3a88e61dddbca7fb51c",
+          "signals": {
+            "green": 17892,
+            "red": 24052
+          },
+          "size": 103608320,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 18,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "db4cef89",
+          "frames": 6820,
+          "header": 11021757961,
+          "method": 8,
+          "packed": 105885477,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_03151_03492.db",
+          "scenes": 18,
+          "sha256": "a7b2e390e71f993addb0a67b1c0203b3f4f3f8bffcaac6b6677f310290f1b1c1",
+          "signals": {
+            "green": 19538,
+            "red": 32012
+          },
+          "size": 178352128,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 8,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "a1f638d8",
+          "frames": 2980,
+          "header": 11127643562,
+          "method": 8,
+          "packed": 68143938,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_03503_03652.db",
+          "scenes": 8,
+          "sha256": "f30dcf1c1bd842a5c4475556f1575d06ab473fd6a5199ffb566db3108b1e83f1",
+          "signals": {
+            "green": 11709,
+            "red": 10853
+          },
+          "size": 111656960,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "e921e661",
+          "frames": 2000,
+          "header": 11263878519,
+          "method": 8,
+          "packed": 46625346,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_04042_04142.db",
+          "scenes": 6,
+          "sha256": "0e6d62db067be32f9d643a201d9ad05f54e842fbd1f82f922a8edf06dee8a963",
+          "signals": {
+            "green": 5832,
+            "red": 4596
+          },
+          "size": 74506240,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 9,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "c150b521",
+          "frames": 3480,
+          "header": 11310503989,
+          "method": 8,
+          "packed": 69773425,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_03743_03917.db",
+          "scenes": 9,
+          "sha256": "02336e15221ab1a55397ab90e674da8ea98b41843f98795a67358ebf2f4b4363",
+          "signals": {
+            "green": 14121,
+            "red": 32576
+          },
+          "size": 116965376,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "79959ef4",
+          "frames": 2780,
+          "header": 11575786391,
+          "method": 8,
+          "packed": 23485077,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_04288_04427.db",
+          "scenes": 8,
+          "sha256": "86774aa491ec6222180515054ecb62c3e58e6ca41b31f4abace420b9ba878c8c",
+          "signals": {
+            "green": 4007,
+            "red": 12031
+          },
+          "size": 41115648,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "ab62c030",
+          "frames": 2620,
+          "header": 11599271592,
+          "method": 8,
+          "packed": 62174090,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_04513_04644.db",
+          "scenes": 8,
+          "sha256": "5f9597aeed719b3c935f26d3bee3dafbc6ba1f9226c19ec3d45e4f0f18d9f836",
+          "signals": {
+            "green": 14969,
+            "red": 15825
+          },
+          "size": 102199296,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 3,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "2135018b",
+          "frames": 1220,
+          "header": 11753469877,
+          "method": 8,
+          "packed": 23274107,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_04914_04975.db",
+          "scenes": 4,
+          "sha256": "75a4b235ca46b1da948e6e9763bec18b7c1255dafafba3e216c777472bd0d27d",
+          "signals": {
+            "green": 6046,
+            "red": 14547
+          },
+          "size": 40620032,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_1.zip",
+          "crc32": "47a788e0",
+          "frames": 3060,
+          "header": 11885087590,
+          "method": 8,
+          "packed": 102070113,
+          "parent": "2021.05.13.22.14.41_veh-35",
+          "path": "data/cache/train_vegas_1/2021.05.13.22.14.41_veh-35_04694_04847.db",
+          "scenes": 9,
+          "sha256": "c9e6f2ad0754373887e4d63af79da4346341670478a8b9616a67f985d6565bd4",
+          "signals": {
+            "green": 16915,
+            "red": 7891
+          },
+          "size": 158392320,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 199,
+      "parent": "2021.05.13.22.14.41_veh-35",
+      "routes": 199
+    },
+    {
+      "anchors": 269,
+      "databases": [
+        {
+          "anchors": 21,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "8b23c832",
+          "frames": 8380,
+          "header": 26383036107,
+          "method": 8,
+          "packed": 134986869,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_00005_00424.db",
+          "scenes": 22,
+          "sha256": "6f9e453d5062ad6dfc8405060ce90f2b7beff8d1848668059baf4539d535d49e",
+          "signals": {
+            "green": 16799,
+            "red": 47642
+          },
+          "size": 231489536,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 37,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "c8fde891",
+          "frames": 14520,
+          "header": 27050683044,
+          "method": 8,
+          "packed": 439827744,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_01727_02453.db",
+          "scenes": 37,
+          "sha256": "c9aaff215eacf0db7336831e8a50f5a1eb9f5cf74fadb594db78f70dad4b642c",
+          "signals": {
+            "green": 88112,
+            "red": 127332
+          },
+          "size": 694882304,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 70,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "a3833c40",
+          "frames": 27860,
+          "header": 28682664999,
+          "method": 8,
+          "packed": 667361549,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_03728_05121.db",
+          "scenes": 71,
+          "sha256": "17f2ca3a3e6dee506bfab0c322ce26f53f6b27ee3c991bc6f4f0a0517f8a1765",
+          "signals": {
+            "green": 130772,
+            "red": 196951
+          },
+          "size": 1081544704,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 41,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "a53ad6ac",
+          "frames": 16400,
+          "header": 35581995759,
+          "method": 8,
+          "packed": 378771460,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_02702_03522.db",
+          "scenes": 42,
+          "sha256": "c2f71650c42181aa7dad290a65ff527a5fa5b532bf6323a03a4454466b12941b",
+          "signals": {
+            "green": 72322,
+            "red": 118299
+          },
+          "size": 615628800,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 10,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "98fb208f",
+          "frames": 4120,
+          "header": 41423756903,
+          "method": 8,
+          "packed": 54098237,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_02475_02681.db",
+          "scenes": 12,
+          "sha256": "f7ef73e638401dba866ef3d15e7177cab74d82f8792086ee69a968670893e5d0",
+          "signals": {
+            "green": 5807,
+            "red": 14082
+          },
+          "size": 93888512,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 8,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "6c721d59",
+          "frames": 3260,
+          "header": 42069243318,
+          "method": 8,
+          "packed": 51656670,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_03544_03707.db",
+          "scenes": 9,
+          "sha256": "ec1ea326696adaf857ec6a7a3a97a3a764e4b2f3a0a867bd20e55ca8115804a7",
+          "signals": {
+            "green": 6155,
+            "red": 20518
+          },
+          "size": 89092096,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "7c126931",
+          "frames": 2240,
+          "header": 42120900112,
+          "method": 8,
+          "packed": 45056815,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_05142_05254.db",
+          "scenes": 6,
+          "sha256": "c651cac9feeaa20259386d8de1d5b99ae539dfcb0629d99b62ec0be52b75fe9c",
+          "signals": {
+            "green": 4534,
+            "red": 8487
+          },
+          "size": 75849728,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 20,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "49664f19",
+          "frames": 7960,
+          "header": 44043613339,
+          "method": 8,
+          "packed": 150019321,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_00445_00843.db",
+          "scenes": 21,
+          "sha256": "ae86c14723fb7f54a3d6f17448555ae16674f949d34801e7daac55a281f2127a",
+          "signals": {
+            "green": 31360,
+            "red": 33567
+          },
+          "size": 248807424,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 19,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "ceec5d4f",
+          "frames": 7820,
+          "header": 45234634245,
+          "method": 8,
+          "packed": 177945103,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_05275_05666.db",
+          "scenes": 21,
+          "sha256": "ea323a1229974485f34826fc56aa6c682638c4aa57449ca9798ff0ae3a3bf3b3",
+          "signals": {
+            "green": 23614,
+            "red": 43049
+          },
+          "size": 291409920,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 37,
+          "archive": "nuplan-v1.1_train_vegas_6.zip",
+          "crc32": "9f32a615",
+          "frames": 14780,
+          "header": 48511528357,
+          "method": 8,
+          "packed": 302119886,
+          "parent": "2021.07.21.00.48.35_veh-38",
+          "path": "data/cache/train_vegas_6/2021.07.21.00.48.35_veh-38_00932_01671.db",
+          "scenes": 38,
+          "sha256": "1d5ec98a76a51ad5603d22f3a813aea02f6c763b9b77bdd18513f62af8c0d38b",
+          "signals": {
+            "green": 41359,
+            "red": 90402
+          },
+          "size": 498749440,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 269,
+      "parent": "2021.07.21.00.48.35_veh-38",
+      "routes": 269
+    },
+    {
+      "anchors": 81,
+      "databases": [
+        {
+          "anchors": 81,
+          "archive": "nuplan-v1.1_train_vegas_2.zip",
+          "crc32": "045ae0e6",
+          "frames": 32240,
+          "header": 88681326801,
+          "method": 8,
+          "packed": 621727236,
+          "parent": "2021.05.28.21.56.29_veh-24",
+          "path": "data/cache/train_vegas_2/2021.05.28.21.56.29_veh-24_00005_01617.db",
+          "scenes": 81,
+          "sha256": "6b17404a4e8606ad0dc5dd286cc4a9dce460d9cb1e1f74a9079b9e07f1ed80e7",
+          "signals": {
+            "green": 136512,
+            "red": 207381
+          },
+          "size": 1047281664,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 81,
+      "parent": "2021.05.28.21.56.29_veh-24",
+      "routes": 81
+    },
+    {
+      "anchors": 239,
+      "databases": [
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "848f272e",
+          "frames": 1420,
+          "header": 20101243795,
+          "method": 8,
+          "packed": 19778648,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_00641_00712.db",
+          "scenes": 4,
+          "sha256": "f3a8d35f947946b4ebe05fda7f63d97ad007dea9f73e8da52c802e48252f5afa",
+          "signals": {
+            "green": 2356,
+            "red": 13427
+          },
+          "size": 35094528,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 11,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "90010c64",
+          "frames": 4500,
+          "header": 24847995890,
+          "method": 8,
+          "packed": 101645510,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_03080_03305.db",
+          "scenes": 12,
+          "sha256": "fc060b2921ccfac03c8094c7c9b973445918f64165df7de3f0c8e2f81e8c272c",
+          "signals": {
+            "green": 17291,
+            "red": 27109
+          },
+          "size": 164495360,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 4,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "ce619bf8",
+          "frames": 1520,
+          "header": 25247229235,
+          "method": 8,
+          "packed": 12416624,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_00126_00202.db",
+          "scenes": 5,
+          "sha256": "93e862d75d427a7371f448d9b2353615c213c2c667c8007c9541f78c952db941",
+          "signals": {
+            "green": 5763,
+            "red": 13106
+          },
+          "size": 21925888,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "28293de6",
+          "frames": 1760,
+          "header": 25554272002,
+          "method": 8,
+          "packed": 15023610,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_00027_00115.db",
+          "scenes": 5,
+          "sha256": "534fa642a522f9ed57c1b2590758ccea093f1e41b24036ab8c916700de433ff6",
+          "signals": {
+            "green": 9271,
+            "red": 12826
+          },
+          "size": 26734592,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 11,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "dafb69b0",
+          "frames": 4500,
+          "header": 28588767255,
+          "method": 8,
+          "packed": 78034796,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_03316_03541.db",
+          "scenes": 13,
+          "sha256": "88d53feccc538d424eb1df4a47ba0cdf63b93fb1ba9f61f8ecab6d03139103be",
+          "signals": {
+            "green": 14001,
+            "red": 22555
+          },
+          "size": 134934528,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "1e76372d",
+          "frames": 2720,
+          "header": 30586300863,
+          "method": 8,
+          "packed": 81202315,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_03552_03688.db",
+          "scenes": 8,
+          "sha256": "6acf1480d116ccc9d0c1c683fc364b6d6f966975f454486fb5176db2a296e072",
+          "signals": {
+            "green": 14410,
+            "red": 17081
+          },
+          "size": 126160896,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 9,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "b102583f",
+          "frames": 3560,
+          "header": 32897761648,
+          "method": 8,
+          "packed": 60300759,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_00452_00630.db",
+          "scenes": 10,
+          "sha256": "aa9e91b91591d82e31d334931b88147c8210fa171a81fe12caad01643067d1e3",
+          "signals": {
+            "green": 13306,
+            "red": 18843
+          },
+          "size": 102719488,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 7,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "dc8ae803",
+          "frames": 2580,
+          "header": 36158347837,
+          "method": 8,
+          "packed": 27352274,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_01221_01350.db",
+          "scenes": 7,
+          "sha256": "d8df8852292f28713b2518fdf0a42e03a77d7015153ce5ae317e71dd762b1fec",
+          "signals": {
+            "green": 5706,
+            "red": 12378
+          },
+          "size": 47906816,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "b3f81606",
+          "frames": 2600,
+          "header": 36314438625,
+          "method": 8,
+          "packed": 28987845,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_02537_02667.db",
+          "scenes": 8,
+          "sha256": "45f29d67b32744ca3649ccca1b902c3ebe22ae376a6f32884b2ba267f8b69d93",
+          "signals": {
+            "green": 5573,
+            "red": 7390
+          },
+          "size": 51388416,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 6,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "6044a562",
+          "frames": 2480,
+          "header": 36945171478,
+          "method": 8,
+          "packed": 45162817,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_01916_02040.db",
+          "scenes": 8,
+          "sha256": "78a170297a7c14f076f824f9143b26b011969d4537fa478f99a4f1704dd7810a",
+          "signals": {
+            "green": 6954,
+            "red": 12630
+          },
+          "size": 76877824,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 5,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "42561492",
+          "frames": 2120,
+          "header": 37662261885,
+          "method": 8,
+          "packed": 48725394,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_02420_02526.db",
+          "scenes": 6,
+          "sha256": "61d8fe315a2e8da30a2cf3d4d82e761c48b75123d4a44876d00ad8a1e84d2303",
+          "signals": {
+            "green": 15030,
+            "red": 28919
+          },
+          "size": 79683584,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 10,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "0f27374d",
+          "frames": 3620,
+          "header": 38308570257,
+          "method": 8,
+          "packed": 66527215,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_00230_00411.db",
+          "scenes": 10,
+          "sha256": "37f99263428b69d725d2cb6d957c9be1359a60fcbeaa4526deb686fd1d022920",
+          "signals": {
+            "green": 16346,
+            "red": 22574
+          },
+          "size": 112447488,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 12,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "532d600f",
+          "frames": 4740,
+          "header": 38403846129,
+          "method": 8,
+          "packed": 47814122,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_05285_05522.db",
+          "scenes": 13,
+          "sha256": "4e4a65a4eb3046bf12a7350fd693ae1fb7b52552a4dc73f4c5eede81664312ee",
+          "signals": {
+            "green": 6617,
+            "red": 19286
+          },
+          "size": 86007808,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 11,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "5dcac1a3",
+          "frames": 4560,
+          "header": 38594487866,
+          "method": 8,
+          "packed": 71545400,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_01677_01905.db",
+          "scenes": 13,
+          "sha256": "a865e1d36880ce42b034654ed0c2033c3985f34a017184ed098a49567a47f146",
+          "signals": {
+            "green": 19092,
+            "red": 43859
+          },
+          "size": 126087168,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 19,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "8f9ae1fa",
+          "frames": 7160,
+          "header": 38856261738,
+          "method": 8,
+          "packed": 116707954,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_02051_02409.db",
+          "scenes": 19,
+          "sha256": "ed68defdb2499d323d719390fd1db335b6e9475bc1d525d6e45d2f58ba95e60a",
+          "signals": {
+            "green": 25167,
+            "red": 47783
+          },
+          "size": 200019968,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 15,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "92b78fc7",
+          "frames": 5980,
+          "header": 39143666837,
+          "method": 8,
+          "packed": 105512294,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_03699_03998.db",
+          "scenes": 16,
+          "sha256": "904afabdee7df6ed8aa9e5c5afe6121f5f0c4842c37f5e319558cb10026b4075",
+          "signals": {
+            "green": 27752,
+            "red": 50826
+          },
+          "size": 181985280,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 10,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "acff352d",
+          "frames": 4020,
+          "header": 39426171677,
+          "method": 8,
+          "packed": 80429862,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_00723_00924.db",
+          "scenes": 11,
+          "sha256": "fdb4e7b5191d314c99ec8036c4e01dc044ccd1ce19d21bb35b10d26a8c18e10e",
+          "signals": {
+            "green": 12624,
+            "red": 14483
+          },
+          "size": 134221824,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 14,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "7dc0d321",
+          "frames": 5500,
+          "header": 39606675808,
+          "method": 8,
+          "packed": 97036634,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_00935_01210.db",
+          "scenes": 15,
+          "sha256": "dec13aa50eb6cb2e5de7332fc62a18347c1564effc532ed84c83ce2f134d1b70",
+          "signals": {
+            "green": 32406,
+            "red": 57095
+          },
+          "size": 164696064,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 15,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "79a952e1",
+          "frames": 6100,
+          "header": 40465659077,
+          "method": 8,
+          "packed": 121106108,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_01361_01666.db",
+          "scenes": 16,
+          "sha256": "9b3e799aac828e459cce8b715b1e2454c7c094467e66d58d50d9e917112f71bd",
+          "signals": {
+            "green": 24924,
+            "red": 33083
+          },
+          "size": 204029952,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        },
+        {
+          "anchors": 58,
+          "archive": "nuplan-v1.1_train_vegas_4.zip",
+          "crc32": "3e1d9223",
+          "frames": 23180,
+          "header": 40731309313,
+          "method": 8,
+          "packed": 432616970,
+          "parent": "2021.06.17.17.00.28_veh-38",
+          "path": "data/cache/train_vegas_4/2021.06.17.17.00.28_veh-38_04014_05173.db",
+          "scenes": 59,
+          "sha256": "f6981f1aab1455212d6872af44117b39c9f40d220bb69e87e935f8a3239bafe6",
+          "signals": {
+            "green": 80521,
+            "red": 135337
+          },
+          "size": 733519872,
+          "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6",
+          "unmapped_signal_rows": 0
+        }
+      ],
+      "lane_matches": 239,
+      "parent": "2021.06.17.17.00.28_veh-38",
+      "routes": 239
+    }
+  ],
+  "map_record": "fda5957e424f281cccd1e6869454f9c2ba21d004e5f1da966710e7d5a1a3368a",
+  "split": "05cafcb1e4d9650201a12d28e4957e61ca19ff3be788fc2dfa1b9a0abc39fab6"
+}
