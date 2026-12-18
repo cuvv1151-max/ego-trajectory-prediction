@@ -1,0 +1,94 @@
+{
+  "development_ids_checked": [
+    "boston",
+    "singapore"
+  ],
+  "parts": {
+    "pit0": {
+      "clips": 2817,
+      "drives": 28,
+      "empty": 1285,
+      "rows": 19719
+    },
+    "pit1": {
+      "clips": 2821,
+      "drives": 28,
+      "empty": 1610,
+      "rows": 19747
+    },
+    "pit2": {
+      "clips": 2635,
+      "drives": 28,
+      "empty": 1421,
+      "rows": 18445
+    },
+    "pit3": {
+      "clips": 2385,
+      "drives": 28,
+      "empty": 1192,
+      "rows": 16695
+    },
+    "train0": {
+      "clips": 1820,
+      "drives": 30,
+      "empty": 129,
+      "rows": 12740
+    },
+    "train1": {
+      "clips": 1822,
+      "drives": 30,
+      "empty": 36,
+      "rows": 12754
+    },
+    "train2": {
+      "clips": 1854,
+      "drives": 30,
+      "empty": 82,
+      "rows": 12978
+    },
+    "train3": {
+      "clips": 1920,
+      "drives": 30,
+      "empty": 42,
+      "rows": 13440
+    }
+  },
+  "recipe": "A3",
+  "sha256": {
+    "artifacts/v2/samples_pit0.npz": "9c9ba04e15c29866ad882f1264221f219032df53bdb5f9061e332b361508f744",
+    "artifacts/v2/samples_pit1.npz": "d4394365fd78cff4f693e1d927145ab75dea1e7c01de6189a977a0ec66c39edb",
+    "artifacts/v2/samples_pit2.npz": "1a88e80b0b91eba868f9c6434c88ecc7959a00fe959c018f8e18ef69d7505f0a",
+    "artifacts/v2/samples_pit3.npz": "ea54f81c97a6f8d14eff906ad27c16cdc13145e68a1d198956b678dba1a831fe",
+    "artifacts/v2/samples_train0.npz": "efa17e9ceee58aed4d1265aec588ca4613f003e63ab02c2f6ef55c656263edef",
+    "artifacts/v2/samples_train1.npz": "12e778a445780d68818b13e12fbf92a7a0cf86f51419927d9a39081e0d160a95",
+    "artifacts/v2/samples_train2.npz": "db37521b7a4c681e402b2abbc526216e6c0c8c1186e230bf84f3746a0f3cd5d8",
+    "artifacts/v2/samples_train3.npz": "7dd77d4f6ef6f33833689907f0ebd32994e6cd0d12953e4b7ac8ac06e99d4482",
+    "artifacts/v2/segments_boston.npz": "14aa5f6b3af98f48d1e89f8acb97c7cdc29209fed478ebaad89ddf4a4370ae68",
+    "artifacts/v2/segments_pittsburgh.npz": "73dfa0c8fd25cab40a73fa2fa71dfb8dce2c80d2d3968fdf57cbd15699642807",
+    "experiments/v2_p2_train.py": "b8102718b7d6d72550d5258c01bbf0be60d8e276dbfd32fbd531eb355bcd5dac",
+    "experiments/v2_train.py": "df6f3e26e20029ce80e4cae1d527e5c76d109001bd5eb918a974da5ee0b26cd2",
+    "results/v2_p2a_choice.json": "09ba899d72927bc123308d440644cdb929d37ba4b3cd3b8f5077679d855c315d",
+    "src/datasets/scene_context.py": "3b3ce93c537183328d970e6f96bd818adc4ab3d05bc25751c34dfa3cee2054fb",
+    "src/features/hdmap.py": "499dc96749ec369f3014ad80caa9479e394b4991a1cb0f402d3f6e29906a61de",
+    "src/features/signals.py": "53c4c73f77247643b332464aa85d70a00d400847491d9b0916205ca7f0e489e5",
+    "src/models/v2_diffusion.py": "b722a798b2bf4541ef05d0a41d9ef684b6c2e63c9997cf365f329cb0fe2b8327",
+    "src/models/v2_planner.py": "ddbed70327a603e966553f76493db6d3338fc2d74e2f6824ed696f5836f434f5",
+    "v3/__init__.py": "c369f6a11020e24d8f4a0453db19b6cbb337040de5114d233c7d7231b04e3638",
+    "v3/prepare.py": "0f548b5e5346c24d99640bd01c0a19c2099befda82a729af5e46bf30ad3eccdc",
+    "v3/run.sh": "2b5ae90ee0593ff21c6c9f262a48b42d11063bd2a3b02355beaf9a13179e1deb",
+    "v3/temporal.py": "5dcadcc09e87d23cf257bf912e7471a36ca1f42ecd2330a828fa7b783db962fc",
+    "v3/train.py": "2eb4d88b2bb185fbc80ba496c01fac16643dc711e1d0e76bff0dff7fcda0db86"
+  },
+  "totals": {
+    "train": {
+      "clips": 13769,
+      "drives": 174,
+      "rows": 96383
+    },
+    "validation": {
+      "clips": 4305,
+      "drives": 58,
+      "rows": 30135
+    }
+  }
+}

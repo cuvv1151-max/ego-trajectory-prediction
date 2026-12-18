@@ -1,0 +1,112 @@
+{
+  "boston": {
+    "clips": 1683,
+    "drives": 30,
+    "rows": 11781,
+    "empty": 86,
+    "multi": 11567,
+    "mean_neighbors": 18.41269841269841,
+    "at_limit": 110,
+    "observed_frames": [
+      4325,
+      4316,
+      4572,
+      4903,
+      198804
+    ],
+    "partial_fraction": 0.08351465978240825,
+    "checks": {
+      "flat": {
+        "parameters": 1176514,
+        "shape": [
+          8,
+          16,
+          6,
+          2
+        ],
+        "finite": true
+      },
+      "mean": {
+        "parameters": 1173186,
+        "shape": [
+          8,
+          16,
+          6,
+          2
+        ],
+        "finite": true
+      },
+      "attention": {
+        "parameters": 1305666,
+        "shape": [
+          8,
+          16,
+          6,
+          2
+        ],
+        "finite": true
+      }
+    },
+    "diffusion_speed_proxy": {
+      "rows": 8283,
+      "empty": 86,
+      "multi": 8074,
+      "mean_neighbors": 18.740311481347337
+    }
+  },
+  "singapore": {
+    "clips": 8075,
+    "drives": 100,
+    "rows": 56525,
+    "empty": 9186,
+    "multi": 36847,
+    "mean_neighbors": 4.307987616099071,
+    "at_limit": 86,
+    "observed_frames": [
+      4454,
+      4376,
+      4822,
+      5287,
+      224570
+    ],
+    "partial_fraction": 0.07777535943230024,
+    "checks": {
+      "flat": {
+        "parameters": 1176514,
+        "shape": [
+          8,
+          16,
+          6,
+          2
+        ],
+        "finite": true
+      },
+      "mean": {
+        "parameters": 1173186,
+        "shape": [
+          8,
+          16,
+          6,
+          2
+        ],
+        "finite": true
+      },
+      "attention": {
+        "parameters": 1305666,
+        "shape": [
+          8,
+          16,
+          6,
+          2
+        ],
+        "finite": true
+      }
+    },
+    "diffusion_speed_proxy": {
+      "rows": 44078,
+      "empty": 8382,
+      "multi": 26793,
+      "mean_neighbors": 3.9162620808566633
+    }
+  }
+}
