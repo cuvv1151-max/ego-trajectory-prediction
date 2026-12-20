@@ -1,0 +1,30 @@
+{
+  "part": "train0",
+  "rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 17,
+  "device": "cpu",
+  "baseline_params": 1305666,
+  "params": 1373778,
+  "added_params": 68112,
+  "active": 220,
+  "matched": 63,
+  "multi_segment": 54,
+  "cross_tensors_with_gradient": 7,
+  "steps": 2,
+  "shape": [
+    8,
+    16,
+    6,
+    2
+  ],
+  "repeated_sampling_equal": true
+}
