@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V5.1 · 激光里程计</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#08111d;color:#ecf4ff;font:15px system-ui;max-width:1640px;padding:2vw}
+header,footer,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:25px;margin:6px 0}b{color:#6dddcf}small,footer{color:#b6c5d6}button{color:inherit;background:#172b3f;padding:8px 16px;border-radius:8px;border:1px solid #34465b;cursor:pointer}button:hover{color:#70edd4}
+canvas{display:block;width:100%;height:66vh;border:1px solid #283b50;background:#0a1422;border-radius:12px;touch-action:none;cursor:grab;margin:18px 0}
+input{accent-color:#60dbc9}input[type=range]{flex:1;min-width:150px}output{font:15px monospace}
+footer{border-top:1px solid #25374d;padding-top:14px;margin-top:18px;font-size:13px}
+</style>
+<header><div><b id="scene"></b><h1>激光点云地图与里程计</h1><small id="info"></small></div>
+<nav><label style="color:#ffb957"><input id="est" type="checkbox" checked> ICP 轨迹</label>
+<label style="color:#fd83bc"><input id="ref" type="checkbox" checked> 参考轨迹</label>
+<button id="top">俯视</button><button id="reset">复位</button></nav></header>
+<canvas id="map"></canvas>
+<nav><button id="play">播放</button><input type="range" id="step" min="0" aria-label="时间轴"><output id="pos"></output></nav>
+<footer><span>拖动旋转 · 滚轮缩放 · Shift 拖动平移</span><span>整段静态地图 · 时间轴仅控制轨迹</span><span>高度　<span style="color:#5896cf">低</span> — <b>中</b> — <span style="color:#ffe5ac">高</span></span></footer>
+<script>
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id),c=$('map'),g=c.getContext('2d'),rows=data.frames;
+const xyz=new Float32Array(Uint8Array.from(atob(data.cloud),s=>s.charCodeAt(0)).buffer);
+$('scene').textContent='nuScenes   /   V5.1   /   '+data.scene;
+$('info').textContent=rows.length+' 帧　·　地图 '+data.total.toLocaleString()+' 点　·　预览 '+(xyz.length/3).toLocaleString()+' 点';
+const layer=document.createElement('canvas'),p=layer.getContext('2d'),step=$('step');
+step.max=rows.length-1; step.value=step.max;
+const last=rows[rows.length-1], heading=-Math.atan2(last[2],last[1]); let yaw=heading,tilt=.75,scale=1,xoff=0,yoff=0,drag=null,project;
+const center=[1,2].map(i=>rows.reduce((sum,r)=>sum+r[i],0)/rows.length);
+const bins=Array.from({length:4},()=>[]);
+for(let j=0;j<xyz.length;j+=3){let z=xyz[j+2];bins[z<.25?0:z<1.6?1:z<3.5?2:3].push(j)}
+function map(){
+ const w=layer.width=c.width=Math.round(c.clientWidth*1.4),h=layer.height=c.height=Math.round(c.clientHeight*1.4);
+ const a=Math.cos(yaw),b=Math.sin(yaw),d=Math.sin(tilt),e=Math.cos(tilt),k=scale*Math.min(w/135,h/69);
+ project=(x,y,z)=>{x-=center[0];y-=center[1];return [w/2+xoff+k*(a*x-b*y),h/2+yoff-k*(d*(b*x+a*y)+e*z)]};
+ bins.forEach((bin,i)=>{
+ p.fillStyle=['#4983b378','#42bfc4b0','#89e9c3cd','#ffe5acbe'][i];
+ for(let j of bin){const [x,y]=project(xyz[j],xyz[j+1],xyz[j+2]);p.fillRect(x|0,y|0,2,2)}
+ });
+ draw();
+}
+function draw(){
+ const i=+step.value,r=rows[i];g.clearRect(0,0,c.width,c.height);g.drawImage(layer,0,0);
+ for(const [id,j,color,size] of [['ref',4,'#fd83bc',7],['est',1,'#ffb957',3]]){
+ if(!$(id).checked)continue;
+ g.strokeStyle=g.fillStyle=color;g.lineWidth=size;g.beginPath();let xy;
+ for(let n=0;n<=i;n++){let t=rows[n];xy=project(t[j],t[j+1],t[j+2]);g.lineTo(...xy)}
+ g.stroke();g.beginPath();g.arc(...xy,size+3,0,Math.PI*2);g.fill()
+ }
+ $('pos').textContent=(i+1)+' / '+rows.length+'　'+r[0].toFixed(2)+' s　位置误差 '+r[7].toFixed(3)+' m';
+}
+function reset(v){yaw=heading;tilt=v;scale=1;xoff=yoff=0;map()}
+$('reset').onclick=()=>reset(.75);$('top').onclick=()=>reset(Math.PI/2);
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+c.onlostpointercapture=()=>drag=null;
+c.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];
+ if(e.shiftKey){xoff+=dx*1.4;yoff+=dy*1.4}else{yaw+=dx*.006;tilt=Math.min(Math.PI/2,Math.max(.02,tilt+dy*.005))}map()};
+c.onwheel=e=>{e.preventDefault();scale=Math.max(.3,Math.min(15,scale*Math.exp(-.001*e.deltaY)));map()};
+let timer;
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+$('play').onclick=()=>{if(timer)return stop();if(step.value===step.max)step.value=0;
+ const start=performance.now()-rows[+step.value][0]*1000;$('play').textContent='暂停';
+ timer=setInterval(()=>{let i=+step.value;while(i+1<rows.length&&rows[i+1][0]*1000<=performance.now()-start)i++;
+ step.value=i;draw();if(i===rows.length-1)stop()},30)};
+step.oninput=()=>{stop();draw()};$('ref').onchange=$('est').onchange=draw;window.onresize=map;map();
+</script></html>
+

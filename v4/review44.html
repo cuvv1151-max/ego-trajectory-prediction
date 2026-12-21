@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4 · 场景复查</title><style>
+body{background:#101920;color:#e4edf0;font:15px system-ui;margin:3vw auto;width:94%;max-width:1440px}
+h1{font-size:24px}small,p{color:#a3b8c5}nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0}
+button,select{font:inherit;color:inherit;background:#1e3241;border:1px solid #476172;padding:8px;border-radius:6px}
+main{display:grid;grid-template-columns:2fr 1fr;gap:20px}section{position:relative;align-self:start}img,svg{width:100%;display:block}svg{position:absolute;inset:0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 3px;border-bottom:1px solid #334450}
+.FP,.FN{color:#ffaf82}.abstain,.unknown{color:#ffd865}.ok{color:#6adac7}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+</style>
+<small>nuScenes　/　V4.3d + V4.4a　/　本地复查</small><h1 id="title"></h1>
+<nav><select id="filter"><option value="err">Qwen 误报与漏报</option><option value="abs">Qwen 弃权</option><option value="y">YOLO 判断错误</option><option value="pilot">人工标注集</option><option value="all">全部 72 张</option></select>
+<button id="prev">← 上一张</button><span id="count"></span><button id="next">下一张 →</button><label><input id="show" type="checkbox" checked> YOLO 检测框</label></nav>
+<main><section><img id="photo" alt="相机原图"><svg id="layer"></svg></section><div id="panel"></div></main>
+<p>橙色表示与人工判断不同，黄色表示不确定。检测框只表示图像位置。YOLO 的 person 类用于近似行人，不区分骑车人。左右方向键可切换图片。</p>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id)
+const labels={vehicle:'机动车',pedestrian:'行人',cyclist:'骑行者',yield_sign:'让行标志',road_barrier:'临时路障',wet_road:'路面潮湿',lens_obstruction:'镜头遮挡',visible:'可见',not_seen:'未看到',uncertain:'不确定','':'—'}
+let pos=0
+function render(step=0){
+const mode=$('filter').value, list=data.filter(d=>mode==='all'||d.checks.some(r=>mode==='pilot'||(mode==='abs'?r.status==='abstain':['FP','FN'].includes(mode==='y'?r.yolo_status:r.status))))
+if(!list.length){$('title').textContent='没有匹配的视角';document.querySelector('main').hidden=true;document.querySelector('main').style.display='none';$('count').textContent='0 / 0';return}
+document.querySelector('main').hidden=false;document.querySelector('main').style.display=''
+pos=(pos+step+list.length)%list.length
+const d=list[pos],s=$('layer')
+$('title').textContent=(d.frame?'帧 '+d.frame:'扩展集 '+d.task.token.slice(0,8))+'　'+d.task.camera+'　·　'+d.boxes.length+' 个框'
+$('count').textContent=(pos+1)+' / '+list.length
+$('photo').src=d.src;s.setAttribute('viewBox','0 0 '+d.size.join(' '));s.style.display=$('show').checked?'block':'none'
+s.innerHTML=d.boxes.map(b=>{let [x,y,r,t]=b.xyxy,c=b.category==='person'?'#ffc063':'#5effde'
+return '<rect fill="none" stroke="'+c+'" stroke-width="3" x="'+x+'" y="'+y+'" width="'+(r-x)+'" height="'+(t-y)+'"/><text fill="'+c+'" font-size="22" stroke="black" stroke-width="3" paint-order="stroke" x="'+Math.min(x,d.size[0]-175)+'" y="'+Math.max(y-4,23)+'">'+b.category+' '+b.score.toFixed(2)+'</text>'}).join('')
+$('panel').innerHTML=d.checks.length?'<table><tr><th>类别</th><th>人工</th><th>Qwen</th><th>YOLO</th></tr>'+d.checks.map(r=>'<tr><td>'+labels[r.field]+'</td><td>'+labels[r.human]+'</td><td class="'+r.status+'">'+labels[r.model]+'</td><td class="'+r.yolo_status+'">'+labels[r.yolo]+'</td></tr>').join('')+'</table>':'扩展集仅展示检测框，不参与人工标签评分。'
+}
+$('prev').onclick=()=>render(-1);$('next').onclick=()=>render(1);$('show').onchange=()=>render()
+$('filter').onchange=()=>{pos=0;render()};document.onkeydown=e=>{if(e.key==='ArrowLeft')render(-1);if(e.key==='ArrowRight')render(1)};render()
+</script></html>

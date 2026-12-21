@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>V4.3b · 驾驶场景盲标</title>
+<style>
+*{box-sizing:border-box}body{background:#0a121b;color:#eaf1fa;font:15px system-ui;margin:auto;max-width:1640px;padding:2.5vw}
+header,footer,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;margin:6px 0}small,p,output{color:#adbed2;font-size:14px}b{color:#65e6d2}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(390px,1fr);gap:24px;margin:24px 0}
+img{display:block;width:100%;margin:14px 0;cursor:zoom-in;border-radius:10px}img.zoom{position:fixed;inset:0;height:100%;object-fit:contain;background:#03080c;cursor:zoom-out;z-index:3;margin:0}
+button{font:inherit;color:inherit;background:#1a2a3c;border:1px solid #31465d;border-radius:7px;padding:8px 13px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#63e0ca}button.primary{background:#67e3cc;color:#0b2323;font-weight:600}
+aside{background:#101d2b;border:1px solid #26394e;padding:16px;border-radius:12px}
+.row{padding:10px 0;border-bottom:1px solid #253749}.row div{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1fr;align-items:center;gap:5px}
+.row button{font-size:14px;padding:7px 1px}.row small{display:block;font-size:12px;margin-top:4px}
+.row button[aria-pressed=true]{background:#b4daff;color:#092534;font-weight:600}
+.row button:first-of-type[aria-pressed=true]{background:#63e0ca}.row button:last-child[aria-pressed=true]{background:#ffd385}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}#grid button{padding:6px;font:13px monospace}
+#grid .done{color:#71e5ce;background:#133633}#grid .part{color:#ffd385}#grid .now{outline:2px solid #fff}
+progress{width:100%;accent-color:#63e0ca;height:10px}footer{border-top:1px solid #283b50;padding-top:14px}
+@media(max-width:950px){main{grid-template-columns:1fr}aside{padding:10px}}
+</style>
+<header><div><b>nuScenes　/　V4.3b</b><h1>驾驶场景盲标</h1></div>
+<nav><button id="import">导入进度</button><input type="file" accept=".json" hidden id="file"><button class="primary" id="export">导出标注</button></nav></header>
+<progress id="progress"></progress><div class="bar"><output id="stats"></output><output id="status"></output></div>
+<main><section><div class="bar"><b id="frame"></b><output id="position"></output></div>
+<img id="photo" alt="本帧原始相机画面，点击放大"><nav><button id="prev">← 上一张</button><button id="todo">下一张未完成</button><button id="next">下一张 →</button></nav>
+<p>点击图片放大 · 方向键切换 · 下方每行对应一个视角，列为采样帧</p><div id="grid"></div></section>
+<aside><div class="bar"><strong>仅依据当前画面</strong><b id="count"></b></div><p>未看到仅表示图中未见。遮挡或模糊导致无法判断时选“不确定”。再次点击可撤销。</p><div id="fields"></div></aside></main>
+<footer><small>只在本机保存。换浏览器、移动文件或清除缓存前，请先导出备份。</small><button id="finish">导出完整 labels.json</button></footer>
+<script>
+const d=/*DATA*/null;
+const $=id=>document.getElementById(id), key=d.schema+'-'+d.dataset;
+const names={CAM_FRONT:'正前',CAM_BACK:'正后',CAM_FRONT_LEFT:'左前',CAM_FRONT_RIGHT:'右前',CAM_BACK_LEFT:'左后',CAM_BACK_RIGHT:'右后'};
+const defs={vehicle:['机动车','轿车、货车、公交和摩托车，含停放车辆'],pedestrian:['行人','步行或站立的人，骑车者单列'],cyclist:['骑行者','正在骑自行车的人，空车不计'],yield_sign:['让行标志','可辨识的倒三角让行牌'],road_barrier:['临时路障','施工隔离墩或临时围挡，普通路缘不计'],wet_road:['路面潮湿','观察路面水迹、积水或明显湿反光'],lens_obstruction:['镜头遮挡','水滴、污渍或局部遮挡，阴天本身不计']};
+const tasks=d.images.sort((a,b)=>Object.keys(names).indexOf(a.camera)-Object.keys(names).indexOf(b.camera)||a.frame-b.frame);
+let idx=0, answers=Object.fromEntries(tasks.map(t=>[t.id,{}]));
+function pack(){return JSON.stringify({schema:d.schema,dataset:d.dataset,answers},null,2)}
+function restore(raw){
+ const a=JSON.parse(raw);
+ if(a.dataset!==d.dataset||a.schema!==d.schema||!a.answers||Object.keys(a.answers).length!==tasks.length||!tasks.every(t=>{
+ const row=a.answers[t.id];return row&&typeof row==='object'&&!Array.isArray(row)&&Object.entries(row).every(([k,v])=>d.fields.includes(k)&&d.states.includes(v))}))throw Error('标注格式或数据集不匹配');
+ answers=a.answers;idx=Math.max(0,tasks.findIndex(t=>!done(t)));
+}
+function save(){try{localStorage.setItem(key,pack());$('status').textContent='已保存到此浏览器'}catch{$('status').textContent='浏览器存储不可用，请及时导出'}}
+const n=t=>Object.keys(answers[t.id]).length,done=t=>n(t)===d.fields.length;
+try{const old=localStorage.getItem(key);if(old){restore(old);$('status').textContent='已恢复本机进度'}}catch{$('status').textContent='无法恢复缓存，可导入备份'}
+const cells=tasks.map((t,i)=>{let b=document.createElement('button');b.textContent=names[t.camera]+' '+t.frame;b.onclick=()=>go(i);$('grid').append(b);return b});
+const groups=d.fields.map(k=>{
+ const div=document.createElement('div');div.className='row';div.innerHTML='<div><strong>'+defs[k][0]+'</strong></div><small>'+defs[k][1]+'</small>';
+ $('fields').append(div);
+ return d.states.map((s,j)=>{const b=document.createElement('button');b.textContent=['可见','未看到','不确定'][j];b.onclick=()=>{
+ const row=answers[tasks[idx].id];if(row[k]===s)delete row[k];else row[k]=s;save();render()};
+ div.firstChild.append(b);return b})
+});
+function render(){
+ const t=tasks[idx],total=tasks.reduce((x,v)=>x+n(v),0),max=tasks.length*d.fields.length;
+ $('progress').max=max;$('progress').value=total;
+ $('stats').textContent='已完成 '+tasks.filter(done).length+' / '+tasks.length+' 张　·　'+total+' / '+max+' 项';
+ $('position').textContent=(idx+1)+' / '+tasks.length;$('count').textContent=n(t)+' / '+d.fields.length;
+ $('frame').textContent=t.scene+'　·　'+names[t.camera]+'　·　第 '+t.frame+' 帧';
+ cells.forEach((b,i)=>b.className=(i===idx?'now ':'')+(done(tasks[i])?'done':n(tasks[i])?'part':''));
+ groups.forEach((bs,i)=>bs.forEach((b,j)=>b.setAttribute('aria-pressed',answers[t.id][d.fields[i]]===d.states[j])));
+}
+function go(i){idx=(i+tasks.length)%tasks.length;$('photo').src='data:image/jpeg;base64,'+tasks[idx].jpg;render()}
+$('photo').onclick=()=>$('photo').classList.toggle('zoom');
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
+$('todo').onclick=()=>{for(let i=1;i<=tasks.length;i++)if(!done(tasks[(idx+i)%tasks.length]))return go(idx+i);$('status').textContent='全部完成，请导出完整标注'};
+document.onkeydown=e=>{if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);if(e.key==='Escape')$('photo').classList.remove('zoom')};
+function download(name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('export').onclick=()=>download(tasks.every(done)?'labels.json':'draft.json');
+$('finish').onclick=()=>{if(tasks.every(done))download('labels.json');else{$('todo').click();$('status').textContent='还有未标注项，可先导出草稿'}};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{if(e.target.files.length&&confirm('导入将替换本页进度。已导出当前备份？')){restore(await e.target.files[0].text());save();go(idx)}}catch{alert('文件或版本不匹配，原进度保留')}finally{e.target.value=''}};
+go(idx);
+</script></html>

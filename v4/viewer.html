@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V4.2 · 多传感器回放</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1720px;background:#0b1119;color:#e8f0fb;font:14px system-ui,sans-serif;padding:2vw}header,nav,footer,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.line{justify-content:space-between}
+b,output{color:#66e5cf}h1{font-size:24px;margin:4px 0}small,footer,p{color:#9eafc5}small{font:13px monospace;letter-spacing:1px}button,select{background:#1b2839;color:inherit;border:1px solid #36465c;padding:8px 14px;border-radius:7px;cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#60ddce;color:#60ddce}main{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:20px 0}section,article{min-width:0}section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:center}article,figure{background:#121e2c;border-radius:10px;overflow:hidden;margin:0}canvas{width:100%;display:block;cursor:crosshair}figcaption,.line{padding:10px 12px}figcaption{display:flex;justify-content:space-between;font-size:13px}nav{padding:16px 0;border-block:1px solid #243143}#timeline{display:flex;gap:5px;flex:1;min-width:270px}#timeline button{flex:1;padding:8px 2px;font:13px monospace}#read{grid-column:1/-1;padding:12px 0;color:#bcd1e8}footer{padding:16px 0;font-size:13px}.bar{display:inline-block;width:80px;height:7px;background:linear-gradient(90deg,#ffd45c,#55e3c9,#598bff);border-radius:6px} @media(max-width:880px){main{grid-template-columns:1fr}article{max-width:600px;width:100%;margin:auto}}@media(max-width:600px){section{grid-template-columns:1fr 1fr}figcaption{font-size:11px;padding:6px}body{padding:12px}}
+</style>
+<header><div><small>nuScenes　 /　 V4.2　 /　 <b id="scene"></b></small><h1>多视角相机与激光点云</h1></div>
+<div><button id="overlay" aria-pressed="true">投影点</button> <select aria-label="鸟瞰范围" id="range"><option value="20">±20 m</option><option value="40" selected>±40 m</option><option value="80">±80 m</option></select></div></header>
+<main><section id="cams"><div id="read">点击投影点或鸟瞰图中的点，查看同一点在各视角的位置</div></section>
+<article><div class="line"><strong>鸟瞰图 · 车头朝上</strong><output id="total"></output></div><canvas id="bev" width="900" height="900"></canvas></article></main>
+<nav><button id="prev">←</button><div id="timeline"></div><button id="next">→</button><output id="counter"></output></nav>
+<footer><span>水平距离　0 m　<i class="bar"></i>　50 m+</span><span>相机时间减去雷达时间 · 已补偿自车运动</span><span>← → 切换采样帧　 Esc 清除选点</span></footer>
+<script>
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id), names=['左前','正前','右前','左后','正后','右后'];
+let ix=0, picked=-1, show=true, serial=0;
+const initial=$('read').textContent;
+$('scene').textContent=data.scene;
+const panels=names.map((name,j)=>{
+ const box=document.createElement('figure');
+ box.innerHTML='<canvas width="960" height="540"></canvas><figcaption>'+name+'<output></output></figcaption>';
+ $('cams').insertBefore(box,$('read'));
+ const canvas=box.firstChild;canvas.onclick=e=>pick(e,j);return canvas;
+});
+const steps=data.frames.map((f,i)=>{
+ const btn=document.createElement('button');btn.textContent='+'+((f.t-data.frames[0].t)/1e6).toFixed(1)+'s';
+ btn.onclick=()=>jump(i);$('timeline').append(btn);return btn;
+});
+function jump(n){ix=(n+steps.length)%steps.length;picked=-1;draw()}
+$('next').onclick=()=>jump(ix+1);$('prev').onclick=()=>jump(ix-1);
+$('range').onchange=()=>draw();
+$('overlay').onclick=()=>{show=!show;$('overlay').setAttribute('aria-pressed',show);draw()};
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowLeft')jump(ix-1);
+ if(e.key==='ArrowRight')jump(ix+1);
+ if(e.key==='Escape'){picked=-1;draw()}
+};
+const colors=Array.from({length:51},(_,i)=>{
+ const a=i<25?[255,212,92]:[85,227,201],b=i<25?[85,227,201]:[89,139,255];
+ return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*(i<25?i:i-25)/25)).join(',')+')';
+});
+function coords(j){
+ const f=data.frames[ix],scale=450/(100*Number($('range').value));
+ if(j<0)return f.xyz.map(([x,y],id)=>[id,450-y*scale,450-x*scale]);
+ const v=f.views[j];return v.uv.map(([id,u,w])=>[id,u*960/v.w,w*540/v.h]);
+}
+function pick(e,j){
+ const c=e.currentTarget,r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;
+ let best=12*c.width/r.width;picked=-1;
+ if(j<0||show)for(const [id,u,v] of coords(j)){
+ const d=Math.hypot(x-u,y-v);if(d<best){best=d;picked=id}}
+ draw();
+}
+function dots(ctx,j,paint){
+ let hit;const s=j<0?2.2:3.7;
+ for(const [id,x,y] of coords(j)){
+ if(j<0||show){ctx.fillStyle=paint[id];ctx.fillRect(x-s/2,y-s/2,s,s)}
+ if(id===picked)hit=[x,y];
+ }
+ if(hit){ctx.beginPath();ctx.arc(...hit,15,0,Math.PI*2);ctx.strokeStyle='#ff3983';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke()}
+}
+function draw(){
+ const f=data.frames[ix],key=++serial;
+ const paint=f.xyz.map(([x,y])=>colors[Math.min(50,Math.round(Math.hypot(x,y)/100))]);
+ steps.forEach((b,i)=>b.setAttribute('aria-pressed',i===ix));
+ $('counter').textContent=(ix+1)+' / '+steps.length;
+ $('total').textContent=f.xyz.length.toLocaleString()+' 点';
+ $('read').textContent=picked<0?initial:'点 #'+picked+'　'+f.xyz[picked].map((v,i)=>['前向','左向','高度'][i]+' '+(v/100).toFixed(2)+' m').join('　');
+ const g=$('bev').getContext('2d'),radius=Number($('range').value);
+ g.fillStyle='#0e1926';g.fillRect(0,0,900,900);g.strokeStyle='#304256';g.lineWidth=1.5;g.font='20px monospace';g.fillStyle='#9cb0c8';
+ for(let k=1;k<=4;k++){g.beginPath();g.arc(450,450,k*112.5,0,Math.PI*2);g.stroke();g.fillText(k*radius/4+' m',461,465-k*112.5+10)}
+ g.beginPath();g.moveTo(450,0);g.lineTo(450,900);g.moveTo(0,450);g.lineTo(900,450);g.stroke();
+ dots(g,-1,paint);g.fillStyle='white';g.beginPath();g.moveTo(450,431);g.lineTo(462,465);g.lineTo(450,459);g.lineTo(438,465);g.fill();
+ panels.forEach((c,j)=>{
+ const v=f.views[j],im=new Image(),ctx=c.getContext('2d');
+ c.parentElement.querySelector('output').textContent=(v.dt>0?'+':'')+v.dt.toFixed(1)+' ms';
+ ctx.clearRect(0,0,960,540);
+ im.onload=()=>{if(key===serial){ctx.drawImage(im,0,0,960,540);dots(ctx,j,paint)}};
+ im.src='data:image/jpeg;base64,'+v.jpg;
+ });
+}
+draw();
+</script></html>
