@@ -82,3 +82,8 @@ Before any request, the prefetcher verifies that four files are published on
 main and identical locally: this amendment, the tool itself, the lock and the
 split. A stopped prefetcher can be restarted at any time. Ranges already cached
 are reused.
+
+On Windows, transport/run_ingest.cmd and transport/run_prefetch.cmd run the same
+two commands with the recorded environment. They restart after a failure, such
+as a dropped connection that outlasts batch.retry, up to 30 times, a minute
+apart. A restart redoes only the unfinished drive, from its cached ranges.
