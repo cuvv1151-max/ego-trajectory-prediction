@@ -352,8 +352,8 @@ def bootstrap(P, I, O, seed=SEED, draws=DRAWS):
 
 def write(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open('w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+    with path.open('w', newline='', encoding='utf-8') as f:   # LF endings on every platform
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         w.writeheader()
         for r in rows:
             w.writerow({k: (round(v, 6) if isinstance(v, float) else v) for k, v in r.items()})
@@ -595,7 +595,8 @@ def main():
                    checks=dict(selections_match_links=True, point_totals_match_run=True,
                                reference_geometry_matches_fusion57=True, points_in_several_boxes=multi),
                    bootstrap=boot)
-    (res / 'v44b_review.json').write_text(json.dumps(summary, indent=2, allow_nan=False), encoding='utf8')
+    (res / 'v44b_review.json').write_text(json.dumps(summary, indent=2, allow_nan=False) + '\n', encoding='utf8',
+                                          newline='\n')
     for r in mine:
         print(r['label'], r['arm'], 'P/R/F1', *[round(r[k], 4) if r[k] is not None else '-' for k in ('precision', 'recall', 'f1')],
               'empty', r['empty'], 'conflicts', r['conflicts'])
