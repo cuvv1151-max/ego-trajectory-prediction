@@ -1,0 +1,13 @@
+label,arm,boxes,visible,covered,linked
+vehicle,A_box,267,138,115,86
+vehicle,B_mask,267,138,115,94
+vehicle,C_mask_depth,267,138,115,94
+vehicle,D_box_depth,267,138,115,94
+vehicle,E_det_box,267,138,115,86
+vehicle,F_det_box_depth,267,138,115,95
+person,A_box,27,12,6,4
+person,B_mask,27,12,6,6
+person,C_mask_depth,27,12,6,5
+person,D_box_depth,27,12,6,6
+person,E_det_box,27,12,5,3
+person,F_det_box_depth,27,12,5,4

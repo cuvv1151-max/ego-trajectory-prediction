@@ -1,0 +1,85 @@
+label,arm,group,instances,correct,excluded,wrong_class,mixed,empty,correct_rate,correct_scored_first,mean_purity
+vehicle,A_box,all,214,126,5,0,57,26,0.588785,127,0.589747
+vehicle,A_box,evidence,152,119,3,0,30,0,0.782895,120,0.678393
+vehicle,A_box,no_evidence,62,7,2,0,27,26,0.112903,7,0.215465
+vehicle,A_box,height 0-50,47,11,0,0,12,24,0.234043,11,0.48446
+vehicle,A_box,height 50-100,65,41,0,0,22,2,0.630769,41,0.57917
+vehicle,A_box,height 100-200,65,46,2,0,17,0,0.707692,46,0.617262
+vehicle,A_box,height 200+,37,28,3,0,6,0,0.756757,29,0.624869
+vehicle,B_mask,all,214,138,5,0,42,29,0.64486,139,0.665819
+vehicle,B_mask,evidence,152,129,3,0,19,1,0.848684,130,0.758261
+vehicle,B_mask,no_evidence,62,9,2,0,23,28,0.145161,9,0.25527
+vehicle,B_mask,height 0-50,47,12,0,0,11,24,0.255319,12,0.507778
+vehicle,B_mask,height 50-100,65,42,0,0,18,5,0.646154,42,0.631031
+vehicle,B_mask,height 100-200,65,50,2,0,13,0,0.769231,50,0.689301
+vehicle,B_mask,height 200+,37,34,3,0,0,0,0.918919,35,0.779224
+vehicle,C_mask_depth,all,214,128,5,0,13,68,0.598131,129,0.859679
+vehicle,C_mask_depth,evidence,152,128,3,0,3,18,0.842105,129,0.934178
+vehicle,C_mask_depth,no_evidence,62,0,2,0,10,50,0.0,0,0.027778
+vehicle,C_mask_depth,height 0-50,47,6,0,0,3,38,0.12766,6,0.625
+vehicle,C_mask_depth,height 50-100,65,31,0,0,5,29,0.476923,31,0.860427
+vehicle,C_mask_depth,height 100-200,65,57,2,0,5,1,0.876923,57,0.868666
+vehicle,C_mask_depth,height 200+,37,34,3,0,0,0,0.918919,35,0.900491
+vehicle,D_box_depth,all,214,129,5,0,15,65,0.602804,130,0.829653
+vehicle,D_box_depth,evidence,152,129,3,0,4,16,0.848684,130,0.906507
+vehicle,D_box_depth,no_evidence,62,0,2,0,11,49,0.0,0,0.025641
+vehicle,D_box_depth,height 0-50,47,6,0,0,3,38,0.12766,6,0.625
+vehicle,D_box_depth,height 50-100,65,32,0,0,6,27,0.492308,32,0.834728
+vehicle,D_box_depth,height 100-200,65,57,2,0,6,0,0.876923,57,0.85452
+vehicle,D_box_depth,height 200+,37,34,3,0,0,0,0.918919,35,0.830535
+vehicle,E_det_box,all,195,127,3,0,45,20,0.651282,128,0.637723
+vehicle,E_det_box,evidence,145,115,2,0,28,0,0.793103,116,0.683913
+vehicle,E_det_box,no_evidence,50,12,1,0,17,20,0.24,12,0.414471
+vehicle,E_det_box,height 0-50,44,18,0,0,7,19,0.409091,18,0.708989
+vehicle,E_det_box,height 50-100,53,35,0,0,17,1,0.660377,35,0.609915
+vehicle,E_det_box,height 100-200,60,44,1,0,15,0,0.733333,44,0.633207
+vehicle,E_det_box,height 200+,38,30,2,0,6,0,0.789474,31,0.636019
+vehicle,F_det_box_depth,all,195,127,3,0,12,53,0.651282,128,0.85846
+vehicle,F_det_box_depth,evidence,145,127,2,0,5,11,0.875862,128,0.907223
+vehicle,F_det_box_depth,no_evidence,50,0,1,0,7,42,0.0,0,0.041667
+vehicle,F_det_box_depth,height 0-50,44,7,0,0,2,35,0.159091,7,0.736111
+vehicle,F_det_box_depth,height 50-100,53,30,0,0,5,18,0.566038,30,0.856782
+vehicle,F_det_box_depth,height 100-200,60,55,1,0,4,0,0.916667,55,0.895966
+vehicle,F_det_box_depth,height 200+,38,35,2,0,1,0,0.921053,36,0.829761
+person,A_box,all,12,5,0,0,7,0,0.416667,5,0.367947
+person,A_box,evidence,8,4,0,0,4,0,0.5,4,0.468587
+person,A_box,no_evidence,4,1,0,0,3,0,0.25,1,0.166667
+person,A_box,height 0-50,1,0,0,0,1,0,0.0,0,0.0
+person,A_box,height 50-100,5,4,0,0,1,0,0.8,4,0.483333
+person,A_box,height 100-200,6,1,0,0,5,0,0.166667,1,0.333116
+person,A_box,height 200+,0,0,0,0,0,0,,0,
+person,B_mask,all,12,7,0,0,5,0,0.583333,7,0.488569
+person,B_mask,evidence,8,6,0,0,2,0,0.75,6,0.607853
+person,B_mask,no_evidence,4,1,0,0,3,0,0.25,1,0.25
+person,B_mask,height 0-50,1,0,0,0,1,0,0.0,0,0.0
+person,B_mask,height 50-100,5,4,0,0,1,0,0.8,4,0.647619
+person,B_mask,height 100-200,6,3,0,0,3,0,0.5,3,0.437455
+person,B_mask,height 200+,0,0,0,0,0,0,,0,
+person,C_mask_depth,all,12,5,0,0,3,4,0.416667,5,0.671875
+person,C_mask_depth,evidence,8,5,0,0,2,1,0.625,5,0.767857
+person,C_mask_depth,no_evidence,4,0,0,0,1,3,0.0,0,0.0
+person,C_mask_depth,height 0-50,1,0,0,0,0,1,0.0,0,
+person,C_mask_depth,height 50-100,5,2,0,0,0,3,0.4,2,1.0
+person,C_mask_depth,height 100-200,6,3,0,0,3,0,0.5,3,0.5625
+person,C_mask_depth,height 200+,0,0,0,0,0,0,,0,
+person,D_box_depth,all,12,6,0,0,3,3,0.5,6,0.669192
+person,D_box_depth,evidence,8,6,0,0,2,0,0.75,6,0.752841
+person,D_box_depth,no_evidence,4,0,0,0,1,3,0.0,0,0.0
+person,D_box_depth,height 0-50,1,0,0,0,0,1,0.0,0,
+person,D_box_depth,height 50-100,5,3,0,0,0,2,0.6,3,0.916667
+person,D_box_depth,height 100-200,6,3,0,0,3,0,0.5,3,0.545455
+person,D_box_depth,height 200+,0,0,0,0,0,0,,0,
+person,E_det_box,all,10,4,0,0,6,0,0.4,4,0.400761
+person,E_det_box,evidence,7,3,0,0,4,0,0.428571,3,0.477278
+person,E_det_box,no_evidence,3,1,0,0,2,0,0.333333,1,0.222222
+person,E_det_box,height 0-50,0,0,0,0,0,0,,0,
+person,E_det_box,height 50-100,3,3,0,0,0,0,1.0,3,0.694444
+person,E_det_box,height 100-200,7,1,0,0,6,0,0.142857,1,0.274897
+person,E_det_box,height 200+,0,0,0,0,0,0,,0,
+person,F_det_box_depth,all,10,4,0,0,4,2,0.4,4,0.50625
+person,F_det_box_depth,evidence,7,4,0,0,2,1,0.571429,4,0.675
+person,F_det_box_depth,no_evidence,3,0,0,0,2,1,0.0,0,0.0
+person,F_det_box_depth,height 0-50,0,0,0,0,0,0,,0,
+person,F_det_box_depth,height 50-100,3,2,0,0,0,1,0.666667,2,0.875
+person,F_det_box_depth,height 100-200,7,2,0,0,4,1,0.285714,2,0.383333
+person,F_det_box_depth,height 200+,0,0,0,0,0,0,,0,
