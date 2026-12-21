@@ -1,5 +1,5 @@
 """Tests for storage/archive_copy.py. Temporary folders only. Run: python -m unittest discover -s storage"""
-import hashlib, io, json, tarfile, tempfile, unittest, zipfile
+import hashlib, io, json, shutil, tarfile, tempfile, unittest, zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
 from storage import archive_copy as A
@@ -13,7 +13,7 @@ def quiet(fn, *args, **kw):
 class Fixture:
     def __init__(self, td):
         root = Path(td)
-        self.src, self.dst = root / 'src', root / 'dst'
+        self.src, self.dst, self.log = root / 'src', root / 'dst', root / 'local' / 'manifest.jsonl'
         self.src.mkdir()
         (self.src / 'data').mkdir()
         (self.src / 'data' / 'inner.zip').write_bytes(b'not copied')
@@ -29,51 +29,74 @@ class Fixture:
                 t.addfile(info, io.BytesIO(data))
         self.sources = (('grp', self.src),)
 
+    def copy(self, **kw):
+        return quiet(A.copy, self.sources, self.dst, self.log, 0, **kw)
+
+    def verify(self):
+        return quiet(A.verify, self.sources, self.dst, self.log)
+
+    def statuses(self):
+        return {i['name']: i['status'] for i in quiet(A.plan, self.sources, self.dst, self.log, 0)[0]}
+
+    def verified(self):
+        return A.state(self.log)[1]
+
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 class ArchiveCopyTests(unittest.TestCase):
-    def test_plan_lists_top_level_archives_only(self):
+    def test_plan_lists_top_level_archives_only_and_writes_nothing(self):
         with tempfile.TemporaryDirectory() as td:
             f = Fixture(td)
-            items = quiet(A.plan, f.sources, f.dst, 0)
-            self.assertEqual([i['name'] for i in items], ['a.tgz', 'b.zip'])
-            self.assertTrue(all(i['status'] == 'new' for i in items))
-            self.assertFalse(f.dst.exists())                       # plan writes nothing
+            self.assertEqual(f.statuses(), {'a.tgz': 'new', 'b.zip': 'new'})
+            self.assertFalse(f.dst.exists() or f.log.exists())
 
     def test_copy_verify_probe_and_resume(self):
         with tempfile.TemporaryDirectory() as td:
             f = Fixture(td)
-            quiet(A.copy, f.sources, f.dst, 0)
+            f.copy()
             for name in ('a.tgz', 'b.zip'):
                 self.assertEqual(sha(f.dst / 'grp' / name), sha(f.src / name))
                 self.assertFalse((f.dst / 'grp' / (name + '.part')).exists())
-            copied, _, _ = A.state(f.dst)
+            self.assertFalse((f.dst / 'manifest.jsonl').exists())          # the log stays local
+            copied = A.state(f.log)[0]
             self.assertEqual({Path(k).name: v['sha256'] for k, v in copied.items()},
                              {n: sha(f.src / n) for n in ('a.tgz', 'b.zip')})
-            self.assertTrue(quiet(A.verify, f.dst))
-            quiet(A.probe, f.dst)
-            rows = A.summary(f.dst)
-            self.assertTrue(all(r['verified'] for r in rows))
+            self.assertTrue(f.verify())
+            self.assertTrue(quiet(A.probe, f.dst, f.log))
+            rows = A.summary(f.log, f.dst)
+            self.assertTrue(all(r['verified'] and r['sha256_source'] == r['sha256_target'] for r in rows))
             self.assertIn('zip, 2 entries', next(r['probe'] for r in rows if r['target'].endswith('b.zip')))
             self.assertIn('s/1.bin', next(r['probe'] for r in rows if r['target'].endswith('a.tgz')))
-            before = (f.dst / 'manifest.jsonl').read_text()
-            out = quiet(A.plan, f.sources, f.dst, 0)
-            self.assertEqual({i['status'] for i in out}, {'verified'})
-            quiet(A.copy, f.sources, f.dst, 0)                    # nothing left to copy
-            after = (f.dst / 'manifest.jsonl').read_text()
-            self.assertEqual(before.count('"copied"'), after.count('"copied"'))
-            self.assertTrue((f.src / 'b.zip').exists() and (f.src / 'a.tgz').exists())   # sources untouched
+            self.assertTrue((f.dst / 'manifest.csv').exists() and (f.log.parent / 'manifest.csv').exists())
+            self.assertEqual(set(f.statuses().values()), {'verified'})
+            before = f.log.read_text().count('"copied"')
+            f.copy()                                                        # nothing left to copy
+            self.assertEqual(f.log.read_text().count('"copied"'), before)
+            self.assertTrue((f.src / 'b.zip').exists() and (f.src / 'a.tgz').exists())
 
-    def test_refuses_to_overwrite_unrecorded_target(self):
+    def test_verify_adopts_an_unrecorded_copy_by_hashing_both_sides(self):
+        with tempfile.TemporaryDirectory() as td:
+            f = Fixture(td)
+            (f.dst / 'grp').mkdir(parents=True)
+            for n in ('a.tgz', 'b.zip'):
+                shutil.copyfile(f.src / n, f.dst / 'grp' / n)
+            self.assertEqual(set(f.statuses().values()), {'unrecorded'})
+            with self.assertRaises(A.Stop):                                 # copy never touches them
+                f.copy()
+            self.assertTrue(f.verify())
+            self.assertEqual(set(f.statuses().values()), {'verified'})
+
+    def test_refuses_to_overwrite_a_different_target(self):
         with tempfile.TemporaryDirectory() as td:
             f = Fixture(td)
             (f.dst / 'grp').mkdir(parents=True)
             (f.dst / 'grp' / 'b.zip').write_bytes(b'someone else')
+            self.assertEqual(f.statuses()['b.zip'], 'conflict')
             with self.assertRaises(A.Stop):
-                quiet(A.copy, f.sources, f.dst, 0)
+                f.copy()
             self.assertEqual((f.dst / 'grp' / 'b.zip').read_bytes(), b'someone else')
 
     def test_leftover_part_is_replaced(self):
@@ -81,7 +104,7 @@ class ArchiveCopyTests(unittest.TestCase):
             f = Fixture(td)
             (f.dst / 'grp').mkdir(parents=True)
             (f.dst / 'grp' / 'b.zip.part').write_bytes(b'x' * 99999)
-            quiet(A.copy, f.sources, f.dst, 0)
+            f.copy()
             self.assertEqual(sha(f.dst / 'grp' / 'b.zip'), sha(f.src / 'b.zip'))
             self.assertFalse((f.dst / 'grp' / 'b.zip.part').exists())
 
@@ -89,53 +112,82 @@ class ArchiveCopyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             f = Fixture(td)
             with self.assertRaises(A.Stop):
-                quiet(A.copy, f.sources, f.dst, 0, free=lambda p: 10)
-            self.assertFalse(list((f.dst / 'grp').glob('*')) if (f.dst / 'grp').exists() else [])
+                f.copy(free=lambda p: 10)
+            self.assertFalse((f.dst / 'grp').exists() and any((f.dst / 'grp').iterdir()))
 
     def test_verify_detects_corruption_and_missing(self):
         with tempfile.TemporaryDirectory() as td:
             f = Fixture(td)
-            quiet(A.copy, f.sources, f.dst, 0)
+            f.copy()
             target = f.dst / 'grp' / 'b.zip'
             data = bytearray(target.read_bytes())
             data[10] ^= 1
             target.write_bytes(bytes(data))
-            self.assertFalse(quiet(A.verify, f.dst))
-            _, verified, _ = A.state(f.dst)
-            self.assertFalse(verified[str(target)]['ok'])
+            self.assertFalse(f.verify())
+            self.assertEqual(f.verified()[str(target)]['detail'], 'content differs')
             (f.dst / 'grp' / 'a.tgz').rename(f.dst / 'grp' / 'a.moved')
-            self.assertFalse(quiet(A.verify, f.dst))
-            _, verified, _ = A.state(f.dst)
-            self.assertEqual(verified[str(f.dst / 'grp' / 'a.tgz')]['detail'], 'missing')
+            self.assertFalse(f.verify())
+            self.assertEqual(f.verified()[str(f.dst / 'grp' / 'a.tgz')]['detail'], 'missing')
 
-    def test_changed_source_is_a_conflict_not_a_silent_skip(self):
+    def test_changed_source_is_a_conflict(self):
         with tempfile.TemporaryDirectory() as td:
             f = Fixture(td)
-            quiet(A.copy, f.sources, f.dst, 0)
+            f.copy()
             with zipfile.ZipFile(f.src / 'b.zip', 'a') as z:
                 z.writestr('x/three.db', b'3')
-            items = {i['name']: i for i in A.candidates(f.sources)}
-            copied, verified, _ = A.state(f.dst)
-            self.assertEqual(A.status(f.dst, items['b.zip'], copied, verified), 'conflict')
+            self.assertEqual(f.statuses()['b.zip'], 'conflict')
             with self.assertRaises(A.Stop):
-                quiet(A.copy, f.sources, f.dst, 0)
+                f.copy()
+
+    def test_read_log_survives_zeroed_and_joined_records(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / 'm.jsonl'
+            recs = [json.dumps(dict(event='copied', target=f't{i}', sha256=str(i) * 64)) for i in range(5)]
+            raw = bytearray(('\n'.join(recs) + '\n').encode())
+            cut = len(recs[0]) + 1 + len(recs[1])
+            raw[:cut] = b'\x00' * cut                                   # first two records zeroed
+            start = raw.index(recs[3].encode())
+            tail = start + 20
+            end = start + len(recs[3]) + 1
+            raw[tail:end] = b'\x00' * (end - tail)                      # record 3 loses its tail and newline
+            p.write_bytes(bytes(raw))
+            found, lost = A.read_log(p)
+            self.assertEqual([e['target'] for e in found], ['t2', 't4'])
+            self.assertGreater(lost, 0)
+
+    def test_cross_checks_hashes_surviving_in_an_older_target_log(self):
+        with tempfile.TemporaryDirectory() as td:
+            f = Fixture(td)
+            (f.dst / 'grp').mkdir(parents=True)
+            for n in ('a.tgz', 'b.zip'):
+                shutil.copyfile(f.src / n, f.dst / 'grp' / n)
+            old = f.dst / 'manifest.jsonl'
+            old.write_bytes(b'\x00' * 40 + (json.dumps(dict(event='copied', target=str(f.dst / 'grp' / 'b.zip'),
+                                                            sha256='0' * 64)) + '\n').encode())
+            self.assertFalse(f.verify())
+            self.assertEqual(f.verified()[str(f.dst / 'grp' / 'b.zip')]['detail'], 'differs from an earlier record')
+            self.assertTrue(f.verified()[str(f.dst / 'grp' / 'a.tgz')]['ok'])
+            old.write_text(json.dumps(dict(event='copied', target=str(f.dst / 'grp' / 'b.zip'),
+                                           sha256=sha(f.src / 'b.zip'))) + '\n')
+            self.assertTrue(f.verify())
+            self.assertEqual(old.read_bytes().count(b'\n'), 1)          # the older log is only read
 
     def test_probe_reports_unreadable_archive_without_crashing(self):
         with tempfile.TemporaryDirectory() as td:
             f = Fixture(td)
             (f.src / 'c.tgz').write_bytes(b'not a tar file at all' * 50)
-            quiet(A.copy, f.sources, f.dst, 0)
-            quiet(A.verify, f.dst)
-            self.assertFalse(quiet(A.probe, f.dst))
-            _, _, probed = A.state(f.dst)
+            f.copy()
+            f.verify()
+            self.assertFalse(quiet(A.probe, f.dst, f.log))
+            probed = A.state(f.log)[2]
             self.assertTrue(probed[str(f.dst / 'grp' / 'c.tgz')]['detail'].startswith('ERROR'))
             self.assertTrue(probed[str(f.dst / 'grp' / 'b.zip')]['detail'].startswith('zip'))
 
-    def test_manifest_lines_are_json(self):
+    def test_log_lines_are_json(self):
         with tempfile.TemporaryDirectory() as td:
             f = Fixture(td)
-            quiet(A.copy, f.sources, f.dst, 0)
-            lines = (f.dst / 'manifest.jsonl').read_text(encoding='utf8').splitlines()
+            f.copy()
+            lines = f.log.read_text(encoding='utf8').splitlines()
             self.assertEqual([json.loads(x)['event'] for x in lines], ['copied', 'copied'])
 
 
