@@ -130,7 +130,8 @@ def selections(root, strict=True):
 
 def verify_run(root, run, objects, script):
     """The review must describe the exact association run it extends."""
-    rows = list(csv.DictReader((run / 'objects.csv').open(encoding='utf-8-sig')))
+    with (run / 'objects.csv').open(encoding='utf-8-sig') as f:
+        rows = list(csv.DictReader(f))
     with np.load(run / 'links.npz') as f:
         ids, off = f['ids'], f['offsets']
     seg = [o for o in objects if o['source'] == 'segment']
@@ -565,7 +566,8 @@ def main():
           sum(o['source'] == 'detect' for o in objects), 'detector instances', flush=True)
     from v5.fusion57 import reference
     points_rows, inst_rows, obj_rows, multi, truth_of = score(root, objects, views, tokens, reference)
-    old = list(csv.DictReader((run / 'totals.csv').open(encoding='utf-8-sig')))
+    with (run / 'totals.csv').open(encoding='utf-8-sig') as f:
+        old = list(csv.DictReader(f))
     mine = totals(points_rows)
     for r in old:
         m = next(x for x in mine if x['label'] == r['label'] and x['arm'] == r['arm'])
