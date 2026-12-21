@@ -1,0 +1,104 @@
+{
+  "run": "run_rjnfc2da",
+  "review_script": "582df1be02417a0596858a9b6e99a08c5e40ee8743a5304d0e73a1ca2413dbd0",
+  "association_script": "851394c92639ff44717d2dbae0653a83e1f58df270b23691fc7bc55ee0f91dc3",
+  "detector_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "segmenter_sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+  "reference_sha256": "18fb61404ffa8f6a48c16dbf6c669f1bd043f1e544ff36a7a181bb88ec876267",
+  "checks": {
+    "selections_match_links": true,
+    "point_totals_match_run": true,
+    "reference_geometry_matches_fusion57": true,
+    "points_in_several_boxes": 439
+  },
+  "bootstrap": [
+    {
+      "metric": "vehicle point F1",
+      "contrast": "C_mask_depth minus D_box_depth",
+      "estimate": 0.0024252922910280583,
+      "lo": -0.006883617156320498,
+      "hi": 0.010910628510551214,
+      "scan_wins": 7,
+      "scans": 12,
+      "draws": 10000,
+      "seed": 44
+    },
+    {
+      "metric": "vehicle point F1",
+      "contrast": "C_mask_depth minus B_mask",
+      "estimate": 0.055067491685926506,
+      "lo": 0.03335657546451439,
+      "hi": 0.06777237960114693,
+      "scan_wins": 11,
+      "scans": 12,
+      "draws": 10000,
+      "seed": 44
+    },
+    {
+      "metric": "vehicle point F1",
+      "contrast": "D_box_depth minus A_box",
+      "estimate": 0.12284635440344549,
+      "lo": 0.08714809428737792,
+      "hi": 0.1461425793239689,
+      "scan_wins": 11,
+      "scans": 12,
+      "draws": 10000,
+      "seed": 44
+    },
+    {
+      "metric": "vehicle point F1",
+      "contrast": "B_mask minus A_box",
+      "estimate": 0.07020415500854704,
+      "lo": 0.04755418834655222,
+      "hi": 0.08649582070777002,
+      "scan_wins": 11,
+      "scans": 12,
+      "draws": 10000,
+      "seed": 44
+    },
+    {
+      "metric": "vehicle point F1",
+      "contrast": "E_det_box minus A_box",
+      "estimate": 0.003679961800898468,
+      "lo": -0.004225544922601371,
+      "hi": 0.01812232138918348,
+      "scan_wins": 5,
+      "scans": 12,
+      "draws": 10000,
+      "seed": 44
+    },
+    {
+      "metric": "vehicle point F1",
+      "contrast": "F_det_box_depth minus D_box_depth",
+      "estimate": 0.00011801831615565472,
+      "lo": -0.006297458308384782,
+      "hi": 0.007919004219207456,
+      "scan_wins": 4,
+      "scans": 12,
+      "draws": 10000,
+      "seed": 44
+    },
+    {
+      "metric": "vehicle evidence-backed instance correct rate",
+      "contrast": "C_mask_depth minus D_box_depth",
+      "estimate": -0.006578947368421129,
+      "lo": -0.039215686274509776,
+      "hi": 0.017647058823529353,
+      "scan_wins": null,
+      "scans": 12,
+      "draws": 10000,
+      "seed": 44
+    },
+    {
+      "metric": "vehicle object association rate",
+      "contrast": "C_mask_depth minus D_box_depth",
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "scan_wins": null,
+      "scans": 12,
+      "draws": 10000,
+      "seed": 44
+    }
+  ]
+}

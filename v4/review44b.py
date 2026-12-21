@@ -467,7 +467,7 @@ def gallery(out, objects, views, inst_rows, truth_of):
     }
     picks['G3'] = ('C_mask_depth', sorted(picks['G3'][1], key=lambda r: (-r['n'], r['view'], r['instance']))[:4])
     captions = dict(G1='G1 vehicle, C empty although its box holds >=3 points of one vehicle box',
-                    G2='G2 vehicle, B mask: most points outside any vehicle box',
+                    G2='G2 vehicle, B mask: largest number of points outside vehicle boxes',
                     G3='G3 C non-empty but not correct',
                     G4='G4 person, D not correct')
     listing = []
