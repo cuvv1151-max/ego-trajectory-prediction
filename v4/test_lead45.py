@@ -54,12 +54,13 @@ class Features(unittest.TestCase):
     def test_lead_faster_than_ego(self):
         self.check_same(lead_speed=9.0, ego_speed=5.0)          # 4 m/s apart: co-moving hypothesis
 
-    def test_beyond_the_gate_loses_the_speed(self):
+    def test_beyond_the_gate_is_not_confirmed(self):
         samples, poses, objects, percept = drive(lead_speed=13.0, ego_speed=5.0, start=10.0)   # 8 m/s apart
         tokens = [t for _, t in sorted(samples['sc'])]
         ego = {t: (np.array(poses[t][0]), poses[t][1], poses[t][2] / 1e6) for t in tokens}
         cols, key = L.lead_features(tokens[0:5], ego, percept, ego[tokens[4]][2] - ego[tokens[3]][2])
-        self.assertEqual((cols[12], cols[15], cols[19]), (1.0, 0.0, 0.0))
+        self.assertIsNone(key)
+        self.assertTrue(all(v == 0 for v in cols.values()))
 
     def test_no_candidate_gives_zeros(self):
         cols, key = L.lead_features(['a', 'b', 'c', 'd', 'e'], {t: (np.zeros(2), 0.0, i * .5) for i, t in
@@ -67,10 +68,19 @@ class Features(unittest.TestCase):
         self.assertIsNone(key)
         self.assertTrue(all(v == 0 for v in cols.values()))
 
-    def test_lead_without_history_has_no_speed(self):
+    def test_unconfirmed_lead_is_dropped(self):
         ego = {t: (np.array([i * 4.0, 0]), 0.0, i * .5) for i, t in enumerate('abcde')}
         cols, key = L.lead_features(list('abcde'), ego, {'e': [[30.0, 0.5]]}, .5)
-        self.assertEqual((cols[12], cols[13], cols[15], cols[19]), (1.0, 14.0, 0.0, 0.0))
+        self.assertIsNone(key)
+        self.assertTrue(all(v == 0 for v in cols.values()))
+
+    def test_nearest_confirmed_car_is_the_lead(self):
+        ego = {t: (np.array([i * 4.0, 0]), 0.0, i * .5) for i, t in enumerate('abcde')}
+        objs = {'e': [[24.0, 0.3], [40.0, -0.5]], 'd': [[36.2, -0.5]]}       # the nearer car appears only now
+        cols, key = L.lead_features(list('abcde'), ego, objs, .5)
+        self.assertEqual(key, (40.0, -0.5))
+        self.assertEqual((cols[12], cols[13], cols[15], cols[19]), (1.0, 24.0, 1.0, 0.0))
+        self.assertAlmostEqual(cols[16], ((40.0 - 36.2) - 4.0) / .5)
 
 
 class Association(unittest.TestCase):
@@ -111,7 +121,8 @@ class Objects(unittest.TestCase):
             surface = np.median(pts[:, :2], axis=0)
             self.assertTrue(np.allclose(o['surface'], surface))
             ray = surface - [1.0, 0.0]
-            self.assertTrue(np.allclose(o['xy'], surface + L.PRIOR * ray / np.linalg.norm(ray)))
+            self.assertTrue(np.allclose(o['xy'], surface + L.PRIOR['car'] * ray / np.linalg.norm(ray)))
+            self.assertEqual(o['category'], 'car')
 
 
 class Splits(unittest.TestCase):

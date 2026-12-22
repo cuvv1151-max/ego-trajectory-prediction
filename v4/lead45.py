@@ -1,7 +1,7 @@
 """V4.5 paired offline test: the nuScenes forecaster's lead-vehicle inputs taken from annotations (arm A),
 from perception (arm B) or left out (arm C). Design and decision rules: v4/v45.md.
 
-    python -m v4.lead45 objects --split dev    # perceived cars per keyframe: arm H on YOLO car masks, front cameras
+    python -m v4.lead45 objects --split dev    # perceived vehicles per keyframe: arm H on YOLO car/truck/bus masks
     python -m v4.lead45 evaluate --split dev   # features, forecaster, metrics; dev reports, test decides
 
 The forecaster is the frozen 21-feature residual MLP (src.models.residual_mlp, seeds 17/37/73, unchanged settings),
@@ -17,9 +17,10 @@ from v4.associate44b import WEIGHT, check, masks_for, sha
 from v4.frames45 import Calibration, root_of, scenes
 
 LEAD_COLS = (12, 13, 14, 15, 16, 19, 20)
-CLASSES = ('car',)                 # the forecaster's candidates are vehicle.car annotations
+CLASSES = ('car', 'truck', 'bus')  # vehicle.car includes vans and SUVs that YOLO calls truck or bus (v4/v45.md 6)
 FORWARD, LATERAL = 40.0, 2.0       # configs/default.yaml forward_m, lateral_m
-PRIOR = d44.PRIOR['car']           # half-depth prior of V4.4c, metres, along the horizontal LiDAR ray
+PRIOR = {c: d44.PRIOR[c] for c in CLASSES}   # V4.4c half-depth priors, metres, along the horizontal LiDAR ray
+OBJECTS = 'objects_vehicles.json'  # objects.json of the first development run kept car only
 MERGE = 1.0                        # same car seen by two front cameras: centres closer than this
 GATE = 3.5                         # association to the previous keyframe, metres (static or co-moving hypothesis)
 MATCH = 2.5                        # perceived lead counts as the annotated lead within this distance (description)
@@ -62,8 +63,9 @@ def car_objects(root, base=Path('artifacts/v41')):
             p = points[ids[s]] @ world[:3, :3].T + world[:3, 3]
             surface = np.median(p[:, :2], axis=0)
             ray = surface - world[:2, 3]
-            centre = surface + PRIOR * ray / max(np.linalg.norm(ray), 1e-6)
-            out[token].append(dict(camera=cam, instance=j, n=int(s.sum()), score=round(b['score'], 4),
+            centre = surface + PRIOR[b['category']] * ray / max(np.linalg.norm(ray), 1e-6)
+            out[token].append(dict(category=b['category'], camera=cam, instance=j, n=int(s.sum()),
+                                   score=round(b['score'], 4),
                                    xy=[float(centre[0]), float(centre[1])],
                                    surface=[float(surface[0]), float(surface[1])]))
     return {k: merge(v) for k, v in out.items()}
@@ -109,7 +111,9 @@ def associate(q, ego_k, ego_prev, candidates, gate=GATE):
 
 def lead_features(history, ego, objects, dt3):
     """The seven lead columns for one window. history: five sample tokens, oldest first, current last.
-    objects: token -> list of world xy. Returns (cols dict, lead world xy or None)."""
+    objects: token -> list of world xy. Only confirmed cars are candidates: a car counts if it associates with a
+    car of the previous keyframe (v4/v45.md 6.2), so a lead always comes with a relative speed, as in training.
+    Returns (cols dict, lead world xy or None)."""
     t = history[-1]
     xy, a, time = ego[t]
     rot = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
@@ -119,20 +123,22 @@ def lead_features(history, ego, objects, dt3):
         if 0 < x < FORWARD and abs(y) < LATERAL:
             cands.append((x, y, tuple(o)))
     cols = dict.fromkeys(LEAD_COLS, 0.0)
-    if not cands:
+    chain = None
+    for px, py, key in sorted(cands):
+        prev = associate(np.asarray(key, float), xy, ego[history[-2]][0], objects.get(history[-2], []))
+        if prev is not None:
+            chain = [np.asarray(key, float), prev]
+            break
+    if chain is None:
         return cols, None
-    px, py, key = min(cands)
     cols[12], cols[13], cols[14] = 1.0, px, py
-    chain = [np.asarray(key, float)]
-    for k in range(len(history) - 1, 0, -1):
-        cur, prev = history[k], history[k - 1]
-        m = associate(chain[-1], ego[cur][0], ego[prev][0], objects.get(prev, []))
+    for k in range(len(history) - 2, 0, -1):
+        m = associate(chain[-1], ego[history[k]][0], ego[history[k - 1]][0], objects.get(history[k - 1], []))
         if m is None:
             break
         chain.append(m)
-    if len(chain) >= 2:
-        rel = ((chain[0] - chain[1]) - (xy - ego[history[-2]][0])) @ rot / dt3
-        cols[15], cols[16] = 1.0, float(rel[0])
+    rel = ((chain[0] - chain[1]) - (xy - ego[history[-2]][0])) @ rot / dt3
+    cols[15], cols[16] = 1.0, float(rel[0])
     if len(chain) >= 3:
         times = np.array([ego[history[-1 - j]][2] - time for j in range(len(chain))])
         vx, vy = np.polyfit(times, np.array(chain), 1)[0]
@@ -197,7 +203,7 @@ def evaluate(split, base=Path('artifacts/v41'), results=Path('results')):
     models = train(z['X'], z['B'], z['Y'], train_mask)
     want = {s['scene'] for s in samples}
     sel = np.flatnonzero(np.isin(z['names'], sorted(want)))
-    objects = json.loads((root / 'objects.json').read_bytes())
+    objects = json.loads((root / OBJECTS).read_bytes())
     objs = {t: [o['xy'] for o in v] for t, v in objects.items()}
     cal = Calibration(base)
     ego = ego_track(cal, samples)
@@ -272,7 +278,7 @@ def evaluate(split, base=Path('artifacts/v41'), results=Path('results')):
         decision = {'perception lead (B) minus no lead (C)': 'B useful: plans closer to the annotated-lead plans, '
                     'error not worse' if closer and harmless else 'no evidence',
                     'components': dict(deviation_upper_below_0=bool(closer), ade_upper_below_0_02m=bool(harmless))}
-    review = dict(split=split, scenes=len(groups), windows=len(sel), objects_sha256=sha(root / 'objects.json'),
+    review = dict(split=split, scenes=len(groups), windows=len(sel), objects_sha256=sha(root / OBJECTS),
                   windows_sha256=sha(WINDOWS), script=sha(Path(__file__)), reproduced_frozen_val_ade=reproduced,
                   constants=dict(CLASSES=CLASSES, FORWARD=FORWARD, LATERAL=LATERAL, PRIOR=PRIOR, MERGE=MERGE,
                                  GATE=GATE, MATCH=MATCH, NONINF=NONINF, SEED=SEED, DRAWS=DRAWS),
@@ -326,7 +332,7 @@ def main():
     a = p.parse_args()
     root = root_of(a.split)
     if a.step == 'objects':
-        out = root / 'objects.json'
+        out = root / OBJECTS
         check(not out.exists(), f'{out} exists; not overwritten')
         objs = car_objects(root)
         out.write_text(json.dumps(objs), encoding='utf8', newline='\n')
