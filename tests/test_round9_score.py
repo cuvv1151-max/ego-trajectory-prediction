@@ -124,15 +124,16 @@ class Drives(unittest.TestCase):
                 score.load_drive(tmp/"drives"/"a", records[0])
 
 
-def rows_for(comparison, change=None, drives=100, missing=None):
-    """Pooled rows in the layout of round65_calibrate.table that pass every rule, with one value changed."""
+def rows_for(comparison, change=None, drives=100, missing=None, thin=None):
+    """Pooled rows in the layout of round65_calibrate.table that pass every rule, with one value changed.
+    The cohort thin has a single drive."""
     values = {}
     for cohort, metric, stat, sign, limit in (score.PRIMARY[comparison], *score.GUARDS[comparison]):
         values.setdefault((cohort, metric), dict(difference=-.01 if sign != ">=" else 0., low=-.02, high=-.001))
     if change:
         cohort, metric, stat, value = change
         values[cohort, metric][stat] = value
-    return [["all seeds", c, m, 1000, drives, .1, .1, v["difference"], v["low"], v["high"], 1, 1, 1]
+    return [["all seeds", c, m, 1000, 1 if c == thin else drives, .1, .1, v["difference"], v["low"], v["high"], 1, 1, 1]
             for (c, m), v in values.items() if (c, m) != missing]
 
 
@@ -144,6 +145,10 @@ class Rules(unittest.TestCase):
         criteria, verdicts = self.verdicts()
         self.assertEqual(verdicts, dict(C1="confirmed", C2="confirmed", C3="descriptive"))
         self.assertTrue(all(c[-1] for c in criteria if c[1] != "verdict"))
+        self.assertEqual([c[1:6] for c in criteria if c[0] == "C1"][:5],
+                         [["primary", "all", "overlap", "high", "< 0"], ["G1", "hold", "reaches_2m", "high", "<= 0.015"],
+                          ["G2", "all", "off_map", "difference", "<= 0.005"], ["G3", "all", "mean_error", "difference", "<= 0.05"],
+                          ["G4", "near", "reaches_2m", "difference", ">= -0.02"]])
         self.assertEqual([c[1:6] for c in criteria if c[0] == "C2"][:5],
                          [["primary", "all", "mean_error", "high", "< 0"], ["G1", "all", "overlap", "difference", "<= 0.005"],
                           ["G2", "all", "off_map", "difference", "<= 0.005"], ["G3", "hold", "reaches_2m", "high", "<= 0.015"],
@@ -166,11 +171,14 @@ class Rules(unittest.TestCase):
         flat = rows_for("C1", ("all", "overlap", "high", 0.))
         criteria, verdicts = self.verdicts(c1=flat)
         self.assertEqual((verdicts["C1"], verdicts["C2"]), ("not confirmed", "descriptive"))
+        self.assertEqual([c[1] for c in criteria if c[0] == "C1" and c[-1] is False], ["primary"])
         self.assertTrue([c for c in criteria if c[0] == "C2" and c[1] == "primary"], "C2 estimates are always published")
         self.assertEqual(self.verdicts(c2=rows_for("C2", ("all", "mean_error", "high", .01)))[1]["C2"], "not confirmed")
 
     def test_thin_or_missing_cohorts_are_inconclusive(self):
         self.assertEqual(self.verdicts(c1=rows_for("C1", drives=1))[1]["C1"], "inconclusive")
+        self.assertEqual(self.verdicts(c1=rows_for("C1", thin="near"))[1]["C1"], "inconclusive")
+        self.assertEqual(self.verdicts(c2=rows_for("C2", thin="hold"))[1]["C2"], "inconclusive")
         self.assertEqual(self.verdicts(c1=rows_for("C1", missing=("near", "reaches_2m")))[1]["C1"], "inconclusive")
         self.assertEqual(self.verdicts(c2=rows_for("C2", ("all", "contact_ahead", "difference", float("nan"))))[1]["C2"],
                          "inconclusive")
@@ -237,9 +245,11 @@ class EndToEnd(unittest.TestCase):
         records = score.as_drives(d, signals(self.tmp, d), [()]*6, self.tmp/"cache")
         (self.tmp/score.MANIFEST).write_text(json.dumps(dict(lock="k", clips=6, drives=records)))
         city = SimpleNamespace(rings=[SQUARE])
+        # Per drive: the first clip touches a vehicle ahead, the second one elsewhere, the rest none.
+        side = lambda trace, d: np.where(np.arange(len(trace)) == 0, 1, np.where(np.arange(len(trace)) == 1, 2, 0))
         for target, name, value in ((score, "ROOT", self.tmp), (score, "OUT", self.tmp/"out"), (score, "System", ToySystem),
                                     (score, "City", lambda *a: city), (score.ingest, "OUT", self.tmp/"cache"),
-                                    (score, "stamp", lambda: "id"),
+                                    (score, "stamp", lambda: "id"), (score, "contact_side", side),
                                     (score, "read", lambda p: json.loads((self.tmp/p).read_bytes()))):
             p = patch.object(target, name, value)
             p.start()
@@ -276,6 +286,7 @@ class EndToEnd(unittest.TestCase):
         overall = {(r[0], r[2]): r for r in rows if r[1] == "all"}
         self.assertEqual(overall["P", "mean_error"][6], overall["P", "mean_error"][7], "P's one replay stands for each seed")
         self.assertNotEqual(overall["G", "mean_error"][6], overall["G", "mean_error"][7])
+        self.assertEqual([float(overall["R1", k][5]) for k in ("contact_ahead", "contact_other")], [.5, .333333])
         score_rows = [r.split(",") for r in (self.tmp/"results/round9_scores.csv").read_text().splitlines()[1:]]
         c2 = next(r for r in score_rows if r[0] == "C2" and r[3:6] == ["all_seeds", "all", "mean_error"])
         self.assertAlmostEqual(float(c2[10]), float(overall["G", "mean_error"][5]) - float(overall["R1", "mean_error"][5]), 5)
