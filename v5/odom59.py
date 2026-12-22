@@ -27,6 +27,7 @@ CANDIDATES = (0.34, 0.36, 0.38, 0.40, 0.42, 0.44, 0.46)
 S_STAR = None      # inlier-fraction threshold chosen on part 08 (v5/v59.md 8); set before the test run
 MOVING_TAU = 1.5   # V5.8 tau for arm O (v5/eval58.py TAU['O'])
 MATCH = 1.0        # vehicle instance to a tracked detection, m (v4/lead45.py MERGE)
+RETRY_DEG = (-12, -8, -4, 4, 8, 12)   # amendment A1 (v5/v59.md 8): heading offsets tried after a flagged pair
 R_MIN, R_MAX, VOXEL_SOURCE, VOXEL_TARGET, ITERATIONS = 2.5, 50.0, 0.5, 0.35, 18   # v5/ego58.py
 
 
@@ -35,13 +36,22 @@ def check(ok, msg):
         raise ValueError(msg)
 
 
-def chain(scans, calibs, times, remove=None, threshold=None):
+def rotz(deg):
+    T = np.eye(4)
+    a = math.radians(deg)
+    T[:2, :2] = [[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]
+    return T
+
+
+def chain(scans, calibs, times, remove=None, threshold=None, retry=RETRY_DEG):
     """Relative poses (keyframe k+1 into keyframe k) of one scene. remove: per keyframe, scan point indices to drop
-    before filtering (or None); threshold: inlier fraction below which the ICP result is replaced by the guess."""
+    before filtering (or None); threshold: inlier fraction below which the ICP result is not trusted. A flagged pair
+    is registered again from the guess turned by each heading offset in retry; the try with the highest inlier
+    fraction is kept if it reaches the threshold, otherwise the guess itself is used (amendment A1)."""
     from v4.audit import transform
     from v5.odometry import apply, voxel, target, align, predict
     from v5.odom56 import grid, seed
-    poses, rel, support, failed, flagged, secs, kept, icp = [np.eye(4)], [], [], [], [], [], [], []
+    poses, rel, support, failed, flagged, secs, kept, icp, recovered = [np.eye(4)], [], [], [], [], [], [], [], []
     prev = prev_grid = None
     for i, raw in enumerate(scans):
         t0 = time.perf_counter()
@@ -64,18 +74,32 @@ def chain(scans, calibs, times, remove=None, threshold=None):
                 step, frac, bad = guess, 0.0, True
             flag = (not bad) and threshold is not None and frac < threshold
             icp.append(np.round(step, 9).tolist() if flag else None)   # the rejected ICP result, for scoring
+            back = False
             if flag:
-                step = guess
+                best, best_frac = None, -1.0
+                for deg in retry:
+                    try:
+                        init = seed(prev_grid, p, guess @ rotz(deg))
+                        s2, _, f2, _ = align(voxel(p, VOXEL_SOURCE), target(prev), init, iterations=ITERATIONS)
+                    except ValueError:
+                        continue
+                    if f2 > best_frac:
+                        best, best_frac = s2, f2
+                back = best is not None and best_frac >= threshold
+                step = best if back else guess
+                frac = best_frac if back else frac
             poses.append(poses[-1] @ step)
             rel.append(np.round(step, 9).tolist())
             support.append(round(float(frac), 4))
             failed.append(bad)
             flagged.append(bool(flag))
+            recovered.append(bool(back))
             secs.append(round(time.perf_counter() - t0, 4))
             kept.append(round(float((ok_range & keep).sum() / max(ok_range.sum(), 1)), 5))
         prev = voxel(p, VOXEL_TARGET)
         prev_grid = grid(p)
-    return dict(relative=rel, support=support, failed=failed, flagged=flagged, seconds=secs, kept=kept, rejected=icp)
+    return dict(relative=rel, support=support, failed=failed, flagged=flagged, recovered=recovered, seconds=secs,
+                kept=kept, rejected=icp)
 
 
 def moving_instances(tokens, ego, objects, odo, instances, params=None, tau=MOVING_TAU):
@@ -189,7 +213,7 @@ def run(split, workers=3, budget=None, sweep=False, out=None, threshold=None, po
             d = dict(tokens=tokens, threshold=threshold, arms=res)
             (parts / f'{scene}.json').write_text(json.dumps(d), encoding='utf8', newline='\n')
             done[scene] = d
-            print(scene, len(tokens), 'keyframes', ' '.join(f"{a}:{sum(r['flagged'])}/{sum(r['failed'])}"
+            print(scene, len(tokens), 'keyframes', ' '.join(f"{a}:{sum(r['flagged'])}/{sum(r['recovered'])}/{sum(r['failed'])}"
                                                             for a, r in res.items()), flush=True)
     if len(done) < len(all_jobs):
         print(f'{len(done)} of {len(all_jobs)} scenes done; run again to continue', flush=True)
@@ -197,13 +221,15 @@ def run(split, workers=3, budget=None, sweep=False, out=None, threshold=None, po
     arms = list(next(iter(done.values()))['arms'])
     for arm in arms:
         scenes = {s: dict(tokens=d['tokens'], **d['arms'][arm]) for s, d in sorted(done.items())}
-        summary = dict(split=split, arm=arm, threshold=threshold, scenes=len(scenes),
+        th = float(arm[1:]) if sweep and arm.startswith('F') else threshold
+        summary = dict(split=split, arm=arm, threshold=th, scenes=len(scenes),
                        pairs=sum(len(v['failed']) for v in scenes.values()),
                        failed=sum(sum(v['failed']) for v in scenes.values()),
                        flagged=sum(sum(v['flagged']) for v in scenes.values()),
+                       recovered=sum(sum(v['recovered']) for v in scenes.values()),
                        seconds=round(sum(sum(v['seconds']) for v in scenes.values()), 1),
                        settings=dict(R_MIN=R_MIN, R_MAX=R_MAX, VOXEL_SOURCE=VOXEL_SOURCE, VOXEL_TARGET=VOXEL_TARGET,
-                                     ITERATIONS=ITERATIONS, MOVING_TAU=MOVING_TAU, MATCH=MATCH))
+                                     ITERATIONS=ITERATIONS, MOVING_TAU=MOVING_TAU, MATCH=MATCH, RETRY_DEG=RETRY_DEG))
         (out / f'{tag}_{arm}.json').write_text(json.dumps(dict(summary=summary, scenes=scenes)), encoding='utf8',
                                               newline='\n')
         print(json.dumps(summary), flush=True)
