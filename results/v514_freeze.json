@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "scans514": "07b4d8600827407db00718771e957b5e2ffcc5332b3dc313c3fe547e1f9cb7f4",
+    "odom514": "d46cbe871f9337b0cc2230b7ba290337893c90e4fd82965cc4391b704fd6b94e",
+    "eval514": "6e3a7554c03cc4b629d69923965edad2adc86e4f812b9e9d4a02645ddab3b404"
+  },
+  "margin": 0.05,
+  "note": "v5/v514.md 8: frozen on parts 05, 03 and 06 before any part-02, 04 or 07 scan was read"
+}

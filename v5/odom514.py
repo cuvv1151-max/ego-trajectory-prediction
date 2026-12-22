@@ -15,7 +15,7 @@ from v5.odom513 import P_STAR, check, direct, load_scene, procedure_f, scaled, t
 from v5.odom59 import VOXEL_SOURCE, VOXEL_TARGET, rotz
 
 MARGINS = (0.0, 0.02, 0.05)
-MARGIN = None
+MARGIN = 0.05                                 # chosen on the development parts (v5/v514.md 8)
 Z_MIN, NEAR, VOXEL_HIGH = 0.5, 0.4, 0.2      # elevated points: height, neighbour distance, reference voxel (m)
 PEAKS, SEPARATION = 3, 3                      # BEV peaks kept; cells of 0.4 m between them
 START_DEG, START_SPEED = 8, 10.0              # first pair only

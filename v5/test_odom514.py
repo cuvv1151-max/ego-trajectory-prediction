@@ -47,6 +47,11 @@ class Arms(unittest.TestCase):
                 self.assertGreaterEqual(np.abs(s[i][:2, 3] - s[j][:2, 3]).max(), 1.19)
 
 
+class Frozen(unittest.TestCase):
+    def test_scripts_match_the_freeze(self):
+        ev.verify_freeze()
+
+
 class Decisions(unittest.TestCase):
     def test_guard_and_bound(self):
         c = lambda a, hi, g: dict(stratum='all', a=a, b='F', failure_diff=-.01, failure_lo=-.02, failure_hi=hi, rpe_hi=g)

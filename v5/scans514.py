@@ -12,11 +12,14 @@ PARTS = (2, 4, 7)
 OUT = Path('artifacts/v514/test')
 SEEN_INDEX = Path('artifacts/v513/test/index.json')        # parts 06 and 03
 MIN_SCENES = 150
+PART01_LOGS = {                                             # the five part-01 scenes developed on in V5.1-5.3
+    'n015-2018-07-18-11-07-57+0800', 'n015-2018-08-02-17-16-37+0800', 'n015-2018-07-18-11-18-34+0800',
+    'n015-2018-07-18-11-41-49+0800', 'n015-2018-07-18-11-50-34+0800'}
 
 
 def seen_logs():
-    """Logs of parts 08, 09, 05 (manifests) and of every part 06 / 03 scene, used or skipped in V5.13."""
-    names = set()
+    """Logs of parts 08, 09, 05 (manifests), of every part 06 / 03 scene, and of the V5.1-5.3 scenes."""
+    names = set(PART01_LOGS)
     for part in (3, 6):
         f = SEEN_INDEX.with_name(f'members{part:02}.txt')
         sc.check(f.exists(), f'{f} missing: run v5.scans513 --split test first')

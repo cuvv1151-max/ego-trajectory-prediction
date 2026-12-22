@@ -97,3 +97,11 @@ python -m v5.scans513 --split test        # checks results/v513_freeze.json firs
 python -m v5.odom513 --split test
 python -m v5.eval513 --split test         # the three pre-registered decisions
 ~~~
+
+## V5.14: choosing registrations by elevated-point overlap
+
+Design, development record and frozen parameters: [v514.md](v514.md). LiDAR archives of parts 02, 04 and 07 and the V4.1 metadata; no GPU. Offline diagnosis only, and the last LiDAR-odometry round.
+
+    python -m v5.scans514 --archives E:\nuscene
+    python -m v5.odom514 --split test
+    python -m v5.eval514 --split test
