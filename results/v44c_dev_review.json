@@ -1,0 +1,44 @@
+{
+  "split": "dev",
+  "frames": 12,
+  "views": 72,
+  "detector": true,
+  "script": "0bc3a8374707741d8d2581cbbc1108b949335e3a184b49280b8906a65c037c34",
+  "reference_sha256": "18fb61404ffa8f6a48c16dbf6c669f1bd043f1e544ff36a7a181bb88ec876267",
+  "segment_predictions_sha256": "ba5bfd5f8524e784ccc71f3b32ca8c68a23f3e625773e143a18404c2e3a5592f",
+  "bootstrap": [
+    {
+      "contrast": "C_mask_depth minus D_box_depth",
+      "label": "vehicle",
+      "frames": 12,
+      "visible": 138,
+      "coverage_diff": -0.007246376811594235,
+      "coverage_lo": -0.019867549668874163,
+      "coverage_hi": 0.0,
+      "common_pairs": 121,
+      "mdae_diff": -0.0016703057709452906,
+      "mdae_lo": -0.01493023109015823,
+      "mdae_hi": 0.010190020722564697,
+      "first_better": false,
+      "draws": 10000,
+      "seed": 44
+    },
+    {
+      "contrast": "G_mask_cluster minus C_mask_depth",
+      "label": "vehicle",
+      "frames": 12,
+      "visible": 138,
+      "coverage_diff": -0.007246376811594124,
+      "coverage_lo": -0.06952125499221547,
+      "coverage_hi": 0.05797804981004637,
+      "common_pairs": 121,
+      "mdae_diff": 0.014022241923309586,
+      "mdae_lo": -0.005612266011677747,
+      "mdae_hi": 0.0269300137963544,
+      "first_better": false,
+      "draws": 10000,
+      "seed": 44
+    }
+  ],
+  "decisions": "development only, no decision"
+}
