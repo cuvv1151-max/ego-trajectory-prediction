@@ -24,7 +24,7 @@ SPLITS = {'dev': dict(base=Path('artifacts/v41'), scans=[Path('artifacts/v45/dev
                        points=Path('artifacts/v59/test/points59.npz'), out=Path('artifacts/v59/test'))}
 ARMS = ('I', 'F', 'A', 'M')
 CANDIDATES = (0.34, 0.36, 0.38, 0.40, 0.42, 0.44, 0.46)
-S_STAR = None      # inlier-fraction threshold chosen on part 08 (v5/v59.md 8); set before the test run
+S_STAR = 0.46      # inlier-fraction threshold chosen on part 08 by the v5/v59.md 5 rule (results/v59_dev_sweep.csv)
 MOVING_TAU = 1.5   # V5.8 tau for arm O (v5/eval58.py TAU['O'])
 MATCH = 1.0        # vehicle instance to a tracked detection, m (v4/lead45.py MERGE)
 RETRY_DEG = (-12, -8, -4, 4, 8, 12)   # amendment A1 (v5/v59.md 8): heading offsets tried after a flagged pair
