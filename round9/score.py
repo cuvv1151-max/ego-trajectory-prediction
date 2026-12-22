@@ -9,7 +9,7 @@
 verify   Development data only, in the locked environment. Reproduces the stored seed 17 development
          replays of R0, R1, G and P through this code, checks the per-drive cache layout, and drives
          invented clips on the Las Vegas map. Writes results/round9_scoring_check.json. Reads no Las
-         Vegas log or cache.
+         Vegas log or cache. A repeated call with the same code and environment keeps a passed record.
 run      Replays every system on the 100 test drives, one drive at a time. Refuses without the public
          lock, the public ingest manifest, this code on main and a passed verify. Prints counts and run
          time only. Finished drives are kept, so an interrupted run continues where it stopped.
@@ -441,6 +441,11 @@ def drives_vegas(map_path):
 
 def verify(boston, singapore, vegas_map, jobs=4):
     locked("check", vegas_map)
+    runtime = lock.runtime()
+    old = read(CHECK) if (ROOT/CHECK).exists() else {}
+    if old.get("passed") and (old["code"], old["runtime"]) == (sha(CODE), runtime):
+        print(CHECK, "| already passed with this code and environment")
+        return
     maps = {"boston": Path(boston), "singapore": Path(singapore)}
     tasks = {f"{name} whole {system}": (whole, name, maps[name], system)
              for name in ("singapore", "boston") for system in ("G", "P", "R1", "R0")}
@@ -454,7 +459,7 @@ def verify(boston, singapore, vegas_map, jobs=4):
                   f"largest gap {result['largest_gap']:.1e}" if "close" in result else f"clips {result['clips']}")
         print(f"{names[n]:32} {'pass' if result['passed'] else 'FAIL'}  {detail}", flush=True)
     passed = all(r["passed"] for r in results.values())
-    record = dict(code=sha(CODE), passed=passed, seed=CHECK_SEED, runtime=lock.runtime(),
+    record = dict(code=sha(CODE), passed=passed, seed=CHECK_SEED, runtime=runtime,
                   rule=dict(close=CLOSE, share=SHARE, share_first_drive=SHARE_FIRST, mean=MEAN),
                   results={k: results[k] for k in names})
     (ROOT/CHECK).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")

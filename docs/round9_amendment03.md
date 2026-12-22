@@ -69,7 +69,8 @@ development data and maps, never a Las Vegas log or cache:
   every drive.
 - **Las Vegas map.** Every system must finish 25 invented clips on it. Nothing else is recorded.
 
-The result is `results/round9_scoring_check.json`.
+The result is `results/round9_scoring_check.json`. Repeating `verify` keeps a passed record of the same
+harness and environment.
 
 ## Checked before publication
 

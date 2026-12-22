@@ -239,6 +239,15 @@ class Gate(unittest.TestCase):
                     score.verify("b", "s", "v")
                 record = json.loads((Path(tmp)/score.CHECK).read_text())
                 lock.assert_called_once_with("check", Path("v"))
+                calls = len(asked)
+                with patch.object(score, "read", lambda p: json.loads((Path(tmp)/p).read_bytes())):
+                    for change, repeats in ((None, bad is not None), (dict(runtime=dict(os="new")), True), (dict(code="old"), True)):
+                        before = len(asked)
+                        (Path(tmp)/score.CHECK).write_text(json.dumps(dict(record, **change or {})))
+                        with contextlib.suppress(SystemExit):
+                            score.verify("b", "s", "v")
+                        self.assertEqual(len(asked) > before, repeats, (bad, change))
+                del asked[calls:]
             self.assertEqual((record["passed"], record["code"]), (bad is None, "k"))
             self.assertEqual([len([a for a in asked if a[0] == k]) for k in ("whole", "by_drive", "drives_vegas")], [8, 4, 1])
             self.assertEqual({a[1][:2] for a in asked if a[0] == "whole"}, {("boston", Path("b")), ("singapore", Path("s"))})
