@@ -156,6 +156,25 @@ class Statistics(unittest.TestCase):
         self.assertEqual(H.decide(worse, rep)['H minus G'], 'no evidence')
 
 
+class Changes(unittest.TestCase):
+    def test_transitions(self):
+        from v4.failures44c2 import changes
+        def pair(arm, i, n, err):
+            g = None if err is None else abs(err) > 1.5
+            return dict(scan='s', scene='scene-1', view=0, camera='CAM_FRONT', instance=i, box=i, label='vehicle',
+                        box_category='vehicle.car', band='10-20', arm=arm, n=n, ref_surface_planar=12.0,
+                        est_surface_planar=None if err is None else 12.0 + err, err_surface_planar=err,
+                        gross_surface_planar=g)
+        cases = {0: ((5, -6.0), (4, 0.1), 'fixed'), 1: ((5, -6.0), (0, None), 'removed'),
+                 2: ((5, 0.1), (3, 9.0), 'broken'), 3: ((5, 0.1), (0, None), 'dropped'),
+                 4: ((5, -6.0), (3, 7.0), 'still_gross'), 5: ((5, 0.1), (5, 0.1), None)}
+        pairs = []
+        for i, (g, h, _) in cases.items():
+            pairs += [pair('G_mask_cluster', i, *g), pair(H.ARM, i, *h)]
+        rows = {r['instance']: r['transition'] for r in changes(pairs)}
+        self.assertEqual(rows, {i: t for i, (_, _, t) in cases.items() if t})
+
+
 class EndToEnd(unittest.TestCase):
     def test_h_equals_g_without_ground_contact(self):
         with tempfile.TemporaryDirectory() as td:
