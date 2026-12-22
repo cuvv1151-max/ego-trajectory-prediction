@@ -1,0 +1,7 @@
+round,question,estimate,lo,hi,threshold,unit,better,holds
+V5.8 D1,Tracked lead vs two-frame: plan deviation,-3.7247,-7.546,-0.1796,0.0,mm,below,True
+V5.8 D2,LiDAR vs reference ego motion: moving/static accuracy,-0.9951,-2.3957,0.1348,-3.0,pp,above,True
+V5.8 D3,Tracker vs two-frame: moving/static accuracy,2.442,0.8851,4.4052,0.0,pp,above,True
+V5.9,Failure check: gross failure rate,-0.4464,-0.9202,-0.0894,0.0,pp,below,True
+V5.10,Remove all vehicles: clipped pair error,-0.1592,-1.8654,1.5784,0.0,mm,below,False
+V5.11,Remove moving vehicles: clipped pair error,-0.7137,-2.2922,0.0998,0.0,mm,below,False

@@ -1,0 +1,9 @@
+{
+  "note": "Aggregates of V5.1-5.6 transcribed from the local artifacts/v51..v56 result files (not in git); no poses, tokens or scans",
+  "v51": {"scene": "scene-0001", "scans": 388, "length_m": 104.68, "ate_3d_m": 1.0088, "xy_rmse_m": 0.341, "mean_ms": 43.26, "p95_ms": 87.66},
+  "v52": {"scenes": 4, "base_ate_3d_m": 1.0453, "wide_ate_3d_m": 1.0570, "base_xy_m": 0.2340, "wide_xy_m": 0.2484, "base_mean_ms": 29.15, "wide_mean_ms": 24.99},
+  "v53": {"scenes": 4, "base_xy_m": 0.2340, "extra_xy_m": 0.2966, "base_mean_ms": 29.12, "extra_mean_ms": 31.86},
+  "v54": {"queries": 770, "positive_queries": 79, "returned": 5, "correct": 5, "recall": 0.0633, "synthetic_rmse_before_m": 2.0194, "synthetic_rmse_after_m": 0.3639},
+  "v55": {"returned": 25, "correct": 25, "recall": 0.3165, "log_pairs": 3},
+  "v56": {"long_m": 698.0, "long_xy_rmse_m": 3.189, "long_endpoint_m": 8.768, "single_match_xy_m": 0.7985, "rigid_xy_m": 0.7592, "graph_xy_m": 0.7010}
+}

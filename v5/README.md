@@ -1,3 +1,5 @@
+**Summary of V5.1-V5.11, negative results and reproduction: [v512.md](v512.md).**
+
 # V5.1 LiDAR odometry
 
 Run from the repository root with NumPy, SciPy, Matplotlib and Pillow. This pilot uses the local nuScenes trainval metadata from V4.1 and LiDAR part 01. The default scene is scene-0001. Files stay under the ignored artifacts/v51 directory.
@@ -71,4 +73,10 @@ python -m v5.frames59 objects
 python -m v5.points59 --split test
 python -m v5.odom59 --split test
 python -m v5.eval59 --split test          # the three pre-registered decisions
+~~~
+
+# V5.12 Summary
+
+~~~powershell
+python -m v5.plot512        # figures/v5_*.png and results/v512_summary.csv from the committed results only
 ~~~
