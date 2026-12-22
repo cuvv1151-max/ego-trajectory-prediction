@@ -1,0 +1,220 @@
+{
+  "split": "dev",
+  "tag": "_odometry",
+  "scenes": 85,
+  "keyframes": 3432,
+  "night_scenes": 0,
+  "arms": [
+    "T",
+    "O"
+  ],
+  "params": {
+    "sigma": 1.0,
+    "q": 4.0,
+    "gate": 3.5,
+    "coast": 2,
+    "output_coasted": true,
+    "raw_history": true
+  },
+  "constants": {
+    "VALID": [
+      "vehicle.car",
+      "vehicle.truck",
+      "vehicle.bus.rigid",
+      "vehicle.bus.bendy"
+    ],
+    "X_MIN": 2.0,
+    "R_MAX": 40.0,
+    "R_IGNORE": 42.0,
+    "MATCH": 2.0,
+    "LEAD_MATCH": 2.5,
+    "MOVING": 1.0,
+    "MAX_GAP": 1.5,
+    "TAUS": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "SEED": 58,
+    "DRAWS": 10000,
+    "MARGIN_D2": 0.03,
+    "NONINF": 0.02
+  },
+  "scripts": {
+    "track58": "cfd76a489699d9a0fe599a59b146bc05b5f4f05a3bf3adf66bc74ceee6c42e0d",
+    "eval58": "8161d5492ed9141014d33cd401be1b4ff4f8f32e4f212eafe7ed186e76f18e95",
+    "ego58": "19cfae08b790977cb8a22dd962d50f8505af94889bb28c1efeffa182144ee439"
+  },
+  "inputs": {
+    "artifacts\\v45\\dev\\objects_vehicles.json": "8c43767a2245ee96c746cda252167f7bae07c11cb8cd4d516c791f70968d0160",
+    "artifacts\\v45\\test\\objects_vehicles.json": "a85a5b499a3696a5da4e5f98ee01c5dc6dac91cd164160645498446b12fb7a5a",
+    "artifacts\\v58\\dev\\ego58.json": "240cb36b946b9579a8a814910d14603e2b4bf5eac2c86ddfc7e7935828f2137e"
+  },
+  "odometry": {
+    "split": "dev",
+    "scenes": 85,
+    "pairs": 3347,
+    "failed": 0,
+    "seconds": 159.8,
+    "settings": {
+      "R_MIN": 2.5,
+      "R_MAX": 50.0,
+      "VOXEL_SOURCE": 0.5,
+      "VOXEL_TARGET": 0.35,
+      "ITERATIONS": 18
+    },
+    "against_reference": {
+      "pairs": 3347,
+      "translation_m_p50_p95_max": [
+        0.019275332026561173,
+        0.08246353396570857,
+        2.9282619425804435
+      ],
+      "heading_deg_p50_p95_max": [
+        0.025782316637858915,
+        0.16658769632973477,
+        12.382775683463658
+      ]
+    }
+  },
+  "tau_scores": {
+    "T": {
+      "0.5": 0.8129264471852,
+      "1.0": 0.9006528110273488,
+      "1.5": 0.9115031845276884,
+      "2.0": 0.9015333577989204,
+      "2.5": 0.8878968655467373,
+      "3.0": 0.8686626698586255
+    },
+    "O": {
+      "0.5": 0.8160425670008852,
+      "1.0": 0.9031465598986337,
+      "1.5": 0.9120146420203108,
+      "2.0": 0.9030376542313534,
+      "2.5": 0.889767698914974,
+      "3.0": 0.8687027418735014
+    }
+  },
+  "tau": {
+    "T": 1.5,
+    "O": 1.5
+  },
+  "tracking": [
+    {
+      "arm": "T",
+      "stratum": "all",
+      "scenes": 85,
+      "recall": 0.5521183591123067,
+      "precision": 0.700644794234781,
+      "mota": 0.2882014496002391,
+      "idf1": 0.5549751347737055,
+      "motp": 0.7394810755719937,
+      "gt": 13383,
+      "tp": 7389,
+      "fp": 3157,
+      "fn": 5994,
+      "ids": 375,
+      "mota_lo": 0.23887419697300827,
+      "mota_hi": 0.333606496612027,
+      "idf1_lo": 0.5263104934710462,
+      "idf1_hi": 0.5814241991923995,
+      "recall_near": 0.7227942661013527,
+      "precision_near": 0.6445804825351098,
+      "recall_far": 0.45183867141162515,
+      "precision_far": 0.7630208333333334
+    },
+    {
+      "arm": "T",
+      "stratum": "day",
+      "scenes": 85,
+      "recall": 0.5521183591123067,
+      "precision": 0.700644794234781,
+      "mota": 0.2882014496002391,
+      "idf1": 0.5549751347737055,
+      "motp": 0.7394810755719937,
+      "gt": 13383,
+      "tp": 7389,
+      "fp": 3157,
+      "fn": 5994,
+      "ids": 375
+    },
+    {
+      "arm": "O",
+      "stratum": "all",
+      "scenes": 85,
+      "recall": 0.5510722558469701,
+      "precision": 0.7002468666919863,
+      "mota": 0.2867817380258537,
+      "idf1": 0.5526238762283086,
+      "motp": 0.7398880691659224,
+      "gt": 13383,
+      "tp": 7375,
+      "fp": 3157,
+      "fn": 6008,
+      "ids": 380,
+      "mota_lo": 0.23750685205592983,
+      "mota_hi": 0.33220555562506987,
+      "idf1_lo": 0.524079842520101,
+      "idf1_hi": 0.5790415915301207,
+      "recall_near": 0.7219866747425803,
+      "precision_near": 0.6445565969718817,
+      "recall_far": 0.45065243179122183,
+      "precision_far": 0.762239165329053
+    },
+    {
+      "arm": "O",
+      "stratum": "day",
+      "scenes": 85,
+      "recall": 0.5510722558469701,
+      "precision": 0.7002468666919863,
+      "mota": 0.2867817380258537,
+      "idf1": 0.5526238762283086,
+      "motp": 0.7398880691659224,
+      "gt": 13383,
+      "tp": 7375,
+      "fp": 3157,
+      "fn": 6008,
+      "ids": 380
+    }
+  ],
+  "moving": [
+    {
+      "arm": "T",
+      "comparison": "own",
+      "tau": 1.5,
+      "balanced_accuracy": 0.9115031845276884,
+      "moving_recall": 0.9094091903719912,
+      "static_recall": 0.9135971786833855,
+      "moving": 2285,
+      "static": 5104,
+      "records": 7389
+    },
+    {
+      "arm": "O",
+      "comparison": "own",
+      "tau": 1.5,
+      "balanced_accuracy": 0.9120146420203108,
+      "moving_recall": 0.9095697980684812,
+      "static_recall": 0.9144594859721404,
+      "moving": 2278,
+      "static": 5097,
+      "records": 7375
+    },
+    {
+      "arm": "O-T",
+      "comparison": "D2",
+      "balanced_accuracy": -2.3470836191696876e-05,
+      "lo": -0.001954087348563738,
+      "hi": 0.0018721600157316303,
+      "ba_a": 0.9120279837947682,
+      "ba_b": 0.9120514546309599,
+      "moving": 2275,
+      "static": 5094,
+      "records": 7369
+    }
+  ],
+  "decisions": "development only, no decision"
+}
