@@ -6,9 +6,10 @@
     python -m round9.score latency VEGAS_MAP
     python -m round9.score report
 
-verify   Development data only. Reproduces the stored seed 17 development replays of R0, R1, G and P
-         through this code, checks the per-drive cache layout, and drives invented clips on the Las
-         Vegas map. Writes results/round9_scoring_check.json. Reads no Las Vegas log or cache.
+verify   Development data only, in the locked environment. Reproduces the stored seed 17 development
+         replays of R0, R1, G and P through this code, checks the per-drive cache layout, and drives
+         invented clips on the Las Vegas map. Writes results/round9_scoring_check.json. Reads no Las
+         Vegas log or cache.
 run      Replays every system on the 100 test drives, one drive at a time. Refuses without the public
          lock, the public ingest manifest, this code on main and a passed verify. Prints counts and run
          time only. Finished drives are kept, so an interrupted run continues where it stopped.
@@ -24,6 +25,7 @@ import csv
 import hashlib
 import io
 import json
+import subprocess
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -214,19 +216,27 @@ def differences(want, got, name=""):
     return [] if want == got else [f"  {name}: locked {want!r}, now {got!r}"]
 
 
+def locked(action, map_path):
+    """The registered lock check (tools/round9_lock.py). If the rebuilt lock differs, names the fields."""
+    try:
+        lock.run(action, Path(map_path))
+    except ValueError as reason:
+        rebuilt = str(reason) == "Missing lock or drift"
+        lines = differences(read(lock.LOCK), lock.build(Path(map_path))) if rebuilt else []
+        raise SystemExit("\n".join([f"The round 9 lock check failed: {reason}", *lines]))
+
+
 def gate(map_path):
     """Nothing is replayed without the registered lock, the published manifest, this code on main and a
     passed verify of the same code."""
-    map_path = Path(map_path)
-    try:
-        lock.run("public", map_path)
-    except ValueError as reason:
-        lines = differences(read(lock.LOCK), lock.build(map_path)) if "drift" in str(reason) else []
-        raise SystemExit("\n".join([f"The round 9 lock check failed: {reason}", *lines]))
+    locked("public", map_path)
     manifest = read(MANIFEST)
     require(manifest["lock"] == sha(lock.LOCK), "The ingest belongs to another lock")
     require([r["parent"] for r in manifest["drives"]] == read(SPLIT)["assignments"]["test"], "Unexpected drives")
-    published([MANIFEST, *OWN])
+    try:
+        published([MANIFEST, *OWN])
+    except (ValueError, subprocess.CalledProcessError) as reason:
+        raise SystemExit(f"Publish this harness on main before scoring: {reason}")
     check = read(CHECK) if (ROOT/CHECK).exists() else {}
     if not (check.get("passed") and check.get("code") == sha(CODE)):
         raise SystemExit("Run `python -m round9.score verify` with this code first; it must pass")
@@ -430,6 +440,7 @@ def drives_vegas(map_path):
 
 
 def verify(boston, singapore, vegas_map, jobs=4):
+    locked("check", vegas_map)
     maps = {"boston": Path(boston), "singapore": Path(singapore)}
     tasks = {f"{name} whole {system}": (whole, name, maps[name], system)
              for name in ("singapore", "boston") for system in ("G", "P", "R1", "R0")}

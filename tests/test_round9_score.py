@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -208,6 +209,45 @@ class Gate(unittest.TestCase):
         self.assertIn("runtime.os: locked 'A', now 'B'", str(stop.exception))
         self.assertNotIn("numpy", str(stop.exception))
 
+    def test_other_lock_failures_keep_their_message(self):
+        with patch.object(score.lock, "run", side_effect=ValueError("Map drift")), \
+                patch.object(score.lock, "build", side_effect=AssertionError("must not be rebuilt")):
+            with self.assertRaisesRegex(SystemExit, "Map drift"):
+                score.gate("map")
+
+    def test_verify_records_every_check_and_fails_on_one(self):
+        good = dict(clips=9, exact=1., close=1., largest_gap=0., mean_differences={}, passed=True)
+        for bad in (None, "whole", "by_drive", "drives_vegas"):
+            asked = []
+
+            def fake(kind):
+                def run(*args):
+                    asked.append((kind, args))
+                    fails = kind == bad and (kind == "drives_vegas" or args[-1] == "G")
+                    return dict(good, passed=not fails) if kind != "drives_vegas" else dict(clips={}, passed=not fails)
+                return run
+            inline = lambda jobs, tasks: ((n, t[0](*t[1:])) for n, t in enumerate(tasks))
+            with tempfile.TemporaryDirectory() as tmp, patch.object(score, "ROOT", Path(tmp)), patch.object(score, "pooled", inline), \
+                    patch.object(score, "sha", return_value="k"), patch.object(score.lock, "run") as lock, \
+                    patch.object(score.lock, "runtime", return_value={}), contextlib.redirect_stdout(io.StringIO()), \
+                    patch.multiple(score, **{k: fake(k) for k in ("whole", "by_drive", "drives_vegas")}):
+                (Path(tmp)/"results").mkdir()
+                if bad:
+                    with self.assertRaises(SystemExit):
+                        score.verify("b", "s", "v")
+                else:
+                    score.verify("b", "s", "v")
+                record = json.loads((Path(tmp)/score.CHECK).read_text())
+                lock.assert_called_once_with("check", Path("v"))
+            self.assertEqual((record["passed"], record["code"]), (bad is None, "k"))
+            self.assertEqual([len([a for a in asked if a[0] == k]) for k in ("whole", "by_drive", "drives_vegas")], [8, 4, 1])
+            self.assertEqual({a[1][:2] for a in asked if a[0] == "whole"}, {("boston", Path("b")), ("singapore", Path("s"))})
+
+    def test_a_failed_job_stops_the_pool(self):
+        self.assertEqual(dict(score.pooled(2, [(abs, -1), (abs, -2)])), {0: 1, 1: 2})
+        with self.assertRaises(TypeError):
+            dict(score.pooled(2, [(abs, "x")]))
+
     def test_a_failed_or_older_check_stops(self):
         manifest = dict(lock="k", drives=[dict(parent="a")])
         for record, allowed in ((dict(passed=True, code="k"), True), (dict(passed=False, code="k"), False),
@@ -224,6 +264,14 @@ class Gate(unittest.TestCase):
                 else:
                     with self.assertRaises(SystemExit):
                         score.gate("map")
+
+    def test_unpublished_code_stops(self):
+        answers = {score.MANIFEST: dict(lock="k", drives=[]), score.SPLIT: dict(assignments=dict(test=[]))}
+        for reason in (ValueError("Unpublished round9/score.py"), subprocess.CalledProcessError(128, ["git", "show"])):
+            with patch.object(score.lock, "run"), patch.object(score, "sha", return_value="k"), \
+                    patch.object(score, "read", side_effect=lambda p: answers[p]), patch.object(score, "published", side_effect=reason):
+                with self.assertRaisesRegex(SystemExit, "Publish this harness on main"):
+                    score.gate("map")
 
     def test_new_code_stays_out_of_the_locked_folders(self):
         for name in score.OWN:
