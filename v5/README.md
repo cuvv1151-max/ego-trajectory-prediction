@@ -80,3 +80,20 @@ python -m v5.eval59 --split test          # the three pre-registered decisions
 ~~~powershell
 python -m v5.plot512        # figures/v5_*.png and results/v512_summary.csv from the committed results only
 ~~~
+
+# V5.13 "Not moving" registration failures: motion prior and 20 Hz tracking
+
+Design, diagnosis, development results and frozen decision rules: v5/v513.md. LiDAR archives and metadata only.
+Development: parts 08 and 05; test: parts 06 and 03.
+
+~~~powershell
+python -m v5.scans513 --split dev
+python -m v5.odom513 --sweep
+python -m v5.eval513 --sweep
+python -m v5.odom513 --split dev08
+python -m v5.odom513 --split dev
+python -m v5.eval513 --split dev
+python -m v5.scans513 --split test        # checks results/v513_freeze.json first
+python -m v5.odom513 --split test
+python -m v5.eval513 --split test         # the three pre-registered decisions
+~~~

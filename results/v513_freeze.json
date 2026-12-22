@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "scans513": "69a981224ac344258e10300d614e65e6ce026615aca1abfc4147a3d4fb9a4711",
+    "odom513": "a30c0c4d47be0f8d1d8acda28f94b4379286c025c87d637de2e9689f6108f68e",
+    "eval513": "03a31a9ab89927ddf7c379e6f054e2daa65ce0bd9ccd44c1a2777d24cdc70852"
+  },
+  "p_star": 0.56,
+  "note": "v5/v513.md 8: frozen on parts 08 and 05 before any part-03 or part-06 scan was read"
+}

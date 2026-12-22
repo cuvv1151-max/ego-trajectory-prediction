@@ -1,10 +1,11 @@
 """V5.13 odometry arms (v5/v513.md 3): F (V5.9), P (motion prior first), S (tracked through the 20 Hz sweeps).
 
+    python -m v5.odom513 --sweep                  # P for every candidate threshold on both development parts
     python -m v5.odom513 --split dev08            # part 08, keyframes only: F and P
     python -m v5.odom513 --split dev              # part 05: F, P, S
     python -m v5.odom513 --split test             # parts 06 and 03: F, P, S
 
---p VALUE runs P and S with another acceptance threshold (development). No reference pose is read here.
+No reference pose is read here.
 """
 import argparse, json, time
 from concurrent.futures import ProcessPoolExecutor
@@ -13,7 +14,7 @@ import numpy as np
 from v5.odom59 import S_STAR, RETRY_DEG, R_MIN, R_MAX, VOXEL_SOURCE, VOXEL_TARGET, ITERATIONS, rotz
 
 CANDIDATES = (0.40, 0.44, 0.48, 0.52, 0.56, 0.60)
-P_STAR = None
+P_STAR = 0.56      # chosen on parts 08 and 05 by the v5/v513.md 4 rule (results/v513_dev_sweep.csv)
 SWEEP_ITERATIONS = 12
 SPLITS = {'dev08': Path('artifacts/v513/dev08'), 'dev': Path('artifacts/v513/dev'), 'test': Path('artifacts/v513/test')}
 
@@ -170,13 +171,17 @@ def part08_index():
     write_json(root / 'index.json', dict(scenes=scenes, skipped={}))
 
 
-def run(split, p, workers=3, budget=None, arms=None):
+def folder(root, p, sweep=False):
+    return root / f"{'sweep' if sweep else 'odom'}513_p{p:.2f}"
+
+
+def run(split, p, workers=3, budget=None, arms=None, sweep=False):
     root = SPLITS[split]
     if split == 'dev08' and not (root / 'index.json').exists():
         part08_index()
     index = json.loads((root / 'index.json').read_bytes())['scenes']
     arms = arms or (('F', 'P') if split == 'dev08' else ('F', 'P', 'S'))
-    parts = root / f'odom513_p{p:.2f}'
+    parts = folder(root, p, sweep)
     parts.mkdir(parents=True, exist_ok=True)
     todo = [(root, n, s, arms, p) for n, s in index.items() if not (parts / f'{n}.json').exists()]
     print(f'{len(index) - len(todo)} scenes done, {len(todo)} to run', flush=True)
@@ -202,19 +207,23 @@ def run(split, p, workers=3, budget=None, arms=None):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--split', choices=tuple(SPLITS), required=True)
-    p.add_argument('--p', type=float)
-    p.add_argument('--arms')
+    p.add_argument('--split', choices=tuple(SPLITS))
+    p.add_argument('--sweep', action='store_true')
     p.add_argument('--workers', type=int, default=3)
     p.add_argument('--budget', type=float)
     a = p.parse_args()
+    if a.sweep:
+        check(a.split is None, 'The sweep always uses both development parts')
+        for split in ('dev08', 'dev'):
+            for p_try in CANDIDATES:
+                print(split, p_try, flush=True)
+                run(split, p_try, a.workers, a.budget, ('F', 'P') if p_try == CANDIDATES[0] else ('P',), True)
+        return
+    check(a.split is not None, '--split or --sweep is required')
     if a.split == 'test':
         from v5.eval513 import verify_freeze
         verify_freeze()
-        check(a.p is None and a.arms is None, 'The test uses the frozen threshold and every arm')
-    th = P_STAR if a.p is None else a.p
-    check(th is not None, 'Threshold not frozen (P_STAR)')
-    run(a.split, th, a.workers, a.budget, tuple(a.arms.split(',')) if a.arms else None)
+    run(a.split, P_STAR, a.workers, a.budget)
 
 
 if __name__ == '__main__':

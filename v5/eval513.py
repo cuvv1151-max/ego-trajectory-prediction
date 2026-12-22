@@ -91,13 +91,13 @@ def scene_rows(name, s, arms):
     return rows, drift
 
 
-def load(split, p):
-    from v5.odom513 import SPLITS
+def load(split, p, tuning=False):
+    from v5.odom513 import SPLITS, folder
     root = SPLITS[split]
     index = json.loads((root / 'index.json').read_bytes())['scenes']
     rows, drift = [], {}
     for name, s in index.items():
-        f = root / f'odom513_p{p:.2f}' / f'{name}.json'
+        f = folder(root, p, tuning) / f'{name}.json'
         check(f.exists(), f'{f} missing')
         r, d = scene_rows(name, s, json.loads(f.read_bytes())['arms'])
         rows += r
@@ -186,7 +186,7 @@ def sweep(results=Path('results')):
     from v5.odom513 import CANDIDATES
     out = []
     for p in CANDIDATES:
-        rows = load('dev08', p)[0] + load('dev', p)[0]
+        rows = load('dev08', p, True)[0] + load('dev', p, True)[0]
         for arm in ('F', 'P'):
             if arm == 'P' or p == CANDIDATES[0]:
                 out.append(dict(arm=arm, p=None if arm == 'F' else p, failures=int(col(rows, f'{arm}_fail').sum()),
