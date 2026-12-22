@@ -90,6 +90,19 @@ class Helpers(unittest.TestCase):
         self.assertAlmostEqual(float(D.planar(np.array([[3.0, 4.0, -1.0]]), l2e)[0]), np.hypot(4, 4))
 
 
+class FailureKinds(unittest.TestCase):
+    def test_kind_of(self):
+        from v4.failures44c import kind_of
+        m = np.array([1, 1, 1, 0, 0, 0, 0, 0], bool)        # matched box
+        o = np.array([0, 0, 0, 1, 1, 0, 0, 0], bool)        # other boxes
+        pick = lambda *i: np.isin(np.arange(8), i)
+        self.assertEqual(kind_of(pick(), m, o, 0)[0], 'abstain')
+        self.assertEqual(kind_of(pick(0, 1, 5), m, o, -3)[0], 'own_object')
+        self.assertEqual(kind_of(pick(3, 4, 0), m, o, 2)[0], 'other_object')
+        self.assertEqual(kind_of(pick(5, 6, 7, 0), m, o, -4)[0], 'occluder_in_front')
+        self.assertEqual(kind_of(pick(5, 6, 7, 0), m, o, 4)[0], 'background_behind')
+
+
 class EndToEnd(unittest.TestCase):
     def test_estimates_ignore_references_and_scores_match_geometry(self):
         with tempfile.TemporaryDirectory() as td:
