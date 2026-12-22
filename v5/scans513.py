@@ -186,8 +186,13 @@ def main():
     if not (out / 'index.json').exists():
         part_of = {}
         for k, f in archives.items():
-            print('listing', f.name, flush=True)
-            part_of.update({n: k for n in members(f)})
+            cache = out / f'members{k:02}.txt'
+            if not cache.exists():
+                print('listing', f.name, flush=True)
+                tmp = cache.with_suffix('.part')
+                tmp.write_text('\n'.join(sorted(members(f))) + '\n', encoding='utf8', newline='\n')
+                tmp.replace(cache)
+            part_of.update({n: k for n in cache.read_text(encoding='utf8').split()})
         print(len(part_of), 'LiDAR files; reading the tables', flush=True)
         scenes, skipped = build_index(set(part_of), seen_logs() if a.split == 'test' else set(), part_of)
         write_json(out / 'index.json', dict(scenes=scenes, skipped=skipped))
