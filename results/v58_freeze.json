@@ -1,0 +1,25 @@
+{
+  "scripts": {
+    "track58": "3cbd0668132db6c82d022116e33ab908201bce7a3aebfa665c280ecdc0d2a401",
+    "eval58": "0e1f6fd63b54ac9a144ef44e8e166dd9613558d5c27af22bbb420690fc8d7d56",
+    "ego58": "cda4827a32fceca8cd9cf37c8ebde1daab8a17559008a9af38806a285fab6354",
+    "frames58": "2e932dda82fc03a536dc41ea82c5f0b07a69a9dc4d07e757821260cd82915e71",
+    "prepare58": "70e6b6922c274c7a42d3b4fd013cf8a0af90fbea7fb00babcb83a73120e94c2a",
+    "plot58": "71a120cc6df543f0cd457fab24ee87f03c9b0762a9758daa1adfbba05afb39d2"
+  },
+  "params": {
+    "sigma": 1.0,
+    "q": 4.0,
+    "gate": 3.5,
+    "coast": 2,
+    "output_coasted": true,
+    "raw_history": true
+  },
+  "tau": {
+    "B": 2.0,
+    "T": 1.5,
+    "O": 1.5
+  },
+  "dev_review": "3213c8766d353a727518e0b0d4177f97439b93b783a9daa68b47c447d531175a",
+  "note": "v5/v58.md 8: frozen on part 08 before any part-09 frame was read"
+}

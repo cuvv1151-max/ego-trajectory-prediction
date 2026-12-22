@@ -22,3 +22,29 @@ Evaluation checks the exact reference timestamps. ATE is 3D position RMSE after 
 Open map.html locally to rotate and zoom the estimated map. Shift-drag pans. Time controls reveal trajectories over the final static point cloud. The preview samples up to 160,000 vertices deterministically. The binary map.ply preserves all voxel-filtered map vertices, in meters. Both files contain private scene data.
 
 The trajectory.csv rows include the estimated and reference XYZ, Euclidean error, solver iterations, inlier search fraction, absolute plane residual median and elapsed milliseconds. Alignment diagnostics are zero on initialization. metrics.json summarizes errors and timing. checks.json includes a scan fingerprint, gap list and map verification. Iteration limit hits indicate the stopping tolerance was not met earlier, and are not independently classified as tracking losses.
+
+# V5.8 Multi-frame vehicle tracking with ego-motion compensation
+
+Design, development results and the frozen decision rules: v5/v58.md. A constant-velocity Kalman tracker runs over the
+V4.5 perceived vehicles (three front cameras, 2 Hz keyframes) and is compared with the V4.5 two-keyframe association.
+Ego motion comes from the reference poses (arm T) or from LiDAR keyframe odometry with the V5.6 settings and no
+reference pose (arm O). Development used part 08; the test block is part 09 without the log shared with part 08.
+
+~~~powershell
+python -m unittest discover -s v5
+python -m v5.tune58                       # development grid on part 08
+python -m v5.eval58 --split dev --arms D,B,T,N
+python -m v5.ego58 --split dev
+python -m v5.eval58 --split dev --arms T,O --no-forecast --tag _odometry
+python -m v5.prepare58                    # part-09 metadata, selection; checks results/v58_freeze.json first
+python -m v5.frames58 extract
+python -m v5.frames58 project
+python -m v4.yolo44c --root artifacts/v58/test
+python -m v5.frames58 objects
+python -m v5.ego58 --split test
+python -m v5.eval58 --split test          # the three pre-registered decisions
+~~~
+
+Results go to results/v58_*; figures and all frames, scans and perception outputs stay under the ignored
+artifacts/v58 directory. Annotations and reference poses are read only for scoring and for putting every arm's output
+in one frame; arm O never reads a reference pose for its tracking.

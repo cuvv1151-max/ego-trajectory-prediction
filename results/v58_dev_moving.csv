@@ -1,0 +1,4 @@
+arm,comparison,tau,balanced_accuracy,moving_recall,static_recall,moving,static,records,lo,hi,ba_a,ba_b
+B,own,2.0,0.871538,0.844961,0.898114,1935,4613,6548,,,,
+T,own,1.5,0.911503,0.909409,0.913597,2285,5104,7389,,,,
+T-B,D3,,0.03827,,,1916,4548,6464,0.026871,0.050593,0.913272,0.875001
