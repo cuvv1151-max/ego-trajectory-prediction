@@ -53,11 +53,11 @@ def verify_freeze(path=FREEZE):
 
 
 def write_freeze(path=FREEZE):
+    """The development runs of V5.9 were made in a Linux VM on the user's computer (v5/v59.md 8), so their files are
+    regenerated on the user's machine with the frozen code before the test; the freeze records the scripts and S_STAR."""
     from v5 import odom59
-    from v5.eval58 import text_sha
-    dev = Path('results/v59_dev_review.json')
-    check(dev.exists() and odom59.S_STAR is not None, 'Run the development split and set S_STAR first')
-    data = dict(scripts=freeze_hashes(), s_star=odom59.S_STAR, dev_review=text_sha(dev),
+    check(odom59.S_STAR is not None, 'Set S_STAR first')
+    data = dict(scripts=freeze_hashes(), s_star=odom59.S_STAR, retry_deg=list(odom59.RETRY_DEG),
                 note='v5/v59.md 8: frozen on part 08 before any part-05 frame was read')
     Path(path).write_text(json.dumps(data, indent=2) + '\n', encoding='utf8', newline='\n')
     return data
@@ -214,6 +214,20 @@ def downstream(split, arm_files):
     return rows
 
 
+def decide(diffs):
+    """The three pre-registered decisions (v5/v59.md 6) from the comparison rows."""
+    get = {d['comparison']: d for d in diffs}
+    d1, d2, d3 = get['D1'], get['D2'], get['D3']
+    return {
+        'D1': dict(failure_rate_diff=d1['failure_rate_diff'], lo=d1['failure_lo'], hi=d1['failure_hi'],
+                   holds=bool(d1['failure_hi'] < 0),
+                   conclusion='failure check reduces gross failures' if d1['failure_hi'] < 0 else 'no evidence'),
+        'D2': dict(rpe_clipped_diff=d2['rpe_clipped_diff'], lo=d2['rpe_lo'], hi=d2['rpe_hi'], holds=bool(d2['rpe_hi'] < 0),
+                   conclusion='removing all vehicles improves registration' if d2['rpe_hi'] < 0 else 'no evidence'),
+        'D3': dict(rpe_clipped_diff=d3['rpe_clipped_diff'], lo=d3['rpe_lo'], hi=d3['rpe_hi'], holds=bool(d3['rpe_hi'] < 0),
+                   conclusion='removing moving vehicles improves registration' if d3['rpe_hi'] < 0 else 'no evidence')}
+
+
 def evaluate(split, results=Path('results'), figures=Path('artifacts/v59'), out=None, forecast=True):
     from v5 import odom59
     from v4.associate44b import sha
@@ -268,19 +282,7 @@ def evaluate(split, results=Path('results'), figures=Path('artifacts/v59'), out=
     if forecast:
         review['downstream'] = downstream(split, files)
     if split == 'test':
-        get = {d['comparison']: d for d in diffs}
-        review['decisions'] = {
-            'D1': dict(failure_rate_diff=get['D1']['failure_rate_diff'], lo=get['D1']['failure_lo'],
-                       hi=get['D1']['failure_hi'], holds=bool(get['D1']['failure_hi'] < 0),
-                       conclusion='failure check reduces gross failures' if get['D1']['failure_hi'] < 0 else 'no evidence'),
-            'D2': dict(rpe_clipped_diff=get['D2']['rpe_clipped_diff'], lo=get['D2']['rpe_lo'], hi=get['D2']['rpe_hi'],
-                       holds=bool(get['D2']['rpe_hi'] < 0),
-                       conclusion='removing all vehicles improves registration' if get['D2']['rpe_hi'] < 0
-                       else 'no evidence'),
-            'D3': dict(rpe_clipped_diff=get['D3']['rpe_clipped_diff'], lo=get['D3']['rpe_lo'], hi=get['D3']['rpe_hi'],
-                       holds=bool(get['D3']['rpe_hi'] < 0),
-                       conclusion='removing moving vehicles improves registration' if get['D3']['rpe_hi'] < 0
-                       else 'no evidence')}
+        review['decisions'] = decide(diffs)
     else:
         review['decisions'] = 'development only, no decision'
     results.mkdir(parents=True, exist_ok=True)

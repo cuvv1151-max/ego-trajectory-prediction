@@ -1,0 +1,19 @@
+{
+  "scripts": {
+    "points59": "f61afd8bc13211e1f05d2dd22bb83b45ff0d8903e3f2861629cc335f043c4d5c",
+    "odom59": "e4dba9c6df37a6d951555b5f2659314d50ef435ed9dc150234073b6278ac479e",
+    "eval59": "721fc8590370d646e9d6dad385632347c437aeaff1ee20395577ab7cdaeb5255",
+    "prepare59": "199db557a696d07be73fa09fa68ebcc9ecfceb48e0a4c4d1c61246afbfa15cf1",
+    "frames59": "173ffc8560a73f4b5f67f0cea1aa7241bf1af5662c6e0500e208c8d876baa1e5"
+  },
+  "s_star": 0.46,
+  "retry_deg": [
+    -12,
+    -8,
+    -4,
+    4,
+    8,
+    12
+  ],
+  "note": "v5/v59.md 8: frozen on part 08 before any part-05 frame was read"
+}

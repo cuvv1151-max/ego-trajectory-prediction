@@ -107,6 +107,18 @@ class Scoring(unittest.TestCase):
         self.assertGreaterEqual(hi[0], pt[0])
 
 
+class Decisions(unittest.TestCase):
+    def test_upper_bounds_decide(self):
+        row = lambda name, f, r: dict(comparison=name, failure_rate_diff=f[0], failure_lo=f[1], failure_hi=f[2],
+                                      rpe_clipped_diff=r[0], rpe_lo=r[1], rpe_hi=r[2])
+        d = eval59.decide([row('D1', (-0.003, -0.006, -0.001), (0, 0, 0)), row('D2', (0, 0, 0), (0.0004, -0.0002, 0.001)),
+                           row('D3', (0, 0, 0), (-0.001, -0.002, -0.0001))])
+        self.assertTrue(d['D1']['holds'])
+        self.assertFalse(d['D2']['holds'])
+        self.assertEqual(d['D2']['conclusion'], 'no evidence')
+        self.assertTrue(d['D3']['holds'])
+
+
 class Selection(unittest.TestCase):
     def test_seen_logs_excluded(self):
         from v5 import prepare59

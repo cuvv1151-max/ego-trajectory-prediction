@@ -48,3 +48,27 @@ python -m v5.eval58 --split test          # the three pre-registered decisions
 Results go to results/v58_*; figures and all frames, scans and perception outputs stay under the ignored
 artifacts/v58 directory. Annotations and reference poses are read only for scoring and for putting every arm's output
 in one frame; arm O never reads a reference pose for its tracking.
+
+# V5.9-5.11 Keyframe odometry: failure check and vehicle removal
+
+Design, development results (including amendment A1, a heading retry after a flagged pair) and the frozen decision
+rules: v5/v59.md. Arms I (V5.8 odometry), F (inlier-fraction failure check with heading retry), A (F without all
+detected vehicle points) and M (F without the points of vehicles tracked as moving). Development: part 08; test:
+part 05.
+
+~~~powershell
+python -m unittest discover -s v5
+python -m v5.points59 --split dev
+python -m v5.odom59 --split dev --sweep
+python -m v5.eval59 --split dev --sweep
+python -m v5.odom59 --split dev
+python -m v5.eval59 --split dev
+python -m v5.prepare59                    # part-05 metadata and selection; checks results/v59_freeze.json first
+python -m v5.frames59 extract
+python -m v5.frames59 project
+python -m v4.yolo44c --root artifacts/v59/test
+python -m v5.frames59 objects
+python -m v5.points59 --split test
+python -m v5.odom59 --split test
+python -m v5.eval59 --split test          # the three pre-registered decisions
+~~~
