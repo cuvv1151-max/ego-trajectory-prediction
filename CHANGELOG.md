@@ -12,6 +12,7 @@ The v2 plan's confirmation on 100 sealed Las Vegas drives, 19,941 clips. [Report
 
 - `round9/score.py` replays and scores the locked systems. `round9/recheck.py` recomputes every published number from the saved traces without the repository's metrics. `round9/describe.py` makes the per-drive tables and the figure.
 - The locked files under `src`, `experiments`, `tools` and `configs` are unchanged.
+- CI runs on Python 3.13.5, the version the round 9 lock registers. A locked test had failed there since CI moved to 3.13.18.
 
 ## v1.0.0 · 2026-12-16
 
