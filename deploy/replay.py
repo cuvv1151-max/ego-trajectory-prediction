@@ -34,7 +34,7 @@ def one(map_path, city, seed):
 
 def main(boston, singapore, jobs=4):
     maps = dict(boston=boston, singapore=singapore)
-    todo = [(maps[city], city, seed) for seed in SEEDS for city in ("singapore", "boston")
+    todo = [(maps[city], city, seed) for city in ("singapore", "boston") for seed in SEEDS  # the longest first
             if not output(city, seed).exists()]
     FOLDER.joinpath("replays").mkdir(parents=True, exist_ok=True)
     print(len(todo), "replays to run,", jobs, "at a time", flush=True)
