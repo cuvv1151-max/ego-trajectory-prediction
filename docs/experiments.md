@@ -111,7 +111,7 @@ Development drives only. Nothing here is confirmed, and none of it replaced the 
 | [3.5 · Who gains](v35_analysis.md) · [3.6 · Ablation](v36.md) · [3.7 · Adaptive weights](v37.md) | Which clips does reranking help? The mean gain is about 5 mm; weights that adapt to speed or risk add nothing. |
 | [3.8a](v38a.md) · [3.8b](v38b.md) · [3.8c](v38c.md) | How much could a perfect choice gain on the first plan, and how does one changed choice spread through a replay? |
 | [3.8d](v38d.md) · [3.8e](v38e.md) · [3.8f](v38f.md) · [3.8g](v38g.md) | Do better forecasts of other vehicles improve the choice? No clear gain in either city. |
-| [3.8h](v38h.md) · [3.8i](v38i.md) | Does another map cost change the plans that are chosen? |
+| [3.8h · Pilot](v38h.md) · [3.8i · All clips](v38i.md) | Does a finer map cost pick better plans? Map departures fall by 0.34 pp in Boston and 0.62 pp in Singapore; error and overlap stay level. |
 | [3.8j](v38j.md) · [3.8k](v38k.md) · [3.8l](v38l.md) | Why do CPU and GPU replays drift apart? In the worst clip, a contact cost switches on when a gap changes by 0.1 mm. |
 | [3.9a](v39a.md) · [3.9b](v39b.md) · [3.9c](v39c.md) · [3.9d](v39d.md) | Vehicle-to-lane attention: inputs, geometry, model and training. |
 | [3.9e · Comparison](v39e.md) | Does it help? Slightly in open loop. In replay it is 2.5 cm worse in Boston and level in Singapore. |

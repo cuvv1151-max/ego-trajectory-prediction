@@ -190,19 +190,20 @@ Start rates count clips that reach 2 m among 84 near-rest and 21 slow-roll recor
 
 ### Does the diffusion planner need a better scene encoder?
 
-Temporal attention over the vehicle histories lowered replay error on development drives by about 6 cm, but map departures rose in Boston. Attention from vehicles to lanes added nothing. No sealed drives were used, so this is exploratory, and the locked planner was not replaced.
+Temporal attention over the vehicle histories lowered replay error on development drives by about 6 cm, but map departures rose in Boston. Choosing among the sampled plans with a finer map cost then brought departures below where they started, in both cities. Attention from vehicles to lanes added nothing. No sealed drives were used, so this is exploratory, and the locked planner was not replaced.
 
 <details>
-<summary>Four encoders of the vehicle histories on 9,758 development clips</summary>
+<summary>Five variants on 9,758 development clips</summary>
 
-| Vehicle history encoder | Boston error | Boston off map | Singapore error | Singapore off map |
+| Vehicle histories | Boston error | Boston off map | Singapore error | Singapore off map |
 |---|---:|---:|---:|---:|
-| Five frames flattened | 1.552 m | **1.29%** | 1.772 m | 3.10% |
+| Five frames flattened | 1.552 m | 1.29% | 1.772 m | 3.10% |
 | Average over frames | 1.510 m | 1.37% | 1.727 m | 2.70% |
-| [Temporal attention](docs/v34_off_map.md) | **1.495 m** | 1.60% | 1.710 m | 2.53% |
-| [Temporal and vehicle-to-lane attention](docs/v39e.md) | 1.520 m | 1.49% | **1.709 m** | **2.44%** |
+| [Temporal attention](docs/v34_off_map.md) | 1.495 m | 1.60% | 1.710 m | 2.53% |
+| [Temporal and vehicle-to-lane attention](docs/v39e.md) | 1.520 m | 1.49% | 1.709 m | 2.44% |
+| [Temporal attention, plans reranked](docs/v38i.md) | **1.487 m** | **1.15%** | **1.699 m** | **1.54%** |
 
-Against flattened frames, temporal attention lowered the error by 5.7 cm in Boston and 6.2 cm in Singapore. A plain average over frames gave most of that. Reranking the 16 sampled plans by map and overlap costs lowered the error by [about 5 mm](docs/v35_analysis.md).
+Against flattened frames, temporal attention lowered the error by 5.7 cm in Boston and 6.2 cm in Singapore. A plain average over frames gave most of that. Reranking scores the 16 sampled plans by map and overlap costs. It gains another centimetre and cuts map departures by 28% in Boston and 39% in Singapore.
 
 </details>
 
@@ -265,7 +266,7 @@ The perception and odometry tests need nuScenes v1.0-trainval keyframes and LiDA
 
 - **Reactive traffic.** Let other vehicles respond to the ego, for example with a car-following model, and add an at-fault contact measure, so that fewer overlaps can be read as safer driving.
 - **Faster MPC.** Bring the hold-rule MPC's replay cost closer to the pursuit tracker's, then confirm that its gains hold.
-- **A better generative planner.** The diffusion planner lost most where the logged car [kept its speed](docs/round9.md#where-gs-extra-error-arises). The Las Vegas split keeps 459 drives for a new test.
+- **A better generative planner.** The diffusion planner lost most where the logged car [kept its speed](docs/round9.md#where-gs-extra-error-arises). V3's [best variant](docs/v38i.md) has less error and fewer map departures on development drives. The Las Vegas split keeps 459 drives for a new test.
 
 New work goes into new modules. Files fingerprinted by a lock stay as they are, and the tests fail if their code changes.
 
