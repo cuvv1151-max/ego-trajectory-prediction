@@ -1,0 +1,47 @@
+{
+  "E1_same_plans": {
+    "scenes": 6000,
+    "max_gap_m": 6.1e-05,
+    "same_choice": 1.0,
+    "limits": [
+      0.001,
+      0.999
+    ],
+    "passed": true
+  },
+  "E2_same_replays": {
+    "two_city_error_difference_m": -6.810365000000001e-06,
+    "rate_differences": {
+      "boston_overlap": 0.0,
+      "boston_off_map": 0.0,
+      "singapore_overlap": 0.0,
+      "singapore_off_map": 0.0
+    },
+    "limits": [
+      0.005,
+      0.001
+    ],
+    "passed": true
+  },
+  "E3_faster": {
+    "threads": 2,
+    "ratios": [
+      0.4943,
+      0.4894,
+      0.5252,
+      0.4867,
+      0.4859
+    ],
+    "limit": 0.5,
+    "passed": false
+  },
+  "machine": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "cpus": 16,
+    "python": "3.13.5",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "onnxruntime": "1.32.0"
+  }
+}

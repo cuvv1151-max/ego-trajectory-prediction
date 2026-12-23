@@ -1,0 +1,20 @@
+{
+  "rule": "deploy/plan.md, E4",
+  "commit": "7f2b6b9c7021782963b2ab20bc26f7ee924bc956",
+  "run": "https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/runs/51331112158",
+  "image_mb": 109.8,
+  "python": "none",
+  "scenes": 200,
+  "max_gap_m": 3.81e-06,
+  "other_choice": 0,
+  "program": {
+    "scenes": 200,
+    "threads": 2,
+    "calls": 400,
+    "load_ms": 70.2,
+    "p50_ms": 10.95,
+    "p95_ms": 12.168,
+    "p99_ms": 13.452
+  },
+  "passed": true
+}
