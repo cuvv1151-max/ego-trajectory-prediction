@@ -5,9 +5,9 @@
 [![PyTorch 2.15 CPU](https://img.shields.io/badge/PyTorch-2.15%20CPU-EE4C2C)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
 
-[中文介绍](docs/README.zh-CN.md) · [Overview](#overview) · [Planning results](#planning-results) · [Current system](#current-system) · [Perception](#perception-tracking-and-odometry) · [How a confirmation works](#how-a-confirmation-works) · [Reproduce](#reproduce) · [Experiment guide](docs/experiments.md) · [Changelog](CHANGELOG.md)
+[中文介绍](docs/README.zh-CN.md) · [Overview](#overview) · [Planning results](#planning-results) · [Current system](#current-system) · [Perception](#perception-tracking-and-odometry) · [Deployment](#deployment) · [How a confirmation works](#how-a-confirmation-works) · [Reproduce](#reproduce) · [Experiment guide](docs/experiments.md) · [Changelog](CHANGELOG.md)
 
-Predict **3 seconds of ego motion from 2 seconds of history** on nuScenes and nuPlan, then let a simulated car drive on those predictions for six seconds, replanning every 0.5 s. The project started as a forecasting study. It now covers planning, control, camera and LiDAR perception, tracking and LiDAR odometry.
+Predict **3 seconds of ego motion from 2 seconds of history** on nuScenes and nuPlan, then let a simulated car drive on those predictions for six seconds, replanning every 0.5 s. The project started as a forecasting study. It now covers planning, control, camera and LiDAR perception, tracking, LiDAR odometry and deployment in C++.
 
 Its main results are **pre-registered tests**: the decision rule and the code are committed before the test data are scored. Results that did not hold up are reported next to those that did.
 
@@ -25,6 +25,7 @@ Its main results are **pre-registered tests**: the decision rule and the code ar
 | **Generative planning** | Route-conditioned diffusion planner on a scene Transformer | Replay error **0.151 m higher** than the confirmed planner's | Not confirmed ([9](docs/round9.md)) |
 | **Perception** | Distance to each vehicle from camera masks and LiDAR points; lead vehicle for the predictor | Severe distance errors **11.4% → 7.3%**; the perceived lead vehicle moves the plan **0.036 m** towards the one made from annotations | Confirmed ([V4.4](v4/v44c2.md), [V4.5](v4/v45.md)) |
 | **Tracking and odometry** | Kalman tracker with ego-motion compensation, LiDAR odometry | Moving and parked vehicles told apart **2.4 pp** better; gross registration failures **16 → 5** | Confirmed ([V5.8](v5/v58.md), [V5.14](v5/v514.md)), offline only |
+| **Deployment** | The diffusion planner as an ONNX graph in a C++17 program, and a Docker image without Python | Same plans to within **0.1 mm** and the same closed loop; one plan in **8.8 ms instead of 18.0 ms** | Equivalence rules held, the speed rule narrowly missed ([report](deploy/report.md), Chinese) |
 
 *Replay error* is the mean distance to the recorded car over six seconds. *Box overlap* is the share of clips in which the simulated car's box touches another vehicle. *pp* means percentage points.
 
@@ -96,6 +97,22 @@ Intervals resample whole scenes (10,000 draws). A severe distance error exceeds 
 - **Where it helps.** On windows with a lead vehicle, the perceived one recovers 85% of the accuracy that the annotated one adds (descriptive). The effect on plans repeated on the 75 scenes of V5.8.
 - **Where it does not.** The detector finds a third of the vehicles at night, against 63% by day. The odometry can fail for several frames at the start of a scene and gives no warning, so it is not connected to localization.
 - **A vision-language model added little.** Qwen3-VL-2B answered 219 of 251 image questions correctly, against 217 for always giving each question's most common answer ([V4.3](v4/v43d_v44a.md)). Asked for boxes, it gave a usable answer for 30 of 72 images ([V5.7](v5/v57.md)).
+
+## Deployment
+
+In PyTorch, the diffusion planner of round 9 spends 17.5 of the 18.5 ms of a planning call in its network. [deploy/](deploy/README.md) exports that network to ONNX, rewrites the graph for one scene at a time and runs it from a C++17 library. The measurements and pass rules were [committed first](deploy/plan.md).
+
+![Median planning time of PyTorch, the exported graph, the rewritten graph and the C++ program with 1, 2 and 4 threads](figures/deploy_latency.png)
+
+| Question | Data | Result | Verdict |
+|---|---|---|---|
+| Are the plans the same? | 6,000 scenes | All 16 sampled plans within 0.061 mm, always the same choice | **Holds** |
+| Is the closed loop the same? | 9,758 development clips, three seeds | Mean error 0.007 mm apart; no clip changes its overlap or map departure | **Holds** |
+| Does C++ take at most half the time in each of five rounds? | 500 scenes, two threads | 18.0 to 8.8 ms, ratios 0.486 to 0.525 | Missed in one round |
+| Does it run without Python? | Docker image of 110 MB, 200 random scenes | Within 0.004 mm of PyTorch, always the same choice | **Holds** |
+
+- **The graph brought the speed, not the language.** Exported as it stands, the model runs 1.3 times as fast as in PyTorch. Rewritten without masks and repeated work, it runs twice as fast. Calling it from C++ saves another 4%.
+- **One scene at a time.** The times are from one laptop CPU. Offline replays, which plan hundreds of scenes in a batch, did not get shorter.
 
 ## How a confirmation works
 
@@ -225,7 +242,7 @@ python -m experiments.verify_locks       # order and fingerprints of rounds 6a t
 python -m round9.verify                  # the same for round 9
 ~~~
 
-[CI](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml) runs the tests on Ubuntu with Python 3.13 and CPU PyTorch for every push and pull request. No logs, maps, weights or GPU are needed.
+[CI](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml) runs the tests on Ubuntu with Python 3.13 and CPU PyTorch for every push and pull request. No logs, maps, weights or GPU are needed. A [second workflow](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/deploy.yml) builds the C++ planner on Linux, on Windows and in Docker and compares it with PyTorch; its commands are in [deploy/README.md](deploy/README.md).
 
 ### Reproduce the frozen transfer result
 
@@ -262,7 +279,7 @@ The perception and odometry tests need nuScenes v1.0-trainval keyframes and LiDA
 
 ## Status and next steps
 
-**December 2026.** Rounds 6a to 9 are reported and both lock audits pass. The LiDAR odometry line is closed with V5.14. See the [changelog](CHANGELOG.md). Open directions, each of which would need a new plan and lock:
+**December 2026.** Rounds 6a to 9 are reported and both lock audits pass. The LiDAR odometry line is closed with V5.14, and the diffusion planner runs from C++. See the [changelog](CHANGELOG.md). Open directions, each of which would need a new plan and lock:
 
 - **Reactive traffic.** Let other vehicles respond to the ego, for example with a car-following model, and add an at-fault contact measure, so that fewer overlaps can be read as safer driving.
 - **Faster MPC.** Bring the hold-rule MPC's replay cost closer to the pursuit tracker's, then confirm that its gains hold.
@@ -280,7 +297,8 @@ New work goes into new modules. Files fingerprinted by a lock stay as they are, 
 | [round9/](round9/) · [tools/](tools/) | Round 9: scoring, independent recomputation, history audit and figures · split, lock and ingestion |
 | [v3/](v3/) · [v39/](v39/) · [v3_reports/](v3_reports/) | Encoders for the diffusion planner and their development studies |
 | [v4/](v4/) · [v5/](v5/) | Camera and LiDAR perception · tracking and LiDAR odometry, each with its reports and tests |
-| [tests/](tests/) | 122 data-free test modules; `v4`, `v5` and `storage` hold 26 more. CI runs them all |
+| [deploy/](deploy/) | The diffusion planner outside Python: ONNX export, C++ library and program, Dockerfile, plan and report |
+| [tests/](tests/) | 122 data-free test modules; `v4`, `v5`, `storage` and `deploy` hold 27 more. CI runs them all |
 | [docs/](docs/experiments.md) | About 100 reports, plans and protocols, indexed in the [experiment guide](docs/experiments.md) |
 | [results/](results/) · [figures/](figures/) | Reference tables, lock records and figures |
 

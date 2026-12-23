@@ -143,6 +143,13 @@ nuScenes, offline. The reports from 5.8 on are in Chinese; [5.12](../v5/v512.md)
 | [5.13 · 20 Hz tracking](../v5/v513.md) | No evidence on 159 scenes: 29 to 6 failures, but most of the gain came from two scenes. |
 | [5.14 · Elevated points](../v5/v514.md) | Confirmed on 191 scenes: 16 to 5 failures, none added. The last odometry round. |
 
+## 10. Deployment
+
+| Page | Question |
+|---|---|
+| [Plan](../deploy/plan.md) · [Report](../deploy/report.md) (Chinese) | Can a C++ program replace PyTorch for the diffusion planner? Yes: plans differ by at most 0.061 mm and no closed-loop outcome changes. It takes about half the time, but one of five rounds missed the registered limit. |
+| [Code and commands](../deploy/README.md) | ONNX export, C++ library and program, Docker image, and how to run every measurement. |
+
 ## Reproduce the early failure analysis
 
 First complete the [frozen transfer run](../README.md#reproduce-the-frozen-transfer-result). Run these commands from the repository root with the same paths. The lock fixes the drive split before gate selection. The last two commands reuse test examples for exploratory analysis.

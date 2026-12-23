@@ -1,5 +1,20 @@
 # Changelog
 
+## The diffusion planner in C++ · 2026-12-23
+
+The diffusion planner of round 9, exported to ONNX and run from a C++17 library. Measurements and pass rules were [committed](deploy/plan.md) before the run. [Report](deploy/report.md), in Chinese.
+
+| Rule | Result | Verdict |
+|---|---|---|
+| Plans within 1 mm of PyTorch's, same choice in 99.9% of scenes | 6,000 scenes: at most 0.061 mm apart, same choice in all | Holds |
+| Same closed loop | 9,758 clips, three seeds: mean error 0.007 mm apart, no overlap or map departure changes | Holds |
+| At most half of PyTorch's time in each of five rounds | 18.0 to 8.8 ms, ratios 0.486 to 0.525 | Missed in one round |
+| A Docker image without Python plans the same | 110 MB; 200 random scenes, at most 0.004 mm apart | Holds |
+
+- `deploy/` holds the export, the C++ library and program, the Dockerfile, the measurements and their tests.
+- A new workflow builds the C++ planner on Linux (g++), on Windows (zig and MSVC) and in Docker, and compares it with PyTorch.
+- The locked files under `src`, `experiments`, `tools` and `configs` are unchanged.
+
 ## V3 to V5 on main · 2026-12-23
 
 Three lines of work that lived on branches, with their code, tests, reports and result tables. The locked files under `src`, `experiments`, `tools` and `configs` are unchanged.

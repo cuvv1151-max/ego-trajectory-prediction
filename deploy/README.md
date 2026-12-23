@@ -1,6 +1,8 @@
 # The diffusion planner outside Python
 
-G's diffusion planner as an ONNX graph, a C++17 library and program around ONNX Runtime, and a Docker image without Python. The questions, measurements and pass rules were written before the formal run: [plan.md](plan.md) (Chinese).
+G's diffusion planner as an ONNX graph, a C++17 library and program around ONNX Runtime, and a Docker image without Python. The questions, measurements and pass rules were written before the formal run: [plan](plan.md), [report](report.md) (both in Chinese).
+
+On a laptop CPU with two threads, a plan takes 8.8 ms instead of PyTorch's 18.0 ms. Over 6,000 scenes the plans differ by at most 0.061 mm, and no closed-loop outcome changes on 9,758 clips and three seeds. The registered speed rule, at most half of PyTorch's time in each of five rounds, was missed in one round (0.525).
 
 | File | Content |
 |---|---|

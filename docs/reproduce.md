@@ -57,7 +57,9 @@ python -m experiments.verify_locks       # order and fingerprints of rounds 6a t
 python -m round9.verify                  # the same for round 9
 ~~~
 
-The last two read only git history and the files in `results/`. For each round they check three things:
+The C++ planner has its own packages and tests, listed in [deploy/README.md](../deploy/README.md).
+
+The last two commands above read only git history and the files in `results/`. For each round they check three things:
 
 1. **Order.** The plan, selection record, ingestion summary, lock and decision were each committed after the record before them. Round 6b ingested its drives before its lock, as [its protocol](singapore.md) specifies. From round 6.5 on, ingestion refuses to run until the lock is public.
 2. **Fingerprints.** Every code file and protocol text hashed by the lock matches the file committed with the lock. The lock has not been edited since.
