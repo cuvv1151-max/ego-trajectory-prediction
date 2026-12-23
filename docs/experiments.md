@@ -89,13 +89,15 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [8 · Development](round8_dev.md) | Which MPC candidate goes forward? H2, which leaves faster vehicles ahead out of the contact cost. |
 | [8 · Confirmation](round8.md) | C1 confirmed: the hold-rule MPC cuts overlap by 1.82 pp (−2.10 to −1.54) with every guardrail held. C3 rejected: R0 has 14.5 cm less error than the student but 0.58 pp more overlap. |
 
-## 6. v2: generative planning (planned)
+## 6. v2: generative planning
 
 | Page | Question |
 |---|---|
 | [v2 plan](v2_plan.md) | Can a generative planner beat the confirmed system on new sealed drives, and at what runtime cost? Module layout, data roles and phases. |
 | [v2 development](v2_dev.md) | P0: a runner that hands planners a context without the future, and vehicle tokens for a scene encoder. |
-| [Round 9 draft](round9_draft.md) | Draft comparisons for Las Vegas: replicate the hold-rule MPC, test a generative planner against it, and place PDM-Closed. Not registered. |
+| [Round 9 draft](round9_draft.md) | Draft comparisons for Las Vegas, superseded by the plan. |
+| [9 · Plan](round9_plan.md) | Does the hold-rule MPC's gain replicate in Las Vegas, does a diffusion planner beat the confirmed system on replay error, and where does PDM-Closed stand? Amendments: [archives](round9_amendment01.md), [transport](round9_amendment02.md), [scoring harness](round9_amendment03.md). [Lock](round9_lock.md). |
+| [9 · Confirmation](round9.md) | C1 confirmed: overlap −3.06 pp (−3.34 to −2.78) on 100 sealed drives, every guardrail held. C2 not confirmed: the diffusion planner has 0.151 m more replay error. |
 
 ## Reproduce the early failure analysis
 

@@ -238,6 +238,15 @@ python -m experiments.round8_confirm eval-all "$SGP"
 python -m experiments.round8_confirm report
 ~~~
 
+### Round 9: Las Vegas
+
+Plan: [round9_plan.md](round9_plan.md) · Lock: [round9_lock.md](round9_lock.md) · Report: [round9.md](round9.md). The lock and the scoring harness run only in the environment that the lock records, with `src`, `experiments`, `tools` and `configs` as locked; the round was scored at commit 5233654. The commands are in the lock page (ingest) and in [amendment 03](round9_amendment03.md) (scoring). The independent check needs shapely and pyproj, outside that environment:
+
+~~~bash
+python -m pip install numpy shapely pyproj
+python round9/recheck.py artifacts/v2/vegas_test artifacts/v2/vegas_scores /path/to/us-nv-las-vegas-strip/9.15.1915/map.gpkg results/round9_test_ingest.json results
+~~~
+
 ### Checking a finished round
 
 On a machine that holds the artifacts, `status` compares every fingerprint with the lock and counts the saved replays. Replays never overwrite. `report` can be rerun: it recomputes the same tables from the saved replays with a fixed bootstrap seed.

@@ -1,0 +1,65 @@
+{
+  "stamp": "e43a07a06ced67c507facb880f382f28e523f6c0b6e532dcfcae9f5ecbdf80fb",
+  "clips": 19941,
+  "drives": 100,
+  "verdicts": {
+    "C1": "confirmed",
+    "C2": "not confirmed",
+    "C3": "descriptive"
+  },
+  "shares_of_plans": "r0_plans, no_lane, all_zero and emergency are shares of the planning calls",
+  "runs": {
+    "G_17": {
+      "seconds": 5069.3549100997625,
+      "plans": 239292.0,
+      "r0_plans": 0.44320328301823714
+    },
+    "G_37": {
+      "seconds": 5116.465584199992,
+      "plans": 239292.0,
+      "r0_plans": 0.43438142520435286
+    },
+    "G_73": {
+      "seconds": 5043.946913599968,
+      "plans": 239292.0,
+      "r0_plans": 0.4437674473028768
+    },
+    "P": {
+      "seconds": 2871.2563717012526,
+      "plans": 239292.0,
+      "no_lane": 5.432693111345135e-05,
+      "all_zero": 0.013155475318857296,
+      "emergency": 0.006569379670026579
+    },
+    "R1_17": {
+      "seconds": 2445.933373800479,
+      "plans": 239292.0,
+      "r0_plans": 1.0
+    },
+    "R1_37": {
+      "seconds": 2053.0465090998914,
+      "plans": 239292.0,
+      "r0_plans": 1.0
+    },
+    "R1_73": {
+      "seconds": 2041.5298362000613,
+      "plans": 239292.0,
+      "r0_plans": 1.0
+    },
+    "R0_17": {
+      "seconds": 310.93928290030453,
+      "plans": 239292.0,
+      "r0_plans": 1.0
+    },
+    "R0_37": {
+      "seconds": 310.28646340046544,
+      "plans": 239292.0,
+      "r0_plans": 1.0
+    },
+    "R0_73": {
+      "seconds": 287.38367539900355,
+      "plans": 239292.0,
+      "r0_plans": 1.0
+    }
+  }
+}

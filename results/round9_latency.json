@@ -1,0 +1,37 @@
+{
+  "stamp": "e43a07a06ced67c507facb880f382f28e523f6c0b6e532dcfcae9f5ecbdf80fb",
+  "clips": 100,
+  "warmup_clips": 3,
+  "seed": 17,
+  "threads": 2,
+  "parameters": {
+    "R0_and_R1": 12832,
+    "G_diffusion": 1176514,
+    "P": 0
+  },
+  "draws": 16,
+  "diffusion_steps": 10,
+  "planning_ms": {
+    "R0_and_R1": {
+      "calls": 1200,
+      "p50": 84.29,
+      "p95": 90.66,
+      "p99": 93.87,
+      "mean": 84.61
+    },
+    "G": {
+      "calls": 1200,
+      "p50": 21.85,
+      "p95": 87.24,
+      "p99": 90.23,
+      "mean": 49.37
+    },
+    "P": {
+      "calls": 1200,
+      "p50": 7.34,
+      "p95": 10.88,
+      "p99": 13.37,
+      "mean": 7.33
+    }
+  }
+}
