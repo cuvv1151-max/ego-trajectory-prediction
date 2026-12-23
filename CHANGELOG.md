@@ -1,5 +1,18 @@
 # Changelog
 
+## Round 9 · 2026-12-23
+
+The v2 plan's confirmation on 100 sealed Las Vegas drives, 19,941 clips. [Report](docs/round9.md).
+
+| Comparison | Result | Verdict |
+|---|---|---|
+| C1: hold-rule MPC against the pursuit tracker | Box overlap −3.06 pp (−3.34 to −2.78), 7.00% to 3.94% | Confirmed |
+| C2: diffusion planner against the confirmed system | Replay error +0.151 m (+0.128 to +0.176) | Not confirmed |
+| C3: PDM-Closed against the confirmed system | Overlap −1.03 pp, replay error +1.542 m | Descriptive |
+
+- `round9/score.py` replays and scores the locked systems. `round9/recheck.py` recomputes every published number from the saved traces without the repository's metrics. `round9/describe.py` makes the per-drive tables and the figure.
+- The locked files under `src`, `experiments`, `tools` and `configs` are unchanged.
+
 ## v1.0.0 · 2026-12-16
 
 First complete release. It closes the work that the available data allows: all five confirmation rounds are reported, and `python -m experiments.verify_locks` passes for every one of them.

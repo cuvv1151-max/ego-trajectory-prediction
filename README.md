@@ -12,7 +12,8 @@ Predict **3 seconds of ego motion from 2 seconds of history** on nuScenes and nu
 - **Transfer.** A residual MLP trained only on nuScenes cut displacement error by **26.8%** against constant velocity on 9,258 nuPlan Mini windows, with weights frozen.
 - **Starting from rest.** A fixed speed switch between two start experts was confirmed on 50 Boston test drives and again on 50 Singapore drives without retraining.
 - **Calibration.** Recalibrating each seed's base model lowered replay error by **0.248 m** on 50 sealed Singapore drives. Every drive improved.
-- **Contacts.** An MPC executor that cannot leave a planned stop cut box overlap from **3.79% to 1.97%** on the last 70 untouched Singapore drives.
+- **Contacts.** An MPC executor that cannot leave a planned stop cut box overlap from **3.79% to 1.97%** on the last 70 untouched Singapore drives, and again from **7.00% to 3.94%** on 100 sealed Las Vegas drives.
+- **A generative planner.** A diffusion planner on the same MPC did not beat the confirmed planner in Las Vegas: replay error rose by **0.151 m**.
 
 ![Boston start replay comparing a weighted expert and the base gate](figures/boston.gif)
 
@@ -30,8 +31,10 @@ Predict **3 seconds of ego motion from 2 seconds of history** on nuScenes and nu
 | [7](docs/round7.md) | Does a PPO residual on the plan lower replay error? | 70 Singapore | −0.002 m (−0.012 to +0.007) | Not confirmed |
 | [8 C1](docs/round8.md) | Does a hold-rule MPC executor reduce box overlap? | last 70 Singapore | −1.82 pp (−2.10 to −1.54); every guardrail held | **Confirmed** |
 | [8 C3](docs/round8.md) | Does the calibrated switch beat the distilled student on replay error? | last 70 Singapore | −0.145 m (−0.190 to −0.100), but overlap +0.58 pp, past its 0.5 pp guardrail | Rejected |
+| [9 C1](docs/round9.md) | Does the hold-rule MPC reduce box overlap in Las Vegas too? | 100 Las Vegas | −3.06 pp (−3.34 to −2.78); every guardrail held | **Confirmed** |
+| [9 C2](docs/round9.md) | Does a diffusion planner lower replay error against the confirmed system? | 100 Las Vegas | +0.151 m (+0.128 to +0.176); guardrails held | Not confirmed |
 
-Each interval is a paired bootstrap over drives (5,000 draws) of the difference averaged over seeds 17, 37 and 73. A verdict needs the primary interval to clear its threshold **and** every guardrail (false departures, map departure, overlap, error) to hold. The numbers come straight from [results/](results/). For rounds 6.5, 7 and 8, an independent recomputation from the raw replay outputs matched every reported digit. Round 7 also stopped an MPC executor in development because it pulled held vehicles away from their stops; round 8 fixed that with the hold rule.
+Each interval is a paired bootstrap over drives (5,000 draws) of the difference averaged over seeds 17, 37 and 73. A verdict needs the primary interval to clear its threshold **and** every guardrail (false departures, map departure, overlap, error) to hold. The numbers come straight from [results/](results/). The plot covers rounds 6a to 8. For rounds 6.5 to 9, an independent recomputation from the raw replay outputs matched every reported digit. Round 7 also stopped an MPC executor in development because it pulled held vehicles away from their stops; round 8 fixed that with the hold rule.
 
 ## Current system
 
@@ -57,7 +60,7 @@ Three systems were compared on the last 70 Singapore drives (5,377 clips, three 
 | **R0** · calibrated fixed switch, pure pursuit tracker | **1.661 m** | 3.79% | 7.30% | 2.10% | 1.0× |
 | **R1** · R0 planner with the [hold-rule MPC](src/models/mpc_hold.py) (candidate H2) | 1.677 m | **1.97%** | **4.51%** | **0.55%** | 7.1× |
 
-R1 is the confirmed choice for contacts. R0 has less replay error than the student, but the registered comparison failed on overlap, so the **distilled student stays the reference policy**. The hold-rule MPC keeps the car stopped while the plan holds, and leaves vehicles ahead that are faster than the ego out of its contact cost. [Scores](results/round8_confirm_scores.csv) · [Contacts](results/round8_confirm_contacts.csv)
+R1 is the confirmed choice for contacts, in Singapore and again in [Las Vegas](docs/round9.md). R0 has less replay error than the student, but the registered comparison failed on overlap, so the **distilled student stays the reference policy**. The hold-rule MPC keeps the car stopped while the plan holds, and leaves vehicles ahead that are faster than the ego out of its contact cost. [Scores](results/round8_confirm_scores.csv) · [Contacts](results/round8_confirm_contacts.csv)
 
 ## How a confirmation works
 
@@ -167,7 +170,7 @@ python evaluate.py --config configs/boston.yaml --map /path/to/us-ma-boston/9.12
 - **Nonreactive replay.** Other vehicles follow their logs and do not react to the ego. Box overlap and first contact are simulation proxies with no fault assignment, not collisions.
 - **Annotated inputs.** Tracks and maps are ground truth; perception error is not modelled.
 - **Seeds share clips.** The three seeds replay the same clips, so the intervals resample drives, not seeds.
-- **Data used up.** All 340 Singapore drives have now served as development or sealed test data. A new confirmation needs drives that no earlier step has touched, such as another city.
+- **Data used up.** All 340 Singapore drives have served as development or sealed test data, and so have 110 Las Vegas drives. A new confirmation needs drives that no earlier step has touched. The 459 reserve drives of the Las Vegas split are still unopened.
 - **Cost.** The hold-rule MPC takes about seven times the replay time of the pursuit tracker.
 - **Custom splits.** All splits are custom splits within nuPlan Train and Mini. The numbers are not comparable with the official nuPlan planning benchmark.
 
@@ -177,11 +180,11 @@ python evaluate.py --config configs/boston.yaml --map /path/to/us-ma-boston/9.12
 
 - **Reactive traffic.** Let other vehicles respond to the ego, for example with a car-following model, and add an at-fault contact measure, so that fewer overlaps can be read as safer driving.
 - **Faster MPC.** Bring the hold-rule MPC's replay cost closer to the pursuit tracker's, then confirm that its gains hold.
-- **New sealed data.** A further confirmation needs drives that no step has touched, for example the nuPlan Train archives of another city.
+- **New sealed data.** A further confirmation needs drives that no step has touched. The Las Vegas split keeps 459 in reserve.
 
 New work goes into new modules. Files fingerprinted by a lock stay as they are, and the tests fail if their code changes.
 
-The next step is laid out in the [v2 plan](docs/v2_plan.md): a generative planner tested against the confirmed system on sealed Las Vegas drives, drafted in [round 9](docs/round9_draft.md).
+The [v2 plan](docs/v2_plan.md) led to [round 9](docs/round9.md), which tested a generative planner on 100 sealed Las Vegas drives. The hold-rule MPC was confirmed again. The diffusion planner was not: it lost most where the logged car kept its speed.
 
 ## Repository
 

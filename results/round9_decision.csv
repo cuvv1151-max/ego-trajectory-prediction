@@ -1,0 +1,14 @@
+comparison,criterion,cohort,metric,statistic,rule,value,passed
+C1,primary,all,overlap,high,< 0,-0.027794,True
+C1,G1,hold,reaches_2m,high,<= 0.015,-0.001247,True
+C1,G2,all,off_map,difference,<= 0.005,-0.004697,True
+C1,G3,all,mean_error,difference,<= 0.05,0.004422,True
+C1,G4,near,reaches_2m,difference,>= -0.02,-0.004619,True
+C1,verdict,,,,,,confirmed
+C2,primary,all,mean_error,high,< 0,0.175521,False
+C2,G1,all,overlap,difference,<= 0.005,-0.005299,True
+C2,G2,all,off_map,difference,<= 0.005,-0.009043,True
+C2,G3,hold,reaches_2m,high,<= 0.015,0.000462,True
+C2,G4,all,contact_ahead,difference,<= 0.005,0.002290,True
+C2,verdict,,,,,,not confirmed
+C3,verdict,,,,,,descriptive
