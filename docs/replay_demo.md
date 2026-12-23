@@ -1,4 +1,43 @@
-# Boston start replay
+# Replay animations
+
+Two selected clips. Each shows what a difference looks like; neither is evidence for one.
+[Las Vegas queue](#las-vegas-queue) · [Boston start](#boston-start)
+
+## Las Vegas queue
+
+[GIF](../figures/mpc.gif) | [Round 9 report](round9.md)
+
+![The pursuit tracker drives into a stopped queue, the MPC slows down behind it](../figures/mpc.gif)
+
+A test clip of round 9: drive `2021.05.20.18.55.21_veh-27`, token `3848f14bbc605be4`,
+seed 17. Both cars start at 5.7 m/s behind a stopped queue and use the same planner.
+Only the executor differs.
+
+| | Pursuit tracker (R0) | Hold-rule MPC (R1) | Recorded car |
+|---|---:|---:|---:|
+| First overlap | 4.8 s | none | |
+| Speed after six seconds | 4.2 m/s | 1.0 m/s | 1.0 m/s |
+| Distance driven | 32.7 m | 26.0 m | 23.7 m |
+| Mean error | 2.40 m | 0.96 m | |
+
+**How it was picked.** After the round was decided, from the 133 clips in which R0 first
+touches a vehicle ahead with every seed, while R1 touches nothing and stays on the map.
+The opposite happens too. Over 19,941 clips and three seeds, the MPC removed 2,107
+overlaps and added 274: 4,188 with R0, 2,355 with R1.
+
+**Reading it.** The view turns with the first heading and stays put. Boxes are the logged
+vehicles at the logged times and the 5 by 2 m ego. The line is the path of the ego's rear
+axle. A red outline marks a vehicle that the ego's box overlaps, as in the score. Other
+vehicles follow their recordings and do not react to the ego.
+
+~~~bash
+python -m pip install shapely pyproj
+python -m round9.animate artifacts/v2/vegas_test artifacts/v2/vegas_scores /path/to/us-nv-las-vegas-strip/9.15.1915/map.gpkg
+~~~
+
+It needs the ingested drives and saved replays of round 9.
+
+## Boston start
 
 [GIF](../figures/boston.gif) | [MP4](../figures/boston.mp4) | [Full development results](history57.md)
 
@@ -10,7 +49,7 @@ expert crosses that threshold. Mean position errors are 3.078 m and 0.557 m
 for this clip. Other vehicles follow recorded tracks and cannot react to the ego.
 This selected example cannot establish a population effect or the cause of a start.
 
-## Reading the display
+### Reading the display
 
 - White marks the logged future and current rear axle. Mint shows the simulated
   weighted policy. The pink outline tracks the base vehicle. At rest the bodies
@@ -34,7 +73,7 @@ This selected example cannot establish a population effect or the cause of a sta
   frame indices. Real log timestamps can differ slightly. Error uses simulation
   positions interpolated at the recorded timestamps, excluding the anchor.
 
-## Reproduce locally
+### Reproduce locally
 
 Install the project requirements and the optional video encoder package.
 Use the original experiment cache under `artifacts/joint/multicity/` with

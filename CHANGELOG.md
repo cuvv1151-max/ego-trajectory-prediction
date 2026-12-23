@@ -1,5 +1,21 @@
 # Changelog
 
+## V3 to V5 on main · 2026-12-23
+
+Three lines of work that lived on branches, with their code, tests, reports and result tables. The locked files under `src`, `experiments`, `tools` and `configs` are unchanged.
+
+| Line | Data | Main result | Verdict |
+|---|---|---|---|
+| V3: [encoders for the diffusion planner](docs/experiments.md#7-v3-encoders-and-selection-for-the-diffusion-planner) | 9,758 development clips | Temporal attention: replay error −5.7 cm in Boston, −6.2 cm in Singapore; vehicle-to-lane attention adds nothing | Exploratory |
+| V4: [camera and LiDAR perception](docs/experiments.md#8-v4-camera-and-lidar-perception) | 60 nuScenes scenes | Severe distance errors 11.4% to 7.3%; plans 0.036 m closer to those made from annotations | Confirmed |
+| V5: [tracking and LiDAR odometry](docs/experiments.md#9-v5-tracking-and-lidar-odometry) | 75 to 191 nuScenes scenes | Moving or parked +2.4 pp; gross registration failures 16 to 5; removing vehicle points and 20 Hz tracking show no evidence | Confirmed, except the last two |
+
+- **Homepage.** Both READMEs open with an overview of all lines and an [animation](docs/replay_demo.md) of the hold-rule MPC against the pursuit tracker. `round9/animate.py` draws it from the saved replays and stops if the drawing and the score disagree.
+- **Plots.** `round9/confirmations.py` adds round 9 to the forest plot of the planning confirmations.
+- **Audit.** `python -m round9.verify` checks the order and the 282 fingerprints of round 9 from git history.
+- **Las Vegas.** The [round 9 report](docs/round9.md#limits) now says which Las Vegas drives earlier studies had used.
+- **CI** also runs the tests of `v4`, `v5` and `storage`.
+
 ## Round 9 · 2026-12-23
 
 The v2 plan's confirmation on 100 sealed Las Vegas drives, 19,941 clips. [Report](docs/round9.md).

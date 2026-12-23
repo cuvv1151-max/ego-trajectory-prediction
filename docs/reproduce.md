@@ -48,18 +48,22 @@ python -m pip install -r requirements.txt
 
 ~~~bash
 python -m unittest discover -s tests     # data-free unit and regression tests, as in CI
+python -m unittest discover -s v4        # the same for perception
+python -m unittest discover -s v5        # and for tracking and odometry
 python -m experiments.figures            # transfer, failure-case and synthetic trajectory figures
-python -m experiments.plot_rounds        # figures/rounds.png from the confirmation tables
-python -m experiments.verify_locks       # order and fingerprints of every confirmation
+python -m experiments.plot_rounds        # figures/rounds.png, rounds 6a to 8
+python -m round9.confirmations           # figures/confirmations.png, with round 9
+python -m experiments.verify_locks       # order and fingerprints of rounds 6a to 8
+python -m round9.verify                  # the same for round 9
 ~~~
 
-`verify_locks` reads only git history and the files in `results/`. For each round it checks three things:
+The last two read only git history and the files in `results/`. For each round they check three things:
 
 1. **Order.** The plan, selection record, ingestion summary, lock and decision were each committed after the record before them. Round 6b ingested its drives before its lock, as [its protocol](singapore.md) specifies. From round 6.5 on, ingestion refuses to run until the lock is public.
 2. **Fingerprints.** Every code file and protocol text hashed by the lock matches the file committed with the lock. The lock has not been edited since.
 3. **Drift.** Files that differ in the working tree today are reported but not failed. The lock commit is what was tested. Today the only drift is the status line at the top of [docs/singapore.md](singapore.md), updated after the round 6b report.
 
-It needs the full history. A shallow clone (as in CI) runs only the drift check; `git fetch --unshallow` restores the rest. The test suite also fails if any code file in a confirmed round's closure changes, so a later edit cannot silently alter what was tested.
+They need the full history. A shallow clone (as in CI) runs only the drift check; `git fetch --unshallow` restores the rest. The test suite also fails if any code file in a confirmed round's closure changes, so a later edit cannot silently alter what was tested.
 
 ## Data
 

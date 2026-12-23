@@ -99,6 +99,50 @@ These seven reports use the same Boston development cohort. Run their preparatio
 | [9 · Plan](round9_plan.md) | Does the hold-rule MPC's gain replicate in Las Vegas, does a diffusion planner beat the confirmed system on replay error, and where does PDM-Closed stand? Amendments: [archives](round9_amendment01.md), [transport](round9_amendment02.md), [scoring harness](round9_amendment03.md). [Lock](round9_lock.md). |
 | [9 · Confirmation](round9.md) | C1 confirmed: overlap −3.06 pp (−3.34 to −2.78) on 100 sealed drives, every guardrail held. C2 not confirmed: the diffusion planner has 0.151 m more replay error. |
 
+## 7. v3: encoders and selection for the diffusion planner
+
+Development drives only. Nothing here is confirmed, and none of it replaced the planner that round 9 tested.
+
+| Report | Question |
+|---|---|
+| [3.1 · Temporal histories](v3_temporal.md) · [3.2 · Training](v3_training.md) | Should time be encoded before vehicles interact? Three encoders with the same data and budget. |
+| [3.3a · Open loop](v33_open.md) · [3.3b · Closed loop](v34_off_map.md) | Does temporal attention lower the error? In replay by 5.7 cm in Boston and 6.2 cm in Singapore; map departures rise in Boston. |
+| [3.4b · First departures](v34_trace.md) · [3.4c · Reranking](v34c.md) · [3.4d · All clips](v34d.md) | Was a better plan among the 16 samples, and do map and overlap costs find it? |
+| [3.5 · Who gains](v35_analysis.md) · [3.6 · Ablation](v36.md) · [3.7 · Adaptive weights](v37.md) | Which clips does reranking help? The mean gain is about 5 mm; weights that adapt to speed or risk add nothing. |
+| [3.8a](v38a.md) · [3.8b](v38b.md) · [3.8c](v38c.md) | How much could a perfect choice gain on the first plan, and how does one changed choice spread through a replay? |
+| [3.8d](v38d.md) · [3.8e](v38e.md) · [3.8f](v38f.md) · [3.8g](v38g.md) | Do better forecasts of other vehicles improve the choice? No clear gain in either city. |
+| [3.8h](v38h.md) · [3.8i](v38i.md) | Does another map cost change the plans that are chosen? |
+| [3.8j](v38j.md) · [3.8k](v38k.md) · [3.8l](v38l.md) | Why do CPU and GPU replays drift apart? In the worst clip, a contact cost switches on when a gap changes by 0.1 mm. |
+| [3.9a](v39a.md) · [3.9b](v39b.md) · [3.9c](v39c.md) · [3.9d](v39d.md) | Vehicle-to-lane attention: inputs, geometry, model and training. |
+| [3.9e · Comparison](v39e.md) | Does it help? Slightly in open loop. In replay it is 2.5 cm worse in Boston and level in Singapore. |
+
+## 8. v4: camera and LiDAR perception
+
+nuScenes, offline. The reports from 4.3 on are in Chinese. Code and commands: [v4/README.md](../v4/README.md).
+
+| Report | Question |
+|---|---|
+| [4.1 to 4.3b · Data audit, viewer, annotation](../v4/README.md) | Do images, points and poses line up, and how is a vision-language model scored blind? |
+| [4.3d, 4.4a · Image questions and detection](../v4/v43d_v44a.md) | How well does Qwen3-VL-2B answer yes-or-no questions on 36 images? 219 of 251, against 217 for the most common answer. |
+| [4.4b · Masks and points](../v4/v44b.md) · [Review](../v4/v44b_review.md) | Does a mask pick a vehicle's LiDAR points better than its box? F1 83.5% against 76.5% on 12 frames, 89.0% against 88.7% once both check depth. |
+| [4.4c · Distance](../v4/v44c.md) | Which points give the best distance to a vehicle? A gain found on 23 frames did not repeat in 4.4c2. |
+| [4.4c2 · See-through occluders](../v4/v44c2.md) | Confirmed on 60 scenes: skipping them cuts severe errors by 4.1 pp (6.7 to 2.1) and raises coverage by 3.0 pp. |
+| [4.5 · Data audit](../v4/v45_audit.md) · [Test](../v4/v45.md) | Can a perceived lead vehicle stand in for the annotated one? Confirmed on 60 scenes: plans come 0.036 m closer to those made from annotations. |
+
+## 9. v5: tracking and LiDAR odometry
+
+nuScenes, offline. The reports from 5.8 on are in Chinese; [5.12](../v5/v512.md) sums up 5.1 to 5.11 with every negative result. Code and commands: [v5/README.md](../v5/README.md).
+
+| Report | Question |
+|---|---|
+| [5.1 · Baseline](../v5/README.md) · [5.2](../v5/v52.md) · [5.3](../v5/v53.md) | Point-to-plane ICP at 20 Hz. A sparser local map and a second motion compensation both lose accuracy. |
+| [5.4](../v5/v54.md) · [5.5](../v5/v55.md) · [5.6](../v5/v56.md) | Can revisits correct drift? No scene of the 850 returns to its own path, so loop closing cannot be tested on real loops. |
+| [5.7 · Boxes from a vision-language model](../v5/v57.md) | Can they select points to remove? Usable answers for 30 of 72 images; stopped. |
+| [5.8 · Tracking](../v5/v58.md) | Confirmed on 75 scenes: tracking tells moving from parked vehicles 2.4 pp better than two frames do, and LiDAR odometry can stand in for the reference poses. The gain for the lead vehicle is real but only 3.7 mm. |
+| [5.9 to 5.11 · Failure check, vehicle removal](../v5/v59.md) | Confirmed on 85 scenes: the check cuts gross failures from 35 to 20. No evidence that removing vehicle points helps. |
+| [5.13 · 20 Hz tracking](../v5/v513.md) | No evidence on 159 scenes: 29 to 6 failures, but most of the gain came from two scenes. |
+| [5.14 · Elevated points](../v5/v514.md) | Confirmed on 191 scenes: 16 to 5 failures, none added. The last odometry round. |
+
 ## Reproduce the early failure analysis
 
 First complete the [frozen transfer run](../README.md#reproduce-the-frozen-transfer-result). Run these commands from the repository root with the same paths. The lock fixes the drive split before gate selection. The last two commands reuse test examples for exploratory analysis.

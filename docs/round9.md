@@ -165,6 +165,6 @@ It checks what was made of the replays. The replays themselves ran once, in the 
 
 ## Limits
 
-- **Held-out drives, not an unseen city.** The plan asks for a check of every upstream training and selection manifest before claiming transfer to a new city. That has not been done, so no such claim is made.
+- **Held-out drives, not an unseen city.** The plan asks for a check of every upstream training and selection manifest before claiming transfer to a new city. That claim does not hold: 25 Las Vegas drives, all from nuPlan Mini, had been used before. Six tested the frozen [MLP](experiment_report.md); 19 selected and tested an early [low-speed gate](learned_gate.md) that no system here uses. The [split](../results/round9_split.json) excluded all 25. None of the systems was trained on Las Vegas logs: their models come from nuScenes, Pittsburgh and Boston.
 - **Log replay.** Other vehicles follow their recordings. Box overlap is a simulation proxy without fault, not a collision, and nothing here ranks the systems on the official nuPlan benchmark.
 - **One diffusion planner was tested.** G was picked among nine candidates on two reused development sets. Another one might do better or worse.
