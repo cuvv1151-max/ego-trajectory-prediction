@@ -42,7 +42,7 @@ jobs:
 
       - name: Check Python syntax and CLI imports
         run: |
-          python -m compileall -q src experiments round9 v3 v39 v3_reports v4 v5 storage tests train.py evaluate.py visualize.py
+          python -m compileall -q src experiments round9 v3 v39 v3_reports v4 v5 v6 storage tests train.py evaluate.py visualize.py
           python train.py --help
           python evaluate.py --help
           python visualize.py --help
@@ -54,4 +54,5 @@ jobs:
         run: |
           python -m unittest discover -s v4
           python -m unittest discover -s v5
+          python -m unittest discover -s v6 -t .
           python -m unittest discover -s storage
