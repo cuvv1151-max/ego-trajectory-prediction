@@ -27,7 +27,8 @@ cmake -S deploy/cpp -B build && cmake --build build --config Release && ctest --
 build/ego_planner --runtime libonnxruntime.so --model planner.onnx --scenes FOLDER --out FOLDER --threads 2 --rounds 3
 
 docker build -t ego-planner deploy/cpp
-docker run --rm -v "$PWD/work:/work" ego-planner --model /work/planner.onnx --scenes /work/scenes --out /work/out
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/work:/work" ego-planner \
+  --model /work/planner.onnx --scenes /work/scenes --out /work/out
 ~~~
 
 `native.write_scenes` writes the scene folder. The program saves all sixteen plans and the chosen one of every scene, and prints its load time and latency percentiles.

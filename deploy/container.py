@@ -6,6 +6,7 @@
 The weights of G are not in the repository. The model here is G's network with random weights, planning random scenes.
 """
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -42,9 +43,10 @@ def main(image):
         folder = Path(tmp).resolve()
         export(model, folder/"planner.onnx")
         write_scenes(folder/"scenes", samples, table, keys, SAMPLES)
-        run = subprocess.run(["docker", "run", "--rm", "-v", f"{folder}:/work", image, "--model", "/work/planner.onnx",
-                              "--scenes", "/work/scenes", "--out", "/work/out", "--threads", "2", "--rounds", "3"],
-                             check=True, capture_output=True, text=True)
+        user = ["--user", f"{os.getuid()}:{os.getgid()}"] if hasattr(os, "getuid") else []  # who then owns the plans
+        run = subprocess.run(["docker", "run", "--rm", *user, "-v", f"{folder}:/work", image, "--model",
+                              "/work/planner.onnx", "--scenes", "/work/scenes", "--out", "/work/out", "--threads", "2",
+                              "--rounds", "3"], check=True, capture_output=True, text=True)
         plans, chosen = np.load(folder/"out/plans.npy"), np.load(folder/"out/chosen.npy")
     size = subprocess.run(["docker", "image", "inspect", "--format", "{{.Size}}", image], check=True,
                           capture_output=True, text=True).stdout
