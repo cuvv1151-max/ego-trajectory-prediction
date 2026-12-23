@@ -1,7 +1,11 @@
-"""Read-only retrieval of partial V5.7 outputs. Never turn failures into empty detections."""
+"""Read-only retrieval of partial V5.7 outputs. Never turn failures into empty detections.
+
+    python -m v5.recover57 root@HOST PORT     # as for v5/launch57.py
+"""
 import hashlib
 import json
 import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 from tempfile import mkdtemp
@@ -43,7 +47,7 @@ def audit(folder,tasks):
     return dict(counts=dict(counts),samples=samples,records=rows)
 
 
-def main():
+def main(host,port):
     src = ROOT/'v57_gpu.zip'
     digest = hashlib.sha256(src.read_bytes()).hexdigest()[:16]
     if digest != '7c912ad8bd2ed781':
@@ -53,8 +57,7 @@ def main():
         raise ValueError('Expected 72 tasks')
     dest = Path(mkdtemp(prefix='recovery_',dir=ROOT))
     print('Saving original files in',dest,flush=True)
-    subprocess.run(['scp','-P','15893','-r',
-        f'root@connect.bjb1.seetacloud.com:/root/v57_{digest}/predictions',str(dest)],check=True)
+    subprocess.run(['scp','-P',str(int(port)),'-r',f'{host}:/root/v57_{digest}/predictions',str(dest)],check=True)
     report = audit(dest/'predictions',tasks)
     (dest/'audit.json').write_text(json.dumps(report,indent=2),encoding='utf8')
     print('Counts:',report['counts'])
@@ -66,4 +69,6 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    if len(sys.argv)!=3:
+        raise SystemExit(__doc__)
+    main(*sys.argv[1:])
