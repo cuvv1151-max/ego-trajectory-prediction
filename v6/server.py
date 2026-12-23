@@ -128,7 +128,7 @@ def tables(archive, wanted=('category', 'log', 'sample', 'sample_data', 'object_
     with tarfile.open(archive, 'r|*', bufsize=1 << 20) as tar:
         for member in tar:
             folder, _, name = member.name.rpartition('/')
-            split, table = folder.rpartition('v1.0-')[2], name.removesuffix('.json')
+            split, table = folder.rpartition('v1.0-')[2], Path(name).stem
             if split in out and table in wanted:
                 rows = json.load(tar.extractfile(member))
                 out[split][table] = [r for r in rows if r['is_key_frame']] if table == 'sample_data' else rows
@@ -252,7 +252,7 @@ def prepare(work):
     def jobs():
         with tarfile.open(work/'nuimages-v1.0-all-samples.tgz', 'r|*', bufsize=1 << 20) as tar:
             for member in tar:
-                image = todo.pop(member.name.removeprefix('./'), None)
+                image = todo.pop(member.name.lstrip('./'), None)
                 if image is not None:
                     yield out, image, tar.extractfile(member).read()
     kept = dropped = 0
@@ -388,7 +388,8 @@ def report(work):
                              ultralytics=ultralytics.__version__, cores=cores(),
                              gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)
     save(work/'report.json', record)
-    files = {f: work/f for f in ('timing.json', 'report.json')} | {'prepare.json': work/'set/prepare.json'}
+    files = {'timing.json': work/'timing.json', 'report.json': work/'report.json',
+             'prepare.json': work/'set/prepare.json'}
     for name, run in runs.items():
         files.update({f'{name}/{f}': run/f for f in ('args.yaml', 'results.csv', 'done.json', 'weights/best.pt')})
     with zipfile.ZipFile(work/'v6_results.zip.part', 'w', zipfile.ZIP_DEFLATED) as z:
@@ -424,6 +425,9 @@ def check(work):
         raise SystemExit('Less than 15 GB free')
     if not gpu:
         raise SystemExit('No GPU: start the server with its GPU')
+    import numpy as np
+    model = ultralytics.YOLO(str(target))       # packages that do not fit together fail here and not at night
+    model.predict(np.zeros((360, 640, 3), np.uint8), device=0, verbose=False)
     for name, size in ARCHIVES.items():
         have = (work/name).stat().st_size if (work/name).exists() else 0
         print(f'{name}: {100*have/size:.0f}% downloaded', flush=True)
