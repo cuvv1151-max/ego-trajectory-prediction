@@ -18,6 +18,7 @@ import tempfile
 import time
 import zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -26,7 +27,7 @@ OUT = Path('artifacts/v6')
 COCO = Path('artifacts/v44a/yolo26n-seg.pt')
 SEEDS = (17, 37, 73)
 LOW = .10                       # the lowest candidate threshold
-JOBS, THREADS = 4, 4            # scenes at a time, threads for each
+JOBS = 10                       # scenes at a time, one thread each: the results do not depend on it, the speed does
 HERE, THERE = {0: 'car', 1: 'truck', 2: 'bus'}, {2: 'car', 7: 'truck', 5: 'bus'}  # class numbers of B, of COCO
 
 # arm: weights, input size, classes
@@ -76,19 +77,20 @@ def load(arm):
         os.environ.update(YOLO_OFFLINE='true', YOLO_CONFIG_DIR=str((OUT/'config').resolve()))
         import torch
         import ultralytics
-        torch.set_num_threads(THREADS)
-        weights, _, classes = ARMS[arm]
+        weights, size, classes = ARMS[arm]
         model = ultralytics.YOLO(str(weights))
         if model.task != 'segment' or any(model.names[k] != v for k, v in classes.items()):
             raise SystemExit(f'{weights} is not the expected model')
-        _models[arm] = model
+        _models[arm] = lambda image: model.predict(
+            image, save=False, verbose=False, device='cpu', imgsz=size, conf=LOW, iou=.7, classes=list(classes),
+            retina_masks=True)[0]
+        _models[arm](np.zeros((900, 1600, 3), np.uint8))
+        torch.set_num_threads(1)                # only now: the first image makes the library choose up to 8
     return _models[arm]
 
 
 def detect(arm, image):
-    _, size, classes = ARMS[arm]
-    return load(arm).predict(str(image), save=False, verbose=False, device='cpu', imgsz=size, conf=LOW, iou=.7,
-                             classes=list(classes), retina_masks=True)[0]
+    return load(arm)(str(image))
 
 
 def scene_vehicles(arm, name, tasks):
@@ -148,7 +150,7 @@ def run(split, arms=()):
         return
     load(todo[0][0])                            # writes the settings file before the others look for it
     start = time.time()
-    pool = ProcessPoolExecutor(JOBS)
+    pool = ProcessPoolExecutor(JOBS, get_context('spawn'))
     try:
         for n, future in enumerate(as_completed([pool.submit(one, *t) for t in todo]), 1):
             future.result()
@@ -160,13 +162,16 @@ def run(split, arms=()):
         pool.shutdown(cancel_futures=True)      # after an error or Ctrl+C, do not start the remaining scenes
 
 
-def measure(images=100, warm=5):
+def measure(images=100, warm=5, threads=4):
     """Median time per image, one arm after the other, on development images with nothing else running."""
+    import torch
     root = Path(SETS['part08a'][1])
     files = [root/'v57/pilot'/image for tasks in views('part08a').values() for _, _, image in tasks]
     files = files[::len(files)//images][:images]
-    out = dict(images=images, threads=THREADS)
+    out = dict(images=images, threads=threads)
     for arm in ('A', 'B17', 'C'):
+        load(arm)
+        torch.set_num_threads(threads)
         for f in files[:warm]:
             detect(arm, f)
         spent = []
