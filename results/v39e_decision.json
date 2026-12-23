@@ -1,0 +1,35 @@
+{
+  "rule": "docs/v39e.md: in both cities overlap and off-map estimates at most +0.005 and +0.005, hold reaches_2m upper bound at most +0.015, and a two-city mean error more than 0.005 m below attention's",
+  "checks": {
+    "boston": {
+      "overlap": true,
+      "off_map": true,
+      "hold_departure": true
+    },
+    "singapore": {
+      "overlap": true,
+      "off_map": true,
+      "hold_departure": true
+    }
+  },
+  "mean_error": {
+    "boston": {
+      "reference": 1.4948810216435824,
+      "candidate": 1.520196616878421
+    },
+    "singapore": {
+      "reference": 1.7095993386869952,
+      "candidate": 1.7089742736171472
+    }
+  },
+  "two_city_mean": {
+    "reference": 1.6022401801652888,
+    "candidate": 1.614585445247784
+  },
+  "within_margins": true,
+  "lower_by_margin": false,
+  "adopted": false,
+  "decision": "attention stays",
+  "inputs": "aa424b25d67c85d9582888869d4e98698b3fca5e38e793974f9243bde62de2b9",
+  "results_sha256": "43a0b725f2680810101dc5ab5327dddfccebed64d03640e781ac44b7714daaa3"
+}

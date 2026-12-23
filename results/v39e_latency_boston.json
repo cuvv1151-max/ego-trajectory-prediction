@@ -1,0 +1,50 @@
+{
+  "set": "boston",
+  "clips": 100,
+  "warmup_clips": 3,
+  "seed": 17,
+  "threads": 2,
+  "machine": {
+    "python": "3.13.5",
+    "torch": "2.15.0+cpu",
+    "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "cpus": 16
+  },
+  "minutes": 4.4,
+  "attention": {
+    "total": {
+      "calls": 1200,
+      "mean": 87.15,
+      "median": 53.11,
+      "p90": 167.1,
+      "p99": 192.82,
+      "max": 216.46
+    },
+    "model": {
+      "calls": 735,
+      "mean": 43.89,
+      "median": 44.12,
+      "p90": 53.4,
+      "p99": 59.84,
+      "max": 66.83
+    }
+  },
+  "map_attention": {
+    "total": {
+      "calls": 1200,
+      "mean": 92.61,
+      "median": 59.02,
+      "p90": 174.35,
+      "p99": 204.35,
+      "max": 220.75
+    },
+    "model": {
+      "calls": 729,
+      "mean": 48.13,
+      "median": 48.23,
+      "p90": 58.9,
+      "p99": 69.84,
+      "max": 137.22
+    }
+  }
+}
