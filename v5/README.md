@@ -98,10 +98,17 @@ python -m v5.odom513 --split test
 python -m v5.eval513 --split test         # the three pre-registered decisions
 ~~~
 
-## V5.14: choosing registrations by elevated-point overlap
+# V5.14 Choosing registrations by elevated-point overlap (last LiDAR-odometry round)
 
-Design, development record and frozen parameters: [v514.md](v514.md). LiDAR archives of parts 02, 04 and 07 and the V4.1 metadata; no GPU. Offline diagnosis only, and the last LiDAR-odometry round.
+Design, development, frozen rules and test report: v5/v514.md. LiDAR archives and metadata only.
+Development: parts 05, 03 and 06; test: parts 02, 04 and 07 (191 scenes). Both decisions hold: gross failures
+fall from 16 to 5 with keyframes only (K) and to 3 with the 20 Hz sweeps (V), with none added.
 
-    python -m v5.scans514 --archives E:\nuscene
-    python -m v5.odom514 --split test
-    python -m v5.eval514 --split test
+~~~powershell
+python -m v5.scans514 --archives E:\nuscene    # checks results/v514_freeze.json first
+python -m v5.odom514 --split test
+python -m v5.eval514 --split test              # the two pre-registered decisions
+python -m v5.odom514 --split dev
+python -m v5.eval514 --split dev
+python -m v5.plot514                           # figures/v5_odometry.png, from the committed results
+~~~
