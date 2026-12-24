@@ -195,6 +195,7 @@ class Chain(unittest.TestCase):
             self.assertEqual(out[light]['A']['missed_without_box'], 1)
             for arm in ('B17', 'B37', 'B73', 'C'):
                 self.assertEqual((out[light][arm]['recall']['value'], out[light][arm]['precision']['value']), (1, 1))
+            self.assertEqual(out[light]['B']['recall'], dict(value=1, low=1, high=1))
         self.assertEqual(out['decisions']['N'] | dict(limit=0), dict(
             light='night', measure='recall', limit=0, value=.5, low=.5, high=.5, holds=True))
         self.assertTrue(all(d['holds'] for d in out['decisions'].values()))

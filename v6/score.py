@@ -286,6 +286,7 @@ def describe(data, counts, thresholds):
                 recall_near=c['tp_near']/max(c['gt_near'], 1), recall_far=c['tp_far']/max(c['gt_far'], 1),
                 box=inside/max(c['gt'], 1), found_with_box=both/max(inside, 1),
                 missed_without_box=(missed - (inside - both))/max(missed, 1))
+        out[light]['B'] = {m: interval(counts, B, (), scenes, m) for m in ('recall', 'precision')}   # mean of the seeds
     night = data.scenes('night')
     for measure in ('recall', 'precision'):
         for light in ('day', 'night'):
@@ -319,10 +320,10 @@ def test():
     write('v6_scenes.csv', [dict(scene=s, light=data.light[s], log=data.log[s], arm=a, threshold=thresholds[a],
                                  **counts[a][s]) for a in ARMS for s in data.order])
     for light in ('night', 'day'):
-        for arm in ARMS:
+        for arm in (*ARMS, 'B'):
             r = result[light][arm]
-            print(f'{light:5} {arm:3} above {thresholds[arm]:.2f}: recall {100*r["recall"]["value"]:5.1f}%, precision '
-                  f'{100*r["precision"]["value"]:5.1f}%')
+            print(f'{light:5} {arm:3} above {thresholds[arm if arm in ARMS else B[0]]:.2f}: '
+                  f'recall {100*r["recall"]["value"]:5.1f}%, precision {100*r["precision"]["value"]:5.1f}%')
     for name, d in decisions.items():
         print(f'{name:2} {d["light"]:5} {d["measure"]:9} B - A {100*d["value"]:+.1f} points '
               f'[{100*d["low"]:+.1f}, {100*d["high"]:+.1f}], needed > {100*d["limit"]:+.0f}: '

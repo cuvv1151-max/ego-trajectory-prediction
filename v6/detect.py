@@ -167,8 +167,8 @@ def measure(images=100, warm=5, threads=4):
     import torch
     root = Path(SETS['part08a'][1])
     files = [root/'v57/pilot'/image for tasks in views('part08a').values() for _, _, image in tasks]
-    files = files[::len(files)//images][:images]
-    out = dict(images=images, threads=threads)
+    files = files[::max(len(files)//images, 1)][:images]
+    out = dict(images=len(files), threads=threads)
     for arm in ('A', 'B17', 'C'):
         load(arm)
         torch.set_num_threads(threads)
