@@ -171,8 +171,9 @@ def state():
 
 
 def dev():
-    if FREEZE.exists():
-        raise SystemExit(f'{FREEZE} exists; the thresholds are chosen once')
+    if FREEZE.exists():                         # so that a stopped chain of commands can simply be started again
+        print(f'{FREEZE} exists, the thresholds are chosen once and stay:', verify())
+        return
     data = Data(SPLITS['dev'])
     same = unchanged(data)
     rows = curve(data, 'dev')

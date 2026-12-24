@@ -152,6 +152,12 @@ class Chain(unittest.TestCase):
             self.addCleanup(patch.stop)
         detect._frames.clear()
         detect.night()
+        last = next(Path(root).glob('v57/*/CAM_FRONT.npz'))      # as if stopped while writing this file
+        last.write_bytes(b'cut short')
+        Path(root, 'done.txt').unlink()
+        detect.night()
+        with np.load(last) as f:
+            self.assertIn('uv', f)
         shutil.copytree(base, 'artifacts/day')      # the same drives once more, called day
         for f, old, new in (('manifest.jsonl', 'scene-', 'day-'), ('meta/scene.json', 'scene-', 'day-'),
                             ('meta/scene.json', 'Night', 'Sunny')):
@@ -184,8 +190,8 @@ class Chain(unittest.TestCase):
             self.assertEqual(frozen['same_as_before'], dict(keyframes=4*FRAMES, different=0))
             self.assertEqual(frozen['chosen']['B'], dict(threshold=.15, margin=0., rule_met=True))   # .10 adds the wall
             self.assertEqual(frozen['chosen']['C'], dict(threshold=.1, margin=0., rule_met=True))
-            with self.assertRaises(SystemExit):
-                score.dev()                                                  # thresholds are chosen once
+            score.dev()                                                      # thresholds are chosen once
+            self.assertEqual(json.loads(score.FREEZE.read_bytes()), frozen)
             self.windows()
             score.test()
         out = json.loads(Path('results/v6_test.json').read_bytes())

@@ -219,6 +219,9 @@ def unpack(name, scenes):
         raise SystemExit('Less than 8 GB free on this drive')
     print(f'{name}: unpacking {ARCHIVES[name]}', flush=True)
     extract(rows, root, ARCHIVES[name], cal)
+    last = max(root.glob('v57/*/CAM_*.npz'), key=lambda f: f.stat().st_mtime, default=None)
+    if last:
+        last.unlink()                           # an earlier run was stopped, perhaps while it wrote this file
     project(rows, root, cal)
     done.write_text(f'{len(rows)} keyframes\n', encoding='utf8')
 
