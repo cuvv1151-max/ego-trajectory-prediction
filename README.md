@@ -24,6 +24,7 @@ Its main results are **pre-registered tests**: the decision rule and the code ar
 | **Control** | MPC that cannot leave a planned stop | Box overlap **3.79% → 1.97%** in Singapore, **7.00% → 3.94%** in Las Vegas | Confirmed twice ([8](docs/round8.md), [9](docs/round9.md)) |
 | **Generative planning** | Route-conditioned diffusion planner on a scene Transformer | Replay error **0.151 m higher** than the confirmed planner's | Not confirmed ([9](docs/round9.md)) |
 | **Perception** | Distance to each vehicle from camera masks and LiDAR points; lead vehicle for the predictor | Severe distance errors **11.4% → 7.3%**; the perceived lead vehicle moves the plan **0.036 m** towards the one made from annotations | Confirmed ([V4.4](v4/v44c2.md), [V4.5](v4/v45.md)) |
+| **Detector fine-tuning** | YOLO26n-seg trained on 66,736 nuImages images with a third of each epoch at night, three seeds | Vehicles found at night **50.4% → 57.1%** on 81 unseen scenes, with fewer false ones | Not confirmed: the lower bound of the gain is +4.6 pp, and more than +5 was asked ([V6](v6/report.md)) |
 | **Tracking and odometry** | Kalman tracker with ego-motion compensation, LiDAR odometry | Moving and parked vehicles told apart **2.4 pp** better; gross registration failures **16 → 5** | Confirmed ([V5.8](v5/v58.md), [V5.14](v5/v514.md)), offline only |
 | **Deployment** | The diffusion planner as an ONNX graph in a C++17 program, and a Docker image without Python | Same plans to within **0.1 mm** and the same closed loop; one plan in **8.8 ms instead of 18.0 ms** | Equivalence rules held, the speed rule narrowly missed ([report](deploy/report.md), Chinese) |
 
@@ -91,11 +92,13 @@ The planning rounds use annotated vehicles. These tests ask how much of that sen
 | [V5.10, V5.11](v5/v59.md) | Does removing vehicle points make registration more accurate? | 85 | all vehicles −0.2 mm (−1.9 to +1.6), moving ones −0.7 mm (−2.3 to +0.1) | Not confirmed |
 | [V5.13](v5/v513.md) | Does tracking on 20 Hz sweeps prevent gross failures? | 159 | −0.37 pp (−0.95 to +0.02), 29 to 6 | Not confirmed |
 | [V5.14](v5/v514.md) | Does starting from the last motion, with a check on elevated points, prevent them? | 191 | −0.15 pp (−0.26 to −0.05), 16 to 5 | **Confirmed** |
+| [V6](v6/report.md) | Does fine-tuning the detector on nuImages find at least 5 pp more of the vehicles at night? | 81 night, 85 day | +6.7 pp (+4.6 to +9.0), 50.4% to 57.1%; all three guardrails held | Not confirmed |
 
 Intervals resample whole scenes (10,000 draws). A severe distance error exceeds both 1.5 m and 15% of the distance. A gross registration failure is off by more than 0.5 m or 1° between two keyframes, half a second apart.
 
 - **Where it helps.** On windows with a lead vehicle, the perceived one recovers 85% of the accuracy that the annotated one adds (descriptive). The effect on plans repeated on the 75 scenes of V5.8.
-- **Where it does not.** The detector finds a third of the vehicles at night, against 63% by day. The odometry can fail for several frames at the start of a scene and gives no warning, so it is not connected to localization.
+- **Night is harder.** On the test scenes of V6 the detector in use finds 50% of the vehicles at night, against 59% by day. The fine-tuned one finds more at night and reports fewer false vehicles day and night, but its gain missed the limit set beforehand, so it does not replace the present one. A larger input image without training made the night worse.
+- **Where it does not help.** The odometry can fail for several frames at the start of a scene and gives no warning, so it is not connected to localization.
 - **A vision-language model added little.** Qwen3-VL-2B answered 219 of 251 image questions correctly, against 217 for always giving each question's most common answer ([V4.3](v4/v43d_v44a.md)). Asked for boxes, it gave a usable answer for 30 of 72 images ([V5.7](v5/v57.md)).
 
 ## Deployment
@@ -236,6 +239,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests     # data-free tests, as in CI
 python -m unittest discover -s v4        # the same for perception
 python -m unittest discover -s v5        # and for tracking and odometry
+python -m unittest discover -s v6 -t .   # and for the night detector
 python -m experiments.figures            # transfer and failure-case figures from bundled tables
 python -m round9.confirmations           # figures/confirmations.png from the confirmation tables
 python -m experiments.verify_locks       # order and fingerprints of rounds 6a to 8
@@ -265,21 +269,21 @@ python train.py --config configs/start_expert.yaml
 python evaluate.py --config configs/boston.yaml --map /path/to/us-ma-boston/9.12.1817/map.gpkg
 ~~~
 
-The perception and odometry tests need nuScenes v1.0-trainval keyframes and LiDAR archives. Their commands are in [v4/README.md](v4/README.md) and [v5/README.md](v5/README.md).
+The perception and odometry tests need nuScenes v1.0-trainval keyframes and LiDAR archives. Their commands are in [v4/README.md](v4/README.md) and [v5/README.md](v5/README.md). The night detector also needs nuImages and a GPU for the training ([v6/report.md](v6/report.md)).
 
 ## Limitations
 
 - **Nonreactive replay.** Other vehicles follow their logs and do not react to the ego. Box overlap and first contact are simulation proxies with no fault assignment, not collisions.
 - **Annotated inputs.** Vehicles and maps are ground truth in every closed-loop round. Perceived lead vehicles were tested in open loop only.
 - **Seeds share clips.** The three seeds replay the same clips, so the intervals resample drives, not seeds.
-- **Data used up.** All 340 Singapore drives have served as development or sealed test data, and so have 110 Las Vegas drives. A new confirmation needs drives that no earlier step has touched. The 459 reserve drives of the Las Vegas split are still unopened. The nuScenes scenes of the V4 and V5 tests are used up as well.
+- **Data used up.** All 340 Singapore drives have served as development or sealed test data, and so have 110 Las Vegas drives. A new confirmation needs drives that no earlier step has touched. The 459 reserve drives of the Las Vegas split are still unopened. The nuScenes scenes of the V4 to V6 tests are used up as well, and none of the annotated night scenes is left for a new test.
 - **Las Vegas is not an unseen city.** Two early studies had used 25 of its drives, from nuPlan Mini. Round 9 excluded them, and none of its systems was trained on Las Vegas logs.
 - **Cost.** The hold-rule MPC takes about seven times the replay time of the pursuit tracker.
 - **Custom splits.** All splits are custom splits within nuPlan Train and Mini. The numbers are not comparable with the official nuPlan planning benchmark.
 
 ## Status and next steps
 
-**December 2026.** Rounds 6a to 9 are reported and both lock audits pass. The LiDAR odometry line is closed with V5.14, and the diffusion planner runs from C++. See the [changelog](CHANGELOG.md). Open directions, each of which would need a new plan and lock:
+**December 2026.** Rounds 6a to 9 are reported and both lock audits pass. The LiDAR odometry line is closed with V5.14, the diffusion planner runs from C++, and V6 has tested a detector fine-tuned for the night. See the [changelog](CHANGELOG.md). Open directions, each of which would need a new plan and lock:
 
 - **Reactive traffic.** Let other vehicles respond to the ego, for example with a car-following model, and add an at-fault contact measure, so that fewer overlaps can be read as safer driving.
 - **Faster MPC.** Bring the hold-rule MPC's replay cost closer to the pursuit tracker's, then confirm that its gains hold.
@@ -296,12 +300,12 @@ New work goes into new modules. Files fingerprinted by a lock stay as they are, 
 | [configs/](configs/) | YAML for the defaults, the start expert, Boston replay and the Singapore protocol |
 | [round9/](round9/) · [tools/](tools/) | Round 9: scoring, independent recomputation, history audit and figures · split, lock and ingestion |
 | [v3/](v3/) · [v39/](v39/) · [v3_reports/](v3_reports/) | Encoders for the diffusion planner and their development studies |
-| [v4/](v4/) · [v5/](v5/) | Camera and LiDAR perception · tracking and LiDAR odometry, each with its reports and tests |
+| [v4/](v4/) · [v5/](v5/) · [v6/](v6/) | Camera and LiDAR perception · tracking and LiDAR odometry · fine-tuning the detector for the night, each with its reports and tests |
 | [deploy/](deploy/) | The diffusion planner outside Python: ONNX export, C++ library and program, Dockerfile, plan and report |
-| [tests/](tests/) | 122 data-free test modules; `v4`, `v5`, `storage` and `deploy` hold 27 more. CI runs them all |
+| [tests/](tests/) | 122 data-free test modules; `v4`, `v5`, `v6`, `storage` and `deploy` hold 30 more. CI runs them all |
 | [docs/](docs/experiments.md) | About 100 reports, plans and protocols, indexed in the [experiment guide](docs/experiments.md) |
 | [results/](results/) · [figures/](figures/) | Reference tables, lock records and figures |
 
 ## Acknowledgements and license
 
-The experiments use [nuScenes](https://www.nuscenes.org/nuscenes) (Caesar et al., CVPR 2020) and [nuPlan](https://www.nuscenes.org/nuplan) (Caesar et al., arXiv:2106.11810). The datasets are not included and are distributed under their own terms, which may also apply to the derived tables and figures here. V4 uses Ultralytics YOLO26n-seg and Qwen3-VL-2B; their weights are not included either. The code is released under the [MIT License](LICENSE).
+The experiments use [nuScenes](https://www.nuscenes.org/nuscenes) and [nuImages](https://www.nuscenes.org/nuimages) (Caesar et al., CVPR 2020) and [nuPlan](https://www.nuscenes.org/nuplan) (Caesar et al., arXiv:2106.11810). The datasets are not included and are distributed under their own terms, which may also apply to the derived tables and figures here. V4 to V6 use Ultralytics YOLO26n-seg, and V4 and V5 also Qwen3-VL-2B. Their weights are not included either, nor are those that V6 fine-tuned on nuImages. The code is released under the [MIT License](LICENSE).

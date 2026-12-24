@@ -50,6 +50,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests     # data-free unit and regression tests, as in CI
 python -m unittest discover -s v4        # the same for perception
 python -m unittest discover -s v5        # and for tracking and odometry
+python -m unittest discover -s v6 -t .   # and for the night detector
 python -m experiments.figures            # transfer, failure-case and synthetic trajectory figures
 python -m experiments.plot_rounds        # figures/rounds.png, rounds 6a to 8
 python -m round9.confirmations           # figures/confirmations.png, with round 9

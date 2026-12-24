@@ -1,5 +1,21 @@
 # Changelog
 
+## A detector fine-tuned for the night · 2026-12-24
+
+YOLO26n-seg, used since V4.4 with its COCO weights, fine-tuned on nuImages with three seeds. The rules were [committed](v6/plan.md) before the training data were downloaded. [Report](v6/report.md), in Chinese.
+
+| Rule: lower end of the 95% interval, fine-tuned minus present model | Result | Verdict |
+|---|---|---|
+| Night recall above +5 pp, 81 unseen scenes | +6.7 pp (+4.6 to +9.0), 50.4% to 57.1% | Missed |
+| Night precision above −3 pp | +2.7 pp (+1.1 to +4.1) | Holds |
+| Day recall above −2 pp, 85 scenes | −0.7 pp (−1.3 to −0.2) | Holds |
+| Day precision above −3 pp | +4.3 pp (+3.5 to +5.2) | Holds |
+
+- The present model stays in use. A 1280-pixel input without training loses 8.8 pp of recall at night.
+- Both homepages said that the detector finds a third of the vehicles at night. That came from 14 scenes of one log. On 81 other night scenes it finds half.
+- `v6/` holds the preparation of nuImages, the training, the detection and scoring on the PC, and their tests, which CI runs.
+- The locked files under `src`, `experiments`, `tools` and `configs` are unchanged.
+
 ## The diffusion planner in C++ · 2026-12-23
 
 The diffusion planner of round 9, exported to ONNX and run from a C++17 library. Measurements and pass rules were [committed](deploy/plan.md) before the run. [Report](deploy/report.md), in Chinese.

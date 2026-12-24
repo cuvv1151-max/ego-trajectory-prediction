@@ -24,6 +24,7 @@
 | **控制** | 不会离开规划停车点的 MPC | 车框重叠率：新加坡 **3.79% → 1.97%**，Las Vegas **7.00% → 3.94%** | 两次确认（[8](round8.md)、[9](round9.md)） |
 | **生成式规划** | 以路线为条件的扩散规划器，用 Transformer 编码场景 | 回放误差比已确认的规划器**高 0.151 米** | 未确认（[9](round9.md)） |
 | **感知** | 用相机分割掩码和激光点估计每辆车的距离，并把前车交给预测器 | 严重距离错误 **11.4% → 7.3%**；接入感知前车后，规划向“用标注前车”的规划靠近 **0.036 米** | 确认（[V4.4](../v4/v44c2.md)、[V4.5](../v4/v45.md)） |
+| **检测模型微调** | 用 66,736 张 nuImages 图片训练 YOLO26n-seg，每轮三分之一是夜间图片，三个种子 | 81 个没用过的夜间场景里，找到的车从 **50.4% 升到 57.1%**，误检更少 | 未确认：提升的区间下界是 +4.6 个百分点，事先要求超过 +5（[V6](../v6/report.md)） |
 | **跟踪与里程计** | 带自车运动补偿的卡尔曼跟踪，激光里程计 | 判断车辆是动是停的准确率 **+2.4 个百分点**；粗大配准失败 **16 → 5 次** | 确认（[V5.8](../v5/v58.md)、[V5.14](../v5/v514.md)），仅限离线 |
 | **部署** | 把扩散规划器导出成 ONNX 图，由 C++17 程序运行，并做成不含 Python 的 Docker 镜像 | 轨迹相差不到 **0.1 毫米**，闭环结果相同；单次规划从 **18.0 毫秒降到 8.8 毫秒** | 等价性标准成立，速度标准差一点没达到（[报告](../deploy/report.md)） |
 
@@ -91,11 +92,13 @@ flowchart TB
 | [V5.10、V5.11](../v5/v59.md) | 去掉车辆点，配准是否更准？ | 85 | 全部车辆 −0.2 毫米（−1.9 到 +1.6），只去运动车辆 −0.7 毫米（−2.3 到 +0.1） | 未确认 |
 | [V5.13](../v5/v513.md) | 用 20 Hz 激光跟踪，能否避免粗大失败？ | 159 | −0.37 个百分点（−0.95 到 +0.02），29 次降到 6 次 | 未确认 |
 | [V5.14](../v5/v514.md) | 从上一步的运动出发、用高出地面的点核对，能否避免粗大失败？ | 191 | −0.15 个百分点（−0.26 到 −0.05），16 次降到 5 次 | **确认** |
+| [V6](../v6/report.md) | 用 nuImages 微调检测模型，夜间能否多找到至少 5 个百分点的车？ | 夜间 81，白天 85 | +6.7 个百分点（+4.6 到 +9.0），50.4% 升到 57.1%；三条护栏都成立 | 未确认 |
 
 区间按整个场景重采样（10,000 次）。严重距离错误指误差同时超过 1.5 米和距离的 15%。粗大配准失败指相隔半秒的两个关键帧之间，偏差超过 0.5 米或 1°。
 
 - **有用的地方**：在有前车的窗口上，感知前车拿回了标注前车所带来精度提升的 85%（描述性结果）。它对规划的作用在 V5.8 的 75 个新场景上再次出现。
-- **不够用的地方**：夜间检测只能找到三分之一的车辆，白天是 63%。里程计在场景开头可能连错几帧，而且没有任何提示，所以没有接入定位。
+- **夜间更难**：在 V6 的测试场景里，现用模型夜间能找到 50% 的车，白天是 59%。微调后夜间找到的更多，夜间和白天的误检都更少，但提升没有达到事先定的界限，所以没有替换现用模型。不训练、只放大输入图片，夜间反而更差。
+- **不够用的地方**：里程计在场景开头可能连错几帧，而且没有任何提示，所以没有接入定位。
 - **视觉语言模型帮助很小**：Qwen3-VL-2B 在 251 个图像问题中答对 219 个，而每个问题都固定回答最常见的答案也能对 217 个（[V4.3](../v4/v43d_v44a.md)）。让它画框时，72 张图只有 30 张给出可用的回答（[V5.7](../v5/v57.md)）。
 
 ## 部署
@@ -237,13 +240,14 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests
 python -m unittest discover -s v4
 python -m unittest discover -s v5
+python -m unittest discover -s v6 -t .
 python -m experiments.figures
 python -m round9.confirmations
 python -m experiments.verify_locks
 python -m round9.verify
 ~~~
 
-依次为：与 CI 相同的无数据测试，规划、感知、跟踪与里程计各一条；用仓库内结果表重绘迁移和失败案例图；从确认实验结果表重绘 `figures/confirmations.png`；检查每轮确认实验的提交顺序和哈希，第 9 轮单独一条。[CI](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml) 在每次推送和 PR 时用 Ubuntu、Python 3.13 和 CPU 版 PyTorch 运行测试，不需要日志、地图、权重或 GPU。[另一条流程](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/deploy.yml)在 Linux、Windows 和 Docker 里构建 C++ 规划器，并与 PyTorch 比较，命令见 [deploy/README.md](../deploy/README.md)。
+依次为：与 CI 相同的无数据测试，规划、感知、跟踪与里程计、夜间检测各一条；用仓库内结果表重绘迁移和失败案例图；从确认实验结果表重绘 `figures/confirmations.png`；检查每轮确认实验的提交顺序和哈希，第 9 轮单独一条。[CI](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml) 在每次推送和 PR 时用 Ubuntu、Python 3.13 和 CPU 版 PyTorch 运行测试，不需要日志、地图、权重或 GPU。[另一条流程](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/deploy.yml)在 Linux、Windows 和 Docker 里构建 C++ 规划器，并与 PyTorch 比较，命令见 [deploy/README.md](../deploy/README.md)。
 
 ### 复现冻结迁移实验
 
@@ -266,21 +270,21 @@ python train.py --config configs/start_expert.yaml
 python evaluate.py --config configs/boston.yaml --map "E:\nuplan\maps\us-ma-boston\9.12.1817\map.gpkg"
 ~~~
 
-感知和里程计实验需要 nuScenes v1.0-trainval 的关键帧和激光压缩包，命令见 [v4/README.md](../v4/README.md) 和 [v5/README.md](../v5/README.md)。
+感知和里程计实验需要 nuScenes v1.0-trainval 的关键帧和激光压缩包，命令见 [v4/README.md](../v4/README.md) 和 [v5/README.md](../v5/README.md)。夜间检测还需要 nuImages，训练要用 GPU（[v6/report.md](../v6/report.md)）。
 
 ## 局限
 
 - **非反应式回放**：其他车辆沿记录轨迹行驶，不会对自车做出反应。车框重叠和首次接触是模拟指标，不区分责任，也不等于真实碰撞。
 - **标注输入**：所有闭环实验里，车辆和地图都是真值。感知前车只做过开环测试。
 - **种子共享片段**：三个种子回放同一批片段，区间对 drive 重采样，而不是对种子重采样。
-- **数据已用完**：新加坡的 340 个 drive 和 Las Vegas 的 110 个 drive 都已用作开发、接入检查或密封测试。新的确认实验需要从未被任何步骤接触过的 drive。Las Vegas 划分中还有 459 个保留 drive 没有打开。V4、V5 测试用过的 nuScenes 场景也不能再做测试。
+- **数据已用完**：新加坡的 340 个 drive 和 Las Vegas 的 110 个 drive 都已用作开发、接入检查或密封测试。新的确认实验需要从未被任何步骤接触过的 drive。Las Vegas 划分中还有 459 个保留 drive 没有打开。V4 到 V6 测试用过的 nuScenes 场景也不能再做测试，其中有标注的夜间场景已经没有剩下可用的。
 - **Las Vegas 不是没见过的城市**：两项早期实验用过它的 25 个 drive，都来自 nuPlan Mini。第 9 轮已排除这些 drive，参与比较的系统也都没有用 Las Vegas 日志训练过。
 - **计算开销**：停车保持 MPC 的回放耗时约为纯追踪的 7 倍。
 - **自定义划分**：所有划分都在 nuPlan Train 和 Mini 内自行定义，数字不能与 nuPlan 官方规划基准直接比较。
 
 ## 项目状态与后续方向
 
-**2026 年 12 月。** 第 6a 至第 9 轮都已报告，两项锁文件审计都通过。激光里程计到 V5.14 结束，扩散规划器已经可以由 C++ 运行。变更记录见 [CHANGELOG](../CHANGELOG.md)。以下方向都需要新的方案和锁定：
+**2026 年 12 月。** 第 6a 至第 9 轮都已报告，两项锁文件审计都通过。激光里程计到 V5.14 结束，扩散规划器已经可以由 C++ 运行，V6 检验了为夜间微调的检测模型。变更记录见 [CHANGELOG](../CHANGELOG.md)。以下方向都需要新的方案和锁定：
 
 - **反应式交通**：让其他车辆对自车做出反应（例如用跟车模型），并加入区分责任的接触指标，这样重叠减少才能解读为驾驶更安全。
 - **更快的 MPC**：把停车保持 MPC 的回放耗时降到接近纯追踪的水平，再确认其效果仍然成立。
@@ -297,12 +301,12 @@ python evaluate.py --config configs/boston.yaml --map "E:\nuplan\maps\us-ma-bost
 | [configs/](../configs/) | 默认配置、起步专家、Boston 回放和新加坡方案的 YAML |
 | [round9/](../round9/) · [tools/](../tools/) | 第 9 轮：评分、独立重算、历史审计和图 · 划分、锁定和数据读取 |
 | [v3/](../v3/) · [v39/](../v39/) · [v3_reports/](../v3_reports/) | 扩散规划器的编码器及其开发集实验 |
-| [v4/](../v4/) · [v5/](../v5/) | 相机与激光雷达感知 · 跟踪与激光里程计，各自带报告和测试 |
+| [v4/](../v4/) · [v5/](../v5/) · [v6/](../v6/) | 相机与激光雷达感知 · 跟踪与激光里程计 · 为夜间微调检测模型，各自带报告和测试 |
 | [deploy/](../deploy/) | 脱离 Python 的扩散规划器：ONNX 导出、C++ 库和程序、Dockerfile、方案和报告 |
-| [tests/](../tests/) | 122 个无数据测试模块，`v4`、`v5`、`storage`、`deploy` 里还有 27 个，全部由 CI 运行 |
+| [tests/](../tests/) | 122 个无数据测试模块，`v4`、`v5`、`v6`、`storage`、`deploy` 里还有 30 个，全部由 CI 运行 |
 | [docs/](experiments.md) | 约 100 篇报告、方案和协议，索引见[实验索引](experiments.md) |
 | [results/](../results/) · [figures/](../figures/) | 参考结果表、锁文件和图表 |
 
 ## 致谢与许可
 
-实验使用了 [nuScenes](https://www.nuscenes.org/nuscenes)（Caesar 等，CVPR 2020）和 [nuPlan](https://www.nuscenes.org/nuplan)（Caesar 等，arXiv:2106.11810）。仓库不包含原始数据，数据集按各自条款分发，这些条款也可能适用于本仓库中的衍生表格和图片。V4 使用 Ultralytics YOLO26n-seg 和 Qwen3-VL-2B，仓库同样不含它们的权重。代码使用 [MIT 许可证](../LICENSE)。
+实验使用了 [nuScenes](https://www.nuscenes.org/nuscenes)、[nuImages](https://www.nuscenes.org/nuimages)（Caesar 等，CVPR 2020）和 [nuPlan](https://www.nuscenes.org/nuplan)（Caesar 等，arXiv:2106.11810）。仓库不包含原始数据，数据集按各自条款分发，这些条款也可能适用于本仓库中的衍生表格和图片。V4 到 V6 使用 Ultralytics YOLO26n-seg，V4 和 V5 还使用 Qwen3-VL-2B。仓库同样不含它们的权重，也不含 V6 在 nuImages 上微调的权重。代码使用 [MIT 许可证](../LICENSE)。

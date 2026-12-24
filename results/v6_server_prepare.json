@@ -1,0 +1,46 @@
+{
+  "splits": {
+    "train": {
+      "images": 66736,
+      "night": 4355,
+      "skipped_images": 543,
+      "skipped_days": [
+        "boston 2018-09-18"
+      ],
+      "logs": 350,
+      "places": {
+        "singapore": 50786,
+        "boston": 15950
+      },
+      "objects_of_other_kinds": 10248,
+      "objects_without_mask": 2765
+    },
+    "val": {
+      "images": 16295,
+      "night": 192,
+      "skipped_images": 150,
+      "skipped_days": [
+        "boston 2018-09-18"
+      ],
+      "logs": 82,
+      "places": {
+        "singapore": 13394,
+        "boston": 2901
+      },
+      "objects_of_other_kinds": 2576,
+      "objects_without_mask": 812
+    }
+  },
+  "objects": 670412,
+  "objects_too_small": 9,
+  "night_in_train_list": 31190,
+  "lists": {
+    "train": 93571,
+    "val": 16295,
+    "val_day": 16103,
+    "val_night": 192,
+    "time_train": 9358,
+    "time_val": 1630
+  },
+  "minutes": 3.3
+}

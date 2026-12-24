@@ -1,0 +1,444 @@
+{
+  "thresholds": {
+    "A": 0.25,
+    "B17": 0.4,
+    "B37": 0.4,
+    "B73": 0.4,
+    "C": 0.3
+  },
+  "scenes": {
+    "day": 85,
+    "night": 81
+  },
+  "same_as_before": {
+    "keyframes": 3445,
+    "different": 0
+  },
+  "decisions": {
+    "N": {
+      "light": "night",
+      "measure": "recall",
+      "limit": 0.05,
+      "value": 0.06666,
+      "low": 0.04634,
+      "high": 0.08966,
+      "holds": false
+    },
+    "G1": {
+      "light": "night",
+      "measure": "precision",
+      "limit": -0.03,
+      "value": 0.02666,
+      "low": 0.01105,
+      "high": 0.04125,
+      "holds": true
+    },
+    "G2": {
+      "light": "day",
+      "measure": "recall",
+      "limit": -0.02,
+      "value": -0.00714,
+      "low": -0.01283,
+      "high": -0.00159,
+      "holds": true
+    },
+    "G3": {
+      "light": "day",
+      "measure": "precision",
+      "limit": -0.03,
+      "value": 0.04288,
+      "low": 0.0347,
+      "high": 0.05152,
+      "holds": true
+    }
+  },
+  "conclusion": "No evidence that fine-tuning brings the gain asked for at night.",
+  "day": {
+    "A": {
+      "recall": {
+        "value": 0.59099,
+        "low": 0.55594,
+        "high": 0.62545
+      },
+      "precision": {
+        "value": 0.72259,
+        "low": 0.70207,
+        "high": 0.74132
+      },
+      "gt": 19459,
+      "tp": 11500,
+      "fp": 4415,
+      "gt_near": 6486,
+      "tp_near": 5333,
+      "gt_far": 12973,
+      "tp_far": 6167,
+      "recall_near": 0.8222325007708912,
+      "recall_far": 0.47537192630848685,
+      "box": 0.8643301300169587,
+      "found_with_box": 0.6753076877341102,
+      "missed_without_box": 0.31385852494031913
+    },
+    "B17": {
+      "recall": {
+        "value": 0.58328,
+        "low": 0.54867,
+        "high": 0.61777
+      },
+      "precision": {
+        "value": 0.76632,
+        "low": 0.74516,
+        "high": 0.78524
+      },
+      "gt": 19459,
+      "tp": 11350,
+      "fp": 3461,
+      "gt_near": 6486,
+      "tp_near": 5291,
+      "gt_far": 12973,
+      "tp_far": 6059,
+      "recall_near": 0.8157570151094665,
+      "recall_far": 0.46704694365220073,
+      "box": 0.8636620586874968,
+      "found_with_box": 0.6699393073902178,
+      "missed_without_box": 0.3159452460229375
+    },
+    "B37": {
+      "recall": {
+        "value": 0.58353,
+        "low": 0.54936,
+        "high": 0.6175
+      },
+      "precision": {
+        "value": 0.76547,
+        "low": 0.74379,
+        "high": 0.78492
+      },
+      "gt": 19459,
+      "tp": 11355,
+      "fp": 3479,
+      "gt_near": 6486,
+      "tp_near": 5296,
+      "gt_far": 12973,
+      "tp_far": 6059,
+      "recall_near": 0.8165279062596361,
+      "recall_far": 0.46704694365220073,
+      "box": 0.8644843003237577,
+      "found_with_box": 0.6705504696231126,
+      "missed_without_box": 0.3161401776900296
+    },
+    "B73": {
+      "recall": {
+        "value": 0.58472,
+        "low": 0.55116,
+        "high": 0.61837
+      },
+      "precision": {
+        "value": 0.7646,
+        "low": 0.74405,
+        "high": 0.78273
+      },
+      "gt": 19459,
+      "tp": 11378,
+      "fp": 3503,
+      "gt_near": 6486,
+      "tp_near": 5287,
+      "gt_far": 12973,
+      "tp_far": 6091,
+      "recall_near": 0.8151403021893309,
+      "recall_far": 0.4695136051799892,
+      "box": 0.8680816074823989,
+      "found_with_box": 0.6687189201989108,
+      "missed_without_box": 0.30751144660314317
+    },
+    "C": {
+      "recall": {
+        "value": 0.59782,
+        "low": 0.5657,
+        "high": 0.62989
+      },
+      "precision": {
+        "value": 0.73478,
+        "low": 0.71022,
+        "high": 0.75611
+      },
+      "gt": 19459,
+      "tp": 11633,
+      "fp": 4199,
+      "gt_near": 6486,
+      "tp_near": 5226,
+      "gt_far": 12973,
+      "tp_far": 6407,
+      "recall_near": 0.8057354301572618,
+      "recall_far": 0.4938718877669005,
+      "box": 0.8747623207770183,
+      "found_with_box": 0.6743625895899424,
+      "missed_without_box": 0.2917199079989778
+    },
+    "B": {
+      "recall": {
+        "value": 0.58384,
+        "low": 0.54975,
+        "high": 0.61791
+      },
+      "precision": {
+        "value": 0.76546,
+        "low": 0.74468,
+        "high": 0.78414
+      }
+    },
+    "C - A recall": {
+      "value": 0.00683,
+      "low": -0.00133,
+      "high": 0.01403
+    },
+    "C - B recall": {
+      "value": 0.01398,
+      "low": 0.00624,
+      "high": 0.02133
+    },
+    "C - A precision": {
+      "value": 0.01219,
+      "low": 0.00295,
+      "high": 0.01994
+    },
+    "C - B precision": {
+      "value": -0.03069,
+      "low": -0.04148,
+      "high": -0.02122
+    }
+  },
+  "night": {
+    "A": {
+      "recall": {
+        "value": 0.50395,
+        "low": 0.45408,
+        "high": 0.55113
+      },
+      "precision": {
+        "value": 0.78,
+        "low": 0.75015,
+        "high": 0.80853
+      },
+      "gt": 8991,
+      "tp": 4531,
+      "fp": 1278,
+      "gt_near": 3772,
+      "tp_near": 2514,
+      "gt_far": 5219,
+      "tp_far": 2017,
+      "recall_near": 0.6664899257688229,
+      "recall_far": 0.3864725043111707,
+      "box": 0.6714492270047826,
+      "found_with_box": 0.7316547954281928,
+      "missed_without_box": 0.6367713004484304
+    },
+    "B17": {
+      "recall": {
+        "value": 0.57135,
+        "low": 0.53004,
+        "high": 0.611
+      },
+      "precision": {
+        "value": 0.81,
+        "low": 0.78617,
+        "high": 0.83134
+      },
+      "gt": 8991,
+      "tp": 5137,
+      "fp": 1205,
+      "gt_near": 3772,
+      "tp_near": 2877,
+      "gt_far": 5219,
+      "tp_far": 2260,
+      "recall_near": 0.7627253446447508,
+      "recall_far": 0.43303314811266524,
+      "box": 0.7914581247914582,
+      "found_with_box": 0.7173974142776841,
+      "missed_without_box": 0.4782044628956928
+    },
+    "B37": {
+      "recall": {
+        "value": 0.57179,
+        "low": 0.5294,
+        "high": 0.61307
+      },
+      "precision": {
+        "value": 0.80732,
+        "low": 0.78337,
+        "high": 0.82891
+      },
+      "gt": 8991,
+      "tp": 5141,
+      "fp": 1227,
+      "gt_near": 3772,
+      "tp_near": 2895,
+      "gt_far": 5219,
+      "tp_far": 2246,
+      "recall_near": 0.7674973488865323,
+      "recall_far": 0.43035064188541866,
+      "box": 0.7887887887887888,
+      "found_with_box": 0.7192611393119007,
+      "missed_without_box": 0.4828571428571429
+    },
+    "B73": {
+      "recall": {
+        "value": 0.56868,
+        "low": 0.52586,
+        "high": 0.60983
+      },
+      "precision": {
+        "value": 0.80267,
+        "low": 0.77883,
+        "high": 0.8248
+      },
+      "gt": 8991,
+      "tp": 5113,
+      "fp": 1257,
+      "gt_near": 3772,
+      "tp_near": 2850,
+      "gt_far": 5219,
+      "tp_far": 2263,
+      "recall_near": 0.7555673382820784,
+      "recall_far": 0.4336079708756467,
+      "box": 0.7891224557891224,
+      "found_with_box": 0.7158562367864694,
+      "missed_without_box": 0.48014440433212996
+    },
+    "C": {
+      "recall": {
+        "value": 0.41619,
+        "low": 0.36596,
+        "high": 0.46256
+      },
+      "precision": {
+        "value": 0.82188,
+        "low": 0.79082,
+        "high": 0.85145
+      },
+      "gt": 8991,
+      "tp": 3742,
+      "fp": 811,
+      "gt_near": 3772,
+      "tp_near": 2000,
+      "gt_far": 5219,
+      "tp_far": 1742,
+      "recall_near": 0.5302226935312832,
+      "recall_far": 0.3337804177045411,
+      "box": 0.5465465465465466,
+      "found_with_box": 0.7305657305657306,
+      "missed_without_box": 0.7477614783768337
+    },
+    "B": {
+      "recall": {
+        "value": 0.57061,
+        "low": 0.52876,
+        "high": 0.61152
+      },
+      "precision": {
+        "value": 0.80666,
+        "low": 0.78348,
+        "high": 0.82797
+      }
+    },
+    "C - A recall": {
+      "value": -0.08775,
+      "low": -0.10319,
+      "high": -0.07382
+    },
+    "C - B recall": {
+      "value": -0.15441,
+      "low": -0.1857,
+      "high": -0.1271
+    },
+    "C - A precision": {
+      "value": 0.04188,
+      "low": 0.02743,
+      "high": 0.05783
+    },
+    "C - B precision": {
+      "value": 0.01521,
+      "low": -0.00154,
+      "high": 0.03347
+    }
+  },
+  "other_evening": {
+    "scenes": 66,
+    "A recall": {
+      "value": 0.52859,
+      "low": 0.47963,
+      "high": 0.57397
+    },
+    "B recall": {
+      "value": 0.5831,
+      "low": 0.5392,
+      "high": 0.62598
+    },
+    "C recall": {
+      "value": 0.44232,
+      "low": 0.39377,
+      "high": 0.48723
+    },
+    "B - A recall": {
+      "value": 0.05452,
+      "low": 0.03552,
+      "high": 0.07621
+    },
+    "A precision": {
+      "value": 0.7801,
+      "low": 0.74833,
+      "high": 0.81059
+    },
+    "B precision": {
+      "value": 0.80755,
+      "low": 0.78276,
+      "high": 0.83103
+    },
+    "C precision": {
+      "value": 0.82263,
+      "low": 0.78956,
+      "high": 0.85452
+    },
+    "B - A precision": {
+      "value": 0.02745,
+      "low": 0.01092,
+      "high": 0.0428
+    }
+  },
+  "lead_night": {
+    "A": {
+      "windows": 2449,
+      "gt_lead": 1074,
+      "perceived": 922,
+      "matched": 877,
+      "f1": 0.8787575150300602
+    },
+    "B17": {
+      "windows": 2449,
+      "gt_lead": 1074,
+      "perceived": 982,
+      "matched": 963,
+      "f1": 0.9367704280155642
+    },
+    "B37": {
+      "windows": 2449,
+      "gt_lead": 1074,
+      "perceived": 987,
+      "matched": 963,
+      "f1": 0.9344978165938864
+    },
+    "B73": {
+      "windows": 2449,
+      "gt_lead": 1074,
+      "perceived": 979,
+      "matched": 957,
+      "f1": 0.9322942036044812
+    },
+    "C": {
+      "windows": 2449,
+      "gt_lead": 1074,
+      "perceived": 815,
+      "matched": 798,
+      "f1": 0.8448914769719429
+    }
+  }
+}

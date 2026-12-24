@@ -143,7 +143,15 @@ nuScenes, offline. The reports from 5.8 on are in Chinese; [5.12](../v5/v512.md)
 | [5.13 · 20 Hz tracking](../v5/v513.md) | No evidence on 159 scenes: 29 to 6 failures, but most of the gain came from two scenes. |
 | [5.14 · Elevated points](../v5/v514.md) | Confirmed on 191 scenes: 16 to 5 failures, none added. The last odometry round. |
 
-## 10. Deployment
+## 10. v6: detection at night
+
+nuScenes and nuImages, offline. Reports in Chinese.
+
+| Page | Question |
+|---|---|
+| [Plan](../v6/plan.md) · [Report](../v6/report.md) | Does fine-tuning YOLO26n-seg on nuImages find clearly more vehicles at night? Not confirmed on 81 scenes: 50.4% to 57.1%, a gain of 6.7 pp whose lower bound, 4.6, misses the 5 asked for. No guardrail failed. Doubling the input size instead lowers it to 41.6%. |
+
+## 11. Deployment
 
 | Page | Question |
 |---|---|
