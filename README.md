@@ -5,7 +5,7 @@
 [![PyTorch 2.15 CPU](https://img.shields.io/badge/PyTorch-2.15%20CPU-EE4C2C)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
 
-[中文介绍](docs/README.zh-CN.md) · [Overview](#overview) · [Planning results](#planning-results) · [Current system](#current-system) · [Perception](#perception-tracking-and-odometry) · [Deployment](#deployment) · [How a confirmation works](#how-a-confirmation-works) · [Reproduce](#reproduce) · [Experiment guide](docs/experiments.md) · [Changelog](CHANGELOG.md)
+[中文介绍](docs/README.zh-CN.md) · [Overview](#overview) · [Planning results](#planning-results) · [Reacting traffic](#when-the-other-vehicles-react) · [Current system](#current-system) · [Perception](#perception-tracking-and-odometry) · [Deployment](#deployment) · [How a confirmation works](#how-a-confirmation-works) · [Reproduce](#reproduce) · [Experiment guide](docs/experiments.md) · [Changelog](CHANGELOG.md)
 
 Predict **3 seconds of ego motion from 2 seconds of history** on nuScenes and nuPlan, then let a simulated car drive on those predictions for six seconds, replanning every 0.5 s. The project started as a forecasting study. It now covers planning, control, camera and LiDAR perception, tracking, LiDAR odometry and deployment in C++.
 
@@ -22,6 +22,7 @@ Its main results are **pre-registered tests**: the decision rule and the code ar
 | **Prediction** | Residual MLP on ego motion and the lead vehicle, trained on nuScenes | Displacement error **26.8%** below constant velocity on 9,258 nuPlan Mini windows | [External test](docs/experiment_report.md), weights frozen |
 | **Planning** | Start experts behind a speed switch, per-seed calibration | Slow starts that drive off **+18.45 pp** in Singapore without retraining; replay error **−0.248 m** | Confirmed ([6b](docs/round6b.md), [6.5](docs/round65.md)) |
 | **Control** | MPC that cannot leave a planned stop | Box overlap **3.79% → 1.97%** in Singapore, **7.00% → 3.94%** in Las Vegas | Confirmed twice ([8](docs/round8.md), [9](docs/round9.md)) |
+| **Reacting traffic** | Other vehicles that brake for the ego car, by a car-following model, instead of replaying their logs | The MPC keeps its lead, overlap **3.50% → 0.62%**; 84% of its overlaps in recorded traffic came from vehicles that cannot react | Confirmed ([V7](v7/report.md)) |
 | **Generative planning** | Route-conditioned diffusion planner on a scene Transformer | Replay error **0.151 m higher** than the confirmed planner's | Not confirmed ([9](docs/round9.md)) |
 | **Perception** | Distance to each vehicle from camera masks and LiDAR points; lead vehicle for the predictor | Severe distance errors **11.4% → 7.3%**; the perceived lead vehicle moves the plan **0.036 m** towards the one made from annotations | Confirmed ([V4.4](v4/v44c2.md), [V4.5](v4/v45.md)) |
 | **Detector fine-tuning** | YOLO26n-seg trained on 66,736 nuImages images with a third of each epoch at night, three seeds | Vehicles found at night **50.4% → 57.1%** on 81 unseen scenes, with fewer false ones | Not confirmed: the lower bound of the gain is +4.6 pp, and more than +5 was asked ([V6](v6/report.md)) |
@@ -52,6 +53,26 @@ Its main results are **pre-registered tests**: the decision rule and the code ar
 
 Each interval is a paired bootstrap over drives (5,000 draws) of the difference averaged over seeds 17, 37 and 73. A verdict needs the primary interval to clear its threshold **and** every guardrail (false departures, map departure, overlap, error) to hold. The numbers come straight from [results/](results/). For rounds 6.5 to 9, an independent recomputation from the raw replay outputs matched every reported digit. Round 7 also stopped an MPC executor in development because it pulled held vehicles away from their stops; round 8 fixed that with the hold rule.
 
+## When the other vehicles react
+
+Up to round 9 the other vehicles replay their recordings. When the simulated car is slower than the recorded one, the vehicle behind drives into it, and that counts as an overlap. [V7](v7/report.md) (in Chinese) repeats the comparison with vehicles that brake, by the IDM car-following model, when the ego car or a held-up vehicle blocks their recorded path. The rules, the code and the 50 Las Vegas drives were fixed before any of these drives was opened.
+
+![One clip twice: a recorded vehicle drives through the ego car from behind, a reacting one slows down](figures/reacting.gif)
+
+*One test clip, driven twice by the same system, R1.* Above, the vehicle behind follows its recording and drives through the ego car after 4.4 s. Below, both vehicles behind slow down. The clip was picked to show the difference; over all 10,763 clips and three seeds, reactions removed 1,078 of R1's 1,274 overlaps and added 4. [About the clip](docs/replay_demo.md#traffic-that-reacts)
+
+![Share of clips with an overlap for four systems in recorded and in reacting traffic, and the differences between systems with 95% intervals](figures/v7_reacting.png)
+
+| Question | Result (95% interval) | Verdict |
+|---|---|---|
+| Does the MPC still overlap less than the pursuit tracker? | −2.88 pp (−3.30 to −2.50), 3.50% to 0.62%; every guardrail held | **Confirmed** |
+| Does recorded traffic put PDM-Closed, a rule-based planner, and R1 in the wrong order? | PDM-Closed minus R1: −1.13 pp (−1.57 to −0.69) in recorded traffic, +0.88 pp (+0.58 to +1.19) in reacting traffic | **Confirmed** |
+| Do more than half of R1's overlaps in recorded traffic come from vehicles that cannot react? | 3.95% falls to 0.62%, by 84% | **Confirmed** |
+
+- **What goes away is contact from beside and behind,** 3.29% to 0.03% for R1. Contact with a vehicle ahead stays, 0.65% to 0.59%, and that is the planner's own doing.
+- **PDM-Closed gained from driving fast.** It covers 27.3 m in six seconds, the recorded car 23.7 m and R1 22.2 m, so little catches up with it. This is a simplified reimplementation from the paper.
+- **Some of the avoided contacts cost hard braking.** In 2.36% of R1's clips another vehicle brakes harder than 4 m/s². With those counted as well, a sum added after the verdicts, R1 still has the fewest bad clips: 2.87%, against 3.45% for PDM-Closed and 5.73% for the pursuit tracker.
+
 ## Current system
 
 ```mermaid
@@ -76,7 +97,7 @@ Three systems were compared on the last 70 Singapore drives (5,377 clips, three 
 | **R0** · calibrated fixed switch, pure pursuit tracker | **1.661 m** | 3.79% | 7.30% | 2.10% | 1.0× |
 | **R1** · R0 planner with the [hold-rule MPC](src/models/mpc_hold.py) (candidate H2) | 1.677 m | **1.97%** | **4.51%** | **0.55%** | 7.1× |
 
-R1 is the confirmed choice for contacts, in Singapore and again in [Las Vegas](docs/round9.md). R0 has less replay error than the student, but the registered comparison failed on overlap, so the **distilled student stays the reference policy**. The hold-rule MPC keeps the car stopped while the plan holds, and leaves vehicles ahead that are faster than the ego out of its contact cost. [Scores](results/round8_confirm_scores.csv) · [Contacts](results/round8_confirm_contacts.csv)
+R1 is the confirmed choice for contacts, in Singapore, in [Las Vegas](docs/round9.md) and among [vehicles that react](#when-the-other-vehicles-react). R0 has less replay error than the student, but the registered comparison failed on overlap, so the **distilled student stays the reference policy**. The hold-rule MPC keeps the car stopped while the plan holds, and leaves vehicles ahead that are faster than the ego out of its contact cost. [Scores](results/round8_confirm_scores.csv) · [Contacts](results/round8_confirm_contacts.csv)
 
 ## Perception, tracking and odometry
 
@@ -240,6 +261,7 @@ python -m unittest discover -s tests     # data-free tests, as in CI
 python -m unittest discover -s v4        # the same for perception
 python -m unittest discover -s v5        # and for tracking and odometry
 python -m unittest discover -s v6 -t .   # and for the night detector
+python -m unittest discover -s v7 -t .   # and for the reacting traffic
 python -m experiments.figures            # transfer and failure-case figures from bundled tables
 python -m round9.confirmations           # figures/confirmations.png from the confirmation tables
 python -m experiments.verify_locks       # order and fingerprints of rounds 6a to 8
@@ -262,7 +284,7 @@ Compare `artifacts/metrics.csv` with [results/metrics.csv](results/metrics.csv).
 
 ### Replay chain and confirmations
 
-The replay studies need the nuPlan v1.1 Train archives for Pittsburgh (30.6 GB), Boston (38.2 GB) and Singapore (35.0 GB) and three maps. The scripts read the zip archives directly. **[docs/reproduce.md](docs/reproduce.md)** gives the pinned environment, the expected folder layout, path variables for CMD and Bash, the order of the stages, and the commands of every round. Round 9 also reads 100 Las Vegas drives (153.7 GB packed). With the Boston caches prepared, the start expert can also be trained and replayed [from YAML](docs/start_cli.md):
+The replay studies need the nuPlan v1.1 Train archives for Pittsburgh (30.6 GB), Boston (38.2 GB) and Singapore (35.0 GB) and three maps. The scripts read the zip archives directly. **[docs/reproduce.md](docs/reproduce.md)** gives the pinned environment, the expected folder layout, path variables for CMD and Bash, the order of the stages, and the commands of every round. Round 9 also reads 100 Las Vegas drives (153.7 GB packed), and V7 another 50 (82.9 GB). With the Boston caches prepared, the start expert can also be trained and replayed [from YAML](docs/start_cli.md):
 
 ~~~bash
 python train.py --config configs/start_expert.yaml
@@ -273,21 +295,21 @@ The perception and odometry tests need nuScenes v1.0-trainval keyframes and LiDA
 
 ## Limitations
 
-- **Nonreactive replay.** Other vehicles follow their logs and do not react to the ego. Box overlap and first contact are simulation proxies with no fault assignment, not collisions.
+- **Simple traffic.** In rounds 6a to 9 the other vehicles follow their logs and cannot react to the ego. In V7 they brake for what blocks their path, but they do not change lanes or give way early. There are no pedestrians or cyclists. Box overlap and first contact are simulation proxies with no fault assignment, not collisions.
 - **Annotated inputs.** Vehicles and maps are ground truth in every closed-loop round. Perceived lead vehicles were tested in open loop only.
 - **Seeds share clips.** The three seeds replay the same clips, so the intervals resample drives, not seeds.
-- **Data used up.** All 340 Singapore drives have served as development or sealed test data, and so have 110 Las Vegas drives. A new confirmation needs drives that no earlier step has touched. The 459 reserve drives of the Las Vegas split are still unopened. The nuScenes scenes of the V4 to V6 tests are used up as well, and none of the annotated night scenes is left for a new test.
-- **Las Vegas is not an unseen city.** Two early studies had used 25 of its drives, from nuPlan Mini. Round 9 excluded them, and none of its systems was trained on Las Vegas logs.
+- **Data used up.** All 340 Singapore drives have served as development or sealed test data, and so have 160 Las Vegas drives. A new confirmation needs drives that no earlier step has touched. The other 409 reserve drives of the Las Vegas split are still unopened. The nuScenes scenes of the V4 to V6 tests are used up as well, and none of the annotated night scenes is left for a new test.
+- **Las Vegas is not an unseen city.** Two early studies had used 25 of its drives, from nuPlan Mini. Round 9 and V7 excluded them, and none of their systems was trained on Las Vegas logs. V7's drives were new, but round 9 had already tested in this city.
 - **Cost.** The hold-rule MPC takes about seven times the replay time of the pursuit tracker.
 - **Custom splits.** All splits are custom splits within nuPlan Train and Mini. The numbers are not comparable with the official nuPlan planning benchmark.
 
 ## Status and next steps
 
-**December 2026.** Rounds 6a to 9 are reported and both lock audits pass. The LiDAR odometry line is closed with V5.14, the diffusion planner runs from C++, and V6 has tested a detector fine-tuned for the night. See the [changelog](CHANGELOG.md). Open directions, each of which would need a new plan and lock:
+**December 2026.** Rounds 6a to 9 are reported and both lock audits pass. The LiDAR odometry line is closed with V5.14, the diffusion planner runs from C++, V6 has tested a detector fine-tuned for the night, and V7 has repeated the main planning comparison among vehicles that react. See the [changelog](CHANGELOG.md). Open directions, each of which would need a new plan and lock:
 
-- **Reactive traffic.** Let other vehicles respond to the ego, for example with a car-following model, and add an at-fault contact measure, so that fewer overlaps can be read as safer driving.
+- **Contacts ahead and missed starts.** Among vehicles that react, 95% of R1's remaining overlaps are with a vehicle ahead, and in only 40% of the near-rest starts does it cover 2 m within six seconds.
 - **Faster MPC.** Bring the hold-rule MPC's replay cost closer to the pursuit tracker's, then confirm that its gains hold.
-- **A better generative planner.** The diffusion planner lost most where the logged car [kept its speed](docs/round9.md#where-gs-extra-error-arises). V3's [best variant](docs/v38i.md) has less error and fewer map departures on development drives. The Las Vegas split keeps 459 drives for a new test.
+- **A better generative planner.** The diffusion planner lost most where the logged car [kept its speed](docs/round9.md#where-gs-extra-error-arises). V3's [best variant](docs/v38i.md) has less error and fewer map departures on development drives. The Las Vegas split keeps 409 drives for a new test.
 
 New work goes into new modules. Files fingerprinted by a lock stay as they are, and the tests fail if their code changes.
 
@@ -300,9 +322,10 @@ New work goes into new modules. Files fingerprinted by a lock stay as they are, 
 | [configs/](configs/) | YAML for the defaults, the start expert, Boston replay and the Singapore protocol |
 | [round9/](round9/) · [tools/](tools/) | Round 9: scoring, independent recomputation, history audit and figures · split, lock and ingestion |
 | [v3/](v3/) · [v39/](v39/) · [v3_reports/](v3_reports/) | Encoders for the diffusion planner and their development studies |
+| [v7/](v7/) | Traffic that reacts: car-following vehicles, replay, scoring, independent recheck, report and figures |
 | [v4/](v4/) · [v5/](v5/) · [v6/](v6/) | Camera and LiDAR perception · tracking and LiDAR odometry · fine-tuning the detector for the night, each with its reports and tests |
 | [deploy/](deploy/) | The diffusion planner outside Python: ONNX export, C++ library and program, Dockerfile, plan and report |
-| [tests/](tests/) | 122 data-free test modules; `v4`, `v5`, `v6`, `storage` and `deploy` hold 30 more. CI runs them all |
+| [tests/](tests/) | 122 data-free test modules; `v4` to `v7`, `storage` and `deploy` hold 33 more. CI runs them all |
 | [docs/](docs/experiments.md) | About 100 reports, plans and protocols, indexed in the [experiment guide](docs/experiments.md) |
 | [results/](results/) · [figures/](figures/) | Reference tables, lock records and figures |
 

@@ -1,0 +1,294 @@
+{
+ "stamp": "d8e7d0d84b48c55a163d907974e1198e8bf09b62341af0b5af95e3dafcfa5af1",
+ "clips": 10763,
+ "drives": 50,
+ "verdicts": {
+  "C1": "confirmed",
+  "C2": "confirmed",
+  "C3": "confirmed"
+ },
+ "other_vehicles": {
+  "reacting G 17": {
+   "vehicles_reacting_per_clip": 0.150144011892595,
+   "clips_with_a_reaction": 0.11047105825513333,
+   "clips_braking_over_4": 0.02406392269813249,
+   "median_lag_m": 5.684836979699384
+  },
+  "reacting G 37": {
+   "vehicles_reacting_per_clip": 0.1541391805258757,
+   "clips_with_a_reaction": 0.11335129610703336,
+   "clips_braking_over_4": 0.025178853479513146,
+   "median_lag_m": 5.203050997074627
+  },
+  "reacting G 73": {
+   "vehicles_reacting_per_clip": 0.17745981603642108,
+   "clips_with_a_reaction": 0.12412896032704636,
+   "clips_braking_over_4": 0.03056768558951965,
+   "median_lag_m": 5.798546333679759
+  },
+  "reacting P": {
+   "vehicles_reacting_per_clip": 0.11140016723961721,
+   "clips_with_a_reaction": 0.07869553098578463,
+   "clips_braking_over_4": 0.02313481371364861,
+   "median_lag_m": 5.270093018135007
+  },
+  "careless P": {
+   "vehicles_reacting_per_clip": 0.06540927250766515,
+   "clips_with_a_reaction": 0.05203010313109728,
+   "clips_braking_over_4": 0.002229861562761312,
+   "median_lag_m": 4.060843122312047
+  },
+  "slow P": {
+   "vehicles_reacting_per_clip": 0.05463160828765214,
+   "clips_with_a_reaction": 0.04617671652884883,
+   "clips_braking_over_4": 0.02880237851900028,
+   "median_lag_m": 4.958897889341397
+  },
+  "reacting R1 17": {
+   "vehicles_reacting_per_clip": 0.17783145963021463,
+   "clips_with_a_reaction": 0.13620737712533681,
+   "clips_braking_over_4": 0.02313481371364861,
+   "median_lag_m": 5.279488735651219
+  },
+  "reacting R1 37": {
+   "vehicles_reacting_per_clip": 0.16277989408157578,
+   "clips_with_a_reaction": 0.12124872247514633,
+   "clips_braking_over_4": 0.023413546408993777,
+   "median_lag_m": 5.21853539681959
+  },
+  "reacting R1 73": {
+   "vehicles_reacting_per_clip": 0.1664034191210629,
+   "clips_with_a_reaction": 0.12533680200687541,
+   "clips_braking_over_4": 0.024342655393477654,
+   "median_lag_m": 5.081555842439281
+  },
+  "careless R1 17": {
+   "vehicles_reacting_per_clip": 0.12357149493635604,
+   "clips_with_a_reaction": 0.10554678063736876,
+   "clips_braking_over_4": 0.001951128867416148,
+   "median_lag_m": 4.241492518016166
+  },
+  "careless R1 37": {
+   "vehicles_reacting_per_clip": 0.10768373130168168,
+   "clips_with_a_reaction": 0.09188887856545573,
+   "clips_braking_over_4": 0.002136950664312924,
+   "median_lag_m": 3.9400718676607305
+  },
+  "careless R1 73": {
+   "vehicles_reacting_per_clip": 0.10786955309857846,
+   "clips_with_a_reaction": 0.09188887856545573,
+   "clips_braking_over_4": 0.002136950664312924,
+   "median_lag_m": 3.9662918826301024
+  },
+  "slow R1 17": {
+   "vehicles_reacting_per_clip": 0.11567406856824305,
+   "clips_with_a_reaction": 0.10099414661339776,
+   "clips_braking_over_4": 0.06615255969525226,
+   "median_lag_m": 5.1446038694253025
+  },
+  "slow R1 37": {
+   "vehicles_reacting_per_clip": 0.10192325559788164,
+   "clips_with_a_reaction": 0.0874291554399331,
+   "clips_braking_over_4": 0.05370249930316826,
+   "median_lag_m": 5.082427425086927
+  },
+  "slow R1 73": {
+   "vehicles_reacting_per_clip": 0.10313109727771068,
+   "clips_with_a_reaction": 0.08938028430734925,
+   "clips_braking_over_4": 0.055560717272136025,
+   "median_lag_m": 4.938383968510207
+  },
+  "reacting R0 17": {
+   "vehicles_reacting_per_clip": 0.1811762519743566,
+   "clips_with_a_reaction": 0.13815850599275295,
+   "clips_braking_over_4": 0.026572516956238967,
+   "median_lag_m": 5.073043276807798
+  },
+  "reacting R0 37": {
+   "vehicles_reacting_per_clip": 0.16566013193347578,
+   "clips_with_a_reaction": 0.125243891108427,
+   "clips_braking_over_4": 0.026944160550032518,
+   "median_lag_m": 4.862403931760362
+  },
+  "reacting R0 73": {
+   "vehicles_reacting_per_clip": 0.17365046920003716,
+   "clips_with_a_reaction": 0.13044690142153675,
+   "clips_braking_over_4": 0.02880237851900028,
+   "median_lag_m": 4.572932689582359
+  },
+  "careless R0 17": {
+   "vehicles_reacting_per_clip": 0.12951779243705286,
+   "clips_with_a_reaction": 0.11037814735668494,
+   "clips_braking_over_4": 0.001951128867416148,
+   "median_lag_m": 3.9735974648974235
+  },
+  "careless R0 37": {
+   "vehicles_reacting_per_clip": 0.11140016723961721,
+   "clips_with_a_reaction": 0.09541949270649447,
+   "clips_braking_over_4": 0.002229861562761312,
+   "median_lag_m": 3.6007123684518376
+  },
+  "careless R0 73": {
+   "vehicles_reacting_per_clip": 0.11623153395893339,
+   "clips_with_a_reaction": 0.09857846325373966,
+   "clips_braking_over_4": 0.002136950664312924,
+   "median_lag_m": 3.504039449170304
+  },
+  "slow R0 17": {
+   "vehicles_reacting_per_clip": 0.11548824677134628,
+   "clips_with_a_reaction": 0.10015794852736226,
+   "clips_braking_over_4": 0.06689584688283935,
+   "median_lag_m": 5.069170219177607
+  },
+  "slow R0 37": {
+   "vehicles_reacting_per_clip": 0.0997863049335687,
+   "clips_with_a_reaction": 0.08566384836941374,
+   "clips_braking_over_4": 0.0511009941466134,
+   "median_lag_m": 4.942611799329878
+  },
+  "slow R0 73": {
+   "vehicles_reacting_per_clip": 0.1029452754808139,
+   "clips_with_a_reaction": 0.08891572981510731,
+   "clips_braking_over_4": 0.05351667750627149,
+   "median_lag_m": 4.800056164914494
+  }
+ },
+ "runs": {
+  "recorded G 17": {
+   "seconds": 3574.5584245997015,
+   "plans": 129156.0
+  },
+  "recorded G 37": {
+   "seconds": 3594.2182875999715,
+   "plans": 129156.0
+  },
+  "recorded G 73": {
+   "seconds": 3547.4291299004108,
+   "plans": 129156.0
+  },
+  "reacting G 17": {
+   "seconds": 3632.5643727001734,
+   "plans": 129156.0
+  },
+  "reacting G 37": {
+   "seconds": 3662.005678899586,
+   "plans": 129156.0
+  },
+  "reacting G 73": {
+   "seconds": 3625.8400425997097,
+   "plans": 129156.0
+  },
+  "recorded P 0": {
+   "seconds": 1757.098873899551,
+   "plans": 129156.0
+  },
+  "reacting P 0": {
+   "seconds": 1798.4077943987213,
+   "plans": 129156.0
+  },
+  "careless P 0": {
+   "seconds": 1784.917063000612,
+   "plans": 129156.0
+  },
+  "slow P 0": {
+   "seconds": 1775.2204722997267,
+   "plans": 129156.0
+  },
+  "recorded R1 17": {
+   "seconds": 1474.3345220985357,
+   "plans": 129156.0
+  },
+  "recorded R1 37": {
+   "seconds": 1497.9835007016081,
+   "plans": 129156.0
+  },
+  "recorded R1 73": {
+   "seconds": 1466.8728328996804,
+   "plans": 129156.0
+  },
+  "reacting R1 17": {
+   "seconds": 1504.0733256009407,
+   "plans": 129156.0
+  },
+  "reacting R1 37": {
+   "seconds": 1522.0872260003816,
+   "plans": 129156.0
+  },
+  "reacting R1 73": {
+   "seconds": 1524.448047598591,
+   "plans": 129156.0
+  },
+  "careless R1 17": {
+   "seconds": 1495.3539055997971,
+   "plans": 129156.0
+  },
+  "careless R1 37": {
+   "seconds": 1519.1846486001741,
+   "plans": 129156.0
+  },
+  "careless R1 73": {
+   "seconds": 1544.1700679000933,
+   "plans": 129156.0
+  },
+  "slow R1 17": {
+   "seconds": 1512.8023956005927,
+   "plans": 129156.0
+  },
+  "slow R1 37": {
+   "seconds": 1499.7319692005403,
+   "plans": 129156.0
+  },
+  "slow R1 73": {
+   "seconds": 1482.3707685009576,
+   "plans": 129156.0
+  },
+  "recorded R0 17": {
+   "seconds": 168.20609229896218,
+   "plans": 129156.0
+  },
+  "recorded R0 37": {
+   "seconds": 169.80463220039383,
+   "plans": 129156.0
+  },
+  "recorded R0 73": {
+   "seconds": 168.34162039938383,
+   "plans": 129156.0
+  },
+  "reacting R0 17": {
+   "seconds": 199.68772040004842,
+   "plans": 129156.0
+  },
+  "reacting R0 37": {
+   "seconds": 201.84364990051836,
+   "plans": 129156.0
+  },
+  "reacting R0 73": {
+   "seconds": 200.24833619897254,
+   "plans": 129156.0
+  },
+  "careless R0 17": {
+   "seconds": 195.4639305002056,
+   "plans": 129156.0
+  },
+  "careless R0 37": {
+   "seconds": 196.53706560097635,
+   "plans": 129156.0
+  },
+  "careless R0 73": {
+   "seconds": 197.06075410055928,
+   "plans": 129156.0
+  },
+  "slow R0 17": {
+   "seconds": 194.68832830013707,
+   "plans": 129156.0
+  },
+  "slow R0 37": {
+   "seconds": 190.30376810044982,
+   "plans": 129156.0
+  },
+  "slow R0 73": {
+   "seconds": 173.23039629962295,
+   "plans": 129156.0
+  }
+ }
+}

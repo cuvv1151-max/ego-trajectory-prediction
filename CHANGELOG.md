@@ -1,5 +1,22 @@
 # Changelog
 
+## Traffic that reacts · 2026-12-26
+
+Up to round 9 the other vehicles replayed their recordings. V7 lets them brake for the ego car with the IDM car-following model and repeats the main comparison on 50 Las Vegas drives that had never been opened, 10,763 clips. The rules were [committed](v7/plan.md) before the first of them was downloaded. [Report](v7/report.md), in Chinese.
+
+| Claim | Result | Verdict |
+|---|---|---|
+| C1: the hold-rule MPC still overlaps less than the pursuit tracker, with four guardrails | −2.88 pp (−3.30 to −2.50), 3.50% to 0.62% | Confirmed |
+| C2: recorded traffic puts PDM-Closed and the MPC system in the wrong order | PDM-Closed minus R1: −1.13 pp (−1.57 to −0.69) in recorded, +0.88 pp (+0.58 to +1.19) in reacting traffic | Confirmed |
+| C3: at least half of R1's overlaps in recorded traffic come from vehicles that cannot react | 3.95% to 0.62%, 84% fewer | Confirmed |
+
+- Contact from beside and behind all but disappears. Contact with a vehicle ahead stays.
+- C1 and C2 also hold with careless drivers and with drivers who brake a second later.
+- Round 9's remark that PDM-Closed had the fewest overlaps belongs to recorded traffic.
+- `v7/` holds the traffic model, the replay, the scoring, an independent recheck, the figures and their tests, which CI runs.
+- The recheck, written from the plan alone, moved the other vehicles again in all 365,942 replays. In the two kinds of traffic that decide the claims, it finds the same first contact in every clip.
+- The locked files under `src`, `experiments`, `tools` and `configs` are unchanged.
+
 ## A detector fine-tuned for the night · 2026-12-24
 
 YOLO26n-seg, used since V4.4 with its COCO weights, fine-tuned on nuImages with three seeds. The rules were [committed](v6/plan.md) before the training data were downloaded. [Report](v6/report.md), in Chinese.

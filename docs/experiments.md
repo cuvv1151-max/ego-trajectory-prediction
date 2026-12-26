@@ -158,6 +158,14 @@ nuScenes and nuImages, offline. Reports in Chinese.
 | [Plan](../deploy/plan.md) · [Report](../deploy/report.md) (Chinese) | Can a C++ program replace PyTorch for the diffusion planner? Yes: plans differ by at most 0.061 mm and no closed-loop outcome changes. It takes about half the time, but one of five rounds missed the registered limit. |
 | [Code and commands](../deploy/README.md) | ONNX export, C++ library and program, Docker image, and how to run every measurement. |
 
+## 12. v7: traffic that reacts
+
+nuPlan, Las Vegas. Plan and report in Chinese.
+
+| Page | Question |
+|---|---|
+| [Plan](../v7/plan.md) · [Report](../v7/report.md) | Do the planning results hold when the other vehicles brake for the ego car? Three claims confirmed on 50 unopened drives, 10,763 clips. The hold-rule MPC keeps its lead over the pursuit tracker, 0.62% overlap against 3.50%. PDM-Closed, which had the fewest overlaps in recorded traffic, now has more than R1, 1.50%. And 84% of R1's overlaps in recorded traffic came from vehicles that could not react. |
+
 ## Reproduce the early failure analysis
 
 First complete the [frozen transfer run](../README.md#reproduce-the-frozen-transfer-result). Run these commands from the repository root with the same paths. The lock fixes the drive split before gate selection. The last two commands reuse test examples for exploratory analysis.

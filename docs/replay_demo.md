@@ -1,7 +1,7 @@
 # Replay animations
 
-Two selected clips. Each shows what a difference looks like; neither is evidence for one.
-[Las Vegas queue](#las-vegas-queue) · [Boston start](#boston-start)
+Three selected clips. Each shows what a difference looks like; none is evidence for one.
+[Las Vegas queue](#las-vegas-queue) · [Traffic that reacts](#traffic-that-reacts) · [Boston start](#boston-start)
 
 ## Las Vegas queue
 
@@ -36,6 +36,41 @@ python -m round9.animate artifacts/v2/vegas_test artifacts/v2/vegas_scores /path
 ~~~
 
 It needs the ingested drives and saved replays of round 9.
+
+## Traffic that reacts
+
+[GIF](../figures/reacting.gif) | [V7 report](../v7/report.md), in Chinese
+
+![A recorded vehicle drives through the ego car from behind, a reacting one slows down](../figures/reacting.gif)
+
+A test clip of V7: drive `2021.07.21.00.49.45_veh-37`, token `61b5c1853dbe5674`, system R1
+(hold-rule MPC), seed 17. The planner, the controller and the start are the same twice. Only
+the other vehicles differ: they follow their recordings, or brake for what blocks their path.
+
+| | Recorded traffic | Reacting traffic | Recorded car |
+|---|---:|---:|---:|
+| First overlap | 4.4 s, from behind | none | |
+| Speed at the start | 4.5 m/s | 4.5 m/s | 4.5 m/s |
+| Distance driven | 15.8 m | 17.0 m | 35.8 m |
+| Vehicles held up | | 2, braking at 1.8 m/s² at most | |
+
+**How it was picked.** After the round was decided, by hand, from the clips in which a vehicle
+from beside or behind touches R1 with every seed in recorded traffic and with none in reacting
+traffic. Over 10,763 clips and three seeds, R1 has 1,274 overlaps in recorded traffic. Reactions
+removed 1,078 of them and added 4.
+
+**Reading it.** The view turns with the first heading and stays put. Blue is the ego car, 5 by
+2 m. Orange marks the vehicles that it holds up. A red outline marks a vehicle that the ego's
+box overlaps, as in the score. The recorded car went on; the simulated one slows down, so the
+recorded vehicle behind passes through it. The overlap goes away when the vehicles react, but
+the ego car is still slower than the recorded one.
+
+~~~bash
+python -m pip install shapely pyproj
+python -m v7.animate artifacts/v7/vegas artifacts/v7/runs /path/to/us-nv-las-vegas-strip/9.15.1915/map.gpkg
+~~~
+
+It needs the prepared drives and saved replays of V7.
 
 ## Boston start
 

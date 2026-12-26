@@ -51,6 +51,7 @@ python -m unittest discover -s tests     # data-free unit and regression tests, 
 python -m unittest discover -s v4        # the same for perception
 python -m unittest discover -s v5        # and for tracking and odometry
 python -m unittest discover -s v6 -t .   # and for the night detector
+python -m unittest discover -s v7 -t .   # and for the reacting traffic
 python -m experiments.figures            # transfer, failure-case and synthetic trajectory figures
 python -m experiments.plot_rounds        # figures/rounds.png, rounds 6a to 8
 python -m round9.confirmations           # figures/confirmations.png, with round 9
@@ -252,6 +253,21 @@ Plan: [round9_plan.md](round9_plan.md) · Lock: [round9_lock.md](round9_lock.md)
 ~~~bash
 python -m pip install numpy shapely pyproj
 python round9/recheck.py artifacts/v2/vegas_test artifacts/v2/vegas_scores /path/to/us-nv-las-vegas-strip/9.15.1915/map.gpkg results/round9_test_ingest.json results
+~~~
+
+### V7: traffic that reacts
+
+Plan: [plan.md](../v7/plan.md) · Report: [report.md](../v7/report.md), both in Chinese. V7 needs the models and caches of round 9, the Las Vegas map and 82.9 GB of downloads, which are converted drive by drive. It checks first that its replay repeats two used drives of round 9 exactly, and refuses to run when a fingerprinted file has changed. The last two commands need shapely, and the animation also pyproj.
+
+~~~bash
+LV=/path/to/us-nv-las-vegas-strip/9.15.1915/map.gpkg
+python -m v7.score check "$LV"
+python -m v7.drives "$LV"
+python -m v7.score run "$LV"
+python -m v7.score report
+python -m v7.describe tables && python -m v7.describe plot
+python -m v7.recheck artifacts/v7/vegas artifacts/v7/runs recheck.csv
+python -m v7.animate artifacts/v7/vegas artifacts/v7/runs "$LV"
 ~~~
 
 ### Checking a finished round

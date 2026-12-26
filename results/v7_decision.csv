@@ -1,0 +1,12 @@
+claim,criterion,cohort,metric,statistic,rule,value,passed
+C1,primary,all,overlap,high,< 0,-0.024950,True
+C1,G1,hold,reaches_2m,high,<= 0.015,0.000179,True
+C1,G2,all,off_map,difference,<= 0.005,-0.003593,True
+C1,G3,all,mean_error,difference,<= 0.05,0.009363,True
+C1,G4,near,reaches_2m,difference,>= -0.02,-0.001908,True
+C2,recorded,all,overlap,high,< 0,-0.006916,True
+C2,reacting,all,overlap,low,> 0,0.005789,True
+C3,primary,all,overlap,low,> 0,0.023444,True
+C1,verdict,,,,,,confirmed
+C2,verdict,,,,,,confirmed
+C3,verdict,,,,,,confirmed

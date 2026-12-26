@@ -5,7 +5,7 @@
 [![PyTorch 2.15 CPU](https://img.shields.io/badge/PyTorch-2.15%20CPU-EE4C2C)](../requirements.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EA44F)](../LICENSE)
 
-[English](../README.md) · [总览](#总览) · [规划结果](#规划结果) · [当前系统](#当前系统) · [感知](#感知跟踪与里程计) · [部署](#部署) · [确认实验流程](#确认实验流程) · [复现](#复现) · [实验索引](experiments.md) · [变更记录](../CHANGELOG.md)
+[English](../README.md) · [总览](#总览) · [规划结果](#规划结果) · [会反应的交通](#其他车会反应时) · [当前系统](#当前系统) · [感知](#感知跟踪与里程计) · [部署](#部署) · [确认实验流程](#确认实验流程) · [复现](#复现) · [实验索引](experiments.md) · [变更记录](../CHANGELOG.md)
 
 在 nuScenes 和 nuPlan 上，用过去 **2 秒**的自车历史预测未来 **3 秒**的运动，再让模拟自车按预测行驶 6 秒，每 0.5 秒重新规划一次。项目从轨迹预测出发，现在覆盖规划、控制、相机与激光雷达感知、目标跟踪、激光里程计和 C++ 部署。
 
@@ -22,6 +22,7 @@
 | **预测** | 残差 MLP，输入自车运动和前车信息，只用 nuScenes 训练 | nuPlan Mini 的 9,258 个窗口上，位移误差比匀速外推低 **26.8%** | [外部测试](experiment_report.md)，权重冻结 |
 | **规划** | 两个起步专家按速度切换，逐种子校准 | 在新加坡不重新训练，慢速起步成功率 **+18.45 个百分点**；回放误差 **−0.248 米** | 确认（[6b](round6b.md)、[6.5](round65.md)） |
 | **控制** | 不会离开规划停车点的 MPC | 车框重叠率：新加坡 **3.79% → 1.97%**，Las Vegas **7.00% → 3.94%** | 两次确认（[8](round8.md)、[9](round9.md)） |
+| **会反应的交通** | 其他车不再照录像开，而是按跟车模型给自车让速 | MPC 仍然领先，重叠率 **3.50% → 0.62%**；它在录像回放里的重叠，84% 是其他车不会反应造成的 | 确认（[V7](../v7/report.md)） |
 | **生成式规划** | 以路线为条件的扩散规划器，用 Transformer 编码场景 | 回放误差比已确认的规划器**高 0.151 米** | 未确认（[9](round9.md)） |
 | **感知** | 用相机分割掩码和激光点估计每辆车的距离，并把前车交给预测器 | 严重距离错误 **11.4% → 7.3%**；接入感知前车后，规划向“用标注前车”的规划靠近 **0.036 米** | 确认（[V4.4](../v4/v44c2.md)、[V4.5](../v4/v45.md)） |
 | **检测模型微调** | 用 66,736 张 nuImages 图片训练 YOLO26n-seg，每轮三分之一是夜间图片，三个种子 | 81 个没用过的夜间场景里，找到的车从 **50.4% 升到 57.1%**，误检更少 | 未确认：提升的区间下界是 +4.6 个百分点，事先要求超过 +5（[V6](../v6/report.md)） |
@@ -52,6 +53,26 @@
 
 区间是按 drive 配对的 bootstrap（5,000 次抽样），对象是种子 17、37、73 平均后的差值。判定为“确认”需要主要指标的区间越过阈值，**并且**所有护栏指标（误起步、驶出地图、重叠、误差）都不超限。表中数字直接来自 [results/](../results/)。第 6.5 至第 9 轮还从原始回放输出独立重算了一遍，每一位数字都一致。第 7 轮在开发阶段叫停了一个 MPC 执行器，因为它会把本应停住的车拉离停车点；第 8 轮用停车保持规则解决了这个问题。
 
+## 其他车会反应时
+
+到第 9 轮为止，回放里的其他车都照录像开。自车只要比录像里的真人慢，后面的车就会开进自车，算作一次重叠。[V7](../v7/report.md) 让其他车会刹车：自车或者一辆被挡住的车占了它们录像里的路线，就由 IDM 跟车模型减速。规则、代码和 50 个 Las Vegas drive 的名单，都在打开这些录像之前定好。
+
+![同一片段的两次回放：录像车从后面穿过自车，会反应的车减速](../figures/reacting.gif)
+
+*同一个测试片段，同一个系统 R1。* 上：后车照录像开，4.4 秒时从自车身上穿过去。下：后面两辆车都减速。这个片段是为展示差别挑选的；在全部 10,763 个片段、三个种子上，其他车会反应以后，R1 的 1,274 次重叠消失了 1,078 次，新增 4 次。[片段说明](replay_demo.md#traffic-that-reacts)
+
+![四个系统在录像车和反应车里的重叠率，以及系统之间的差值和 95% 区间](../figures/v7_reacting.png)
+
+| 问题 | 结果（95% 区间） | 结论 |
+|---|---|---|
+| MPC 的重叠是否仍然少于纯追踪？ | −2.88 个百分点（−3.30 到 −2.50），3.50% 降到 0.62%；所有护栏指标均通过 | **确认** |
+| 录像回放是否把规则规划器 PDM-Closed 和 R1 的名次排反了？ | PDM-Closed 减 R1：录像车里 −1.13 个百分点（−1.57 到 −0.69），反应车里 +0.88 个百分点（+0.58 到 +1.19） | **确认** |
+| R1 在录像回放里的重叠，是否有一半以上是其他车不会反应造成的？ | 3.95% 降到 0.62%，去掉 84% | **确认** |
+
+- **消失的是侧面和后面的接触**：R1 从 3.29% 降到 0.03%。碰到前方车辆的几乎不变，从 0.65% 到 0.59%，这才是规划器自己的问题。
+- **PDM-Closed 占的是开得快的便宜**：6 秒里它平均开 27.3 米，录像里的真人 23.7 米，R1 22.2 米，后车很难追上它。这里用的是按论文实现的简化版。
+- **有些接触是靠急刹躲开的**：R1 有 2.36% 的片段，别的车要刹到 4 m/s² 以上。把这些也算上（这个合计是判定之后加的），R1 仍然最少，2.87%，PDM-Closed 3.45%，纯追踪 5.73%。
+
 ## 当前系统
 
 ```mermaid
@@ -76,7 +97,7 @@ flowchart TB
 | **R0** · 校准后的固定切换，纯追踪跟踪器 | **1.661 米** | 3.79% | 7.30% | 2.10% | 1.0× |
 | **R1** · R0 的规划器加[停车保持 MPC](../src/models/mpc_hold.py)（候选 H2） | 1.677 米 | **1.97%** | **4.51%** | **0.55%** | 7.1× |
 
-减少接触方面，R1 是经过确认的选择，先在新加坡，后在 [Las Vegas](round9.md)。R0 的回放误差低于 student，但预注册比较因重叠护栏未通过，所以**蒸馏 student 仍是参考策略**。停车保持 MPC 在规划要求停车时让车保持静止，并且在接触代价中忽略比自车更快的前车。[得分表](../results/round8_confirm_scores.csv) · [接触统计](../results/round8_confirm_contacts.csv)
+减少接触方面，R1 是经过确认的选择，先在新加坡，再在 [Las Vegas](round9.md)，然后在[会反应的交通](#其他车会反应时)里。R0 的回放误差低于 student，但预注册比较因重叠护栏未通过，所以**蒸馏 student 仍是参考策略**。停车保持 MPC 在规划要求停车时让车保持静止，并且在接触代价中忽略比自车更快的前车。[得分表](../results/round8_confirm_scores.csv) · [接触统计](../results/round8_confirm_contacts.csv)
 
 ## 感知、跟踪与里程计
 
@@ -241,13 +262,14 @@ python -m unittest discover -s tests
 python -m unittest discover -s v4
 python -m unittest discover -s v5
 python -m unittest discover -s v6 -t .
+python -m unittest discover -s v7 -t .
 python -m experiments.figures
 python -m round9.confirmations
 python -m experiments.verify_locks
 python -m round9.verify
 ~~~
 
-依次为：与 CI 相同的无数据测试，规划、感知、跟踪与里程计、夜间检测各一条；用仓库内结果表重绘迁移和失败案例图；从确认实验结果表重绘 `figures/confirmations.png`；检查每轮确认实验的提交顺序和哈希，第 9 轮单独一条。[CI](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml) 在每次推送和 PR 时用 Ubuntu、Python 3.13 和 CPU 版 PyTorch 运行测试，不需要日志、地图、权重或 GPU。[另一条流程](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/deploy.yml)在 Linux、Windows 和 Docker 里构建 C++ 规划器，并与 PyTorch 比较，命令见 [deploy/README.md](../deploy/README.md)。
+依次为：与 CI 相同的无数据测试，规划、感知、跟踪与里程计、夜间检测、会反应的交通各一条；用仓库内结果表重绘迁移和失败案例图；从确认实验结果表重绘 `figures/confirmations.png`；检查每轮确认实验的提交顺序和哈希，第 9 轮单独一条。[CI](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/ci.yml) 在每次推送和 PR 时用 Ubuntu、Python 3.13 和 CPU 版 PyTorch 运行测试，不需要日志、地图、权重或 GPU。[另一条流程](https://github.com/cuvv1151-max/ego-trajectory-prediction/actions/workflows/deploy.yml)在 Linux、Windows 和 Docker 里构建 C++ 规划器，并与 PyTorch 比较，命令见 [deploy/README.md](../deploy/README.md)。
 
 ### 复现冻结迁移实验
 
@@ -263,7 +285,7 @@ python -m experiments.evaluate
 
 ### 回放链与确认实验
 
-回放实验需要 nuPlan v1.1 Train 的 Pittsburgh（30.6 GB）、Boston（38.2 GB）、新加坡（35.0 GB）压缩包和三张地图。脚本直接读取 zip，无需解压。**[docs/reproduce.md](reproduce.md)**（英文）列出了锁定的环境版本、目录结构、CMD 和 Bash 的路径变量、各阶段顺序，以及各轮的命令。第 9 轮还要读取 100 个 Las Vegas drive（压缩后 153.7 GB）。准备好 Boston 缓存后，也可以[用 YAML](start_cli.md) 训练和回放起步专家：
+回放实验需要 nuPlan v1.1 Train 的 Pittsburgh（30.6 GB）、Boston（38.2 GB）、新加坡（35.0 GB）压缩包和三张地图。脚本直接读取 zip，无需解压。**[docs/reproduce.md](reproduce.md)**（英文）列出了锁定的环境版本、目录结构、CMD 和 Bash 的路径变量、各阶段顺序，以及各轮的命令。第 9 轮还要读取 100 个 Las Vegas drive（压缩后 153.7 GB），V7 再读取 50 个（82.9 GB）。准备好 Boston 缓存后，也可以[用 YAML](start_cli.md) 训练和回放起步专家：
 
 ~~~cmd
 python train.py --config configs/start_expert.yaml
@@ -274,21 +296,21 @@ python evaluate.py --config configs/boston.yaml --map "E:\nuplan\maps\us-ma-bost
 
 ## 局限
 
-- **非反应式回放**：其他车辆沿记录轨迹行驶，不会对自车做出反应。车框重叠和首次接触是模拟指标，不区分责任，也不等于真实碰撞。
+- **交通是简化的**：第 6a 至第 9 轮里，其他车辆沿记录轨迹行驶，不会对自车做出反应。V7 里它们会为挡路的车刹车，但不变道，也不会提前让行。行人和自行车没有模拟。车框重叠和首次接触是模拟指标，不区分责任，也不等于真实碰撞。
 - **标注输入**：所有闭环实验里，车辆和地图都是真值。感知前车只做过开环测试。
 - **种子共享片段**：三个种子回放同一批片段，区间对 drive 重采样，而不是对种子重采样。
-- **数据已用完**：新加坡的 340 个 drive 和 Las Vegas 的 110 个 drive 都已用作开发、接入检查或密封测试。新的确认实验需要从未被任何步骤接触过的 drive。Las Vegas 划分中还有 459 个保留 drive 没有打开。V4 到 V6 测试用过的 nuScenes 场景也不能再做测试，其中有标注的夜间场景已经没有剩下可用的。
-- **Las Vegas 不是没见过的城市**：两项早期实验用过它的 25 个 drive，都来自 nuPlan Mini。第 9 轮已排除这些 drive，参与比较的系统也都没有用 Las Vegas 日志训练过。
+- **数据已用完**：新加坡的 340 个 drive 和 Las Vegas 的 160 个 drive 都已用作开发、接入检查或密封测试。新的确认实验需要从未被任何步骤接触过的 drive。Las Vegas 划分中还有 409 个保留 drive 没有打开。V4 到 V6 测试用过的 nuScenes 场景也不能再做测试，其中有标注的夜间场景已经没有剩下可用的。
+- **Las Vegas 不是没见过的城市**：两项早期实验用过它的 25 个 drive，都来自 nuPlan Mini。第 9 轮和 V7 都排除了这些 drive，参与比较的系统也都没有用 Las Vegas 日志训练过。V7 的 drive 是新的，但第 9 轮已经在这个城市测过。
 - **计算开销**：停车保持 MPC 的回放耗时约为纯追踪的 7 倍。
 - **自定义划分**：所有划分都在 nuPlan Train 和 Mini 内自行定义，数字不能与 nuPlan 官方规划基准直接比较。
 
 ## 项目状态与后续方向
 
-**2026 年 12 月。** 第 6a 至第 9 轮都已报告，两项锁文件审计都通过。激光里程计到 V5.14 结束，扩散规划器已经可以由 C++ 运行，V6 检验了为夜间微调的检测模型。变更记录见 [CHANGELOG](../CHANGELOG.md)。以下方向都需要新的方案和锁定：
+**2026 年 12 月。** 第 6a 至第 9 轮都已报告，两项锁文件审计都通过。激光里程计到 V5.14 结束，扩散规划器已经可以由 C++ 运行，V6 检验了为夜间微调的检测模型，V7 在会反应的交通里重做了主要的规划比较。变更记录见 [CHANGELOG](../CHANGELOG.md)。以下方向都需要新的方案和锁定：
 
-- **反应式交通**：让其他车辆对自车做出反应（例如用跟车模型），并加入区分责任的接触指标，这样重叠减少才能解读为驾驶更安全。
+- **前方接触和漏掉的起步**：在会反应的交通里，R1 剩下的重叠 95% 是碰到前方的车；接近静止的起步片段里，它只有 40% 在 6 秒内走出 2 米。
 - **更快的 MPC**：把停车保持 MPC 的回放耗时降到接近纯追踪的水平，再确认其效果仍然成立。
-- **更好的生成式规划器**：扩散规划器主要输在[实车匀速行驶](round9.md#where-gs-extra-error-arises)的片段。V3 的[最好版本](v38i.md)在开发集上误差更小、驶出地图更少。Las Vegas 划分中保留了 459 个 drive，可以做新的测试。
+- **更好的生成式规划器**：扩散规划器主要输在[实车匀速行驶](round9.md#where-gs-extra-error-arises)的片段。V3 的[最好版本](v38i.md)在开发集上误差更小、驶出地图更少。Las Vegas 划分中保留了 409 个 drive，可以做新的测试。
 
 新工作写在新模块里。被锁文件记录哈希的文件保持不变，其中的代码一旦被修改，测试就会失败。
 
@@ -301,9 +323,10 @@ python evaluate.py --config configs/boston.yaml --map "E:\nuplan\maps\us-ma-bost
 | [configs/](../configs/) | 默认配置、起步专家、Boston 回放和新加坡方案的 YAML |
 | [round9/](../round9/) · [tools/](../tools/) | 第 9 轮：评分、独立重算、历史审计和图 · 划分、锁定和数据读取 |
 | [v3/](../v3/) · [v39/](../v39/) · [v3_reports/](../v3_reports/) | 扩散规划器的编码器及其开发集实验 |
+| [v7/](../v7/) | 会反应的交通：跟车模型、回放、评分、独立复核、报告和图 |
 | [v4/](../v4/) · [v5/](../v5/) · [v6/](../v6/) | 相机与激光雷达感知 · 跟踪与激光里程计 · 为夜间微调检测模型，各自带报告和测试 |
 | [deploy/](../deploy/) | 脱离 Python 的扩散规划器：ONNX 导出、C++ 库和程序、Dockerfile、方案和报告 |
-| [tests/](../tests/) | 122 个无数据测试模块，`v4`、`v5`、`v6`、`storage`、`deploy` 里还有 30 个，全部由 CI 运行 |
+| [tests/](../tests/) | 122 个无数据测试模块，`v4` 到 `v7`、`storage`、`deploy` 里还有 33 个，全部由 CI 运行 |
 | [docs/](experiments.md) | 约 100 篇报告、方案和协议，索引见[实验索引](experiments.md) |
 | [results/](../results/) · [figures/](../figures/) | 参考结果表、锁文件和图表 |
 
